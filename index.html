@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishwa — Product MCP Studio & Distribution Surface</title>
+<style>
+  :root{
+    --bg:#F5F6F8;
+    --ink:#171A1F;
+    --panel:#FFFFFF;
+    --line:#E3E6EB;
+    --line-strong:#CDD2DA;
+    --muted:#667085;
+    --accent:#1A56DB;
+    --accent-bg:#EDF2FE;
+    --green:#067647;
+    --green-bg:#ECFDF3;
+    --red:#B42318;
+    --red-bg:#FEF3F2;
+    --amber:#B54708;
+    --amber-bg:#FFFAEB;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+    --font-ui:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent-bg)}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--panel);border-bottom:1px solid var(--line);
+    padding:13px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center}
+  .logo svg{height:30px;width:auto;display:block}
+  .pill{
+    border:1px solid var(--line);border-radius:6px;padding:6px 12px;
+    font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--muted);
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:#12B76A}
+  .spacer{flex:1}
+  .tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .tab{
+    border:none;background:transparent;color:var(--muted);
+    font-weight:600;font-size:12.5px;letter-spacing:.03em;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s;
+  }
+  .tab.active{background:var(--ink);color:#fff}
+  .tab .num{opacity:.5;margin-right:6px;font-family:var(--mono);font-size:10.5px}
+  .reset-btn{border:none;background:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline}
+
+  .phasebar{
+    display:flex;gap:8px;padding:10px 28px;background:var(--bg);
+    border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;
+  }
+  .phase{
+    border:1px solid var(--line);border-radius:6px;padding:4px 11px;
+    font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;background:#fff;color:var(--muted);opacity:.7;
+  }
+  .phase.on{opacity:1;background:var(--accent-bg);border-color:#B9CDF7;color:var(--accent)}
+  .phase.done{opacity:1;background:var(--green-bg);border-color:#B5E3C8;color:var(--green)}
+  .phasebar .note{margin-left:auto;font-size:10.5px;color:var(--muted);letter-spacing:.06em;font-weight:600}
+
+  main{padding:26px 28px 80px;max-width:1480px;margin:0 auto}
+  .view{display:none}
+  .view.active{display:block}
+
+  .hero-line{font-size:clamp(18px,2vw,22px);font-weight:650;letter-spacing:-0.01em;line-height:1.3;margin-bottom:6px}
+  .hero-line .accent{color:var(--accent)}
+  .hero-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px;max-width:860px}
+
+  /* guide bar for self-serve walkthrough */
+  .guide{
+    display:flex;align-items:center;gap:10px;border:1px solid #B9CDF7;background:var(--accent-bg);
+    border-radius:8px;padding:9px 14px;margin-bottom:20px;font-size:12.5px;color:#1D3A8A;font-weight:600;max-width:860px;
+  }
+  .guide .gstep{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--accent);color:#fff;border-radius:5px;padding:3px 8px;letter-spacing:.08em;flex:none}
+
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+  @media(max-width:1100px){.cols3{grid-template-columns:1fr}}
+  .cols2{display:grid;grid-template-columns:440px 1fr;gap:18px;align-items:start}
+  @media(max-width:1100px){.cols2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
+  .card.dim{opacity:.5;pointer-events:none}
+  .card h3{font-size:11px;letter-spacing:.11em;font-weight:650;color:#475467;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .stepnum{
+    width:21px;height:21px;border-radius:6px;background:var(--ink);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:650;flex:none;
+  }
+  .card .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line-strong);border-radius:8px;padding:9px 16px;font-size:12.5px;font-weight:600;
+    cursor:pointer;background:#fff;color:var(--ink);transition:all .12s;letter-spacing:.01em;
+  }
+  .btn:hover{border-color:var(--muted)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#000}
+  .btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.accent:hover{background:#164BBF}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .tiny-note{font-size:10.5px;color:var(--muted);margin-top:10px}
+
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+
+  /* labels per internal alignment doc */
+  .lab{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.08em;border-radius:4px;padding:2px 6px;vertical-align:1px;margin-left:7px}
+  .lab.illu{background:#F2F4F7;color:#475467;border:1px solid var(--line)}
+  .lab.uat{background:var(--amber-bg);color:var(--amber);border:1px solid #F0D593}
+  .lab.proto{background:var(--accent-bg);color:var(--accent);border:1px solid #B9CDF7}
+
+  /* ---------- documents (view-only) ---------- */
+  .doc{
+    border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff;overflow:hidden;
+  }
+  .doc .dochead{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+  .doc .dochead:hover{background:#FAFBFC}
+  .doc .ftype{font-family:var(--mono);font-size:9px;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:3px 5px;flex:none}
+  .doc .fname{font-size:12.5px;font-weight:600;flex:1}
+  .doc .fmeta{font-size:10px;color:var(--muted);white-space:nowrap}
+  .doc .chev{color:var(--muted);font-size:11px;flex:none;transition:transform .15s}
+  .doc.open .chev{transform:rotate(90deg)}
+  .docbody{display:none;border-top:1px dashed var(--line);padding:10px 12px;background:#FAFBFC}
+  .doc.open .docbody{display:block;animation:pop .2s ease}
+  .docrow{display:flex;gap:9px;padding:5px 0;font-size:12px;align-items:flex-start}
+  .docrow .dk{font-weight:650;white-space:nowrap;min-width:130px}
+  .docrow .dv{color:#475467;flex:1}
+  .docrow .src{font-family:var(--mono);font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+
+  /* extraction + schema */
+  .exline{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:5px 0;color:var(--muted)}
+  .exline.done{color:var(--ink)}
+  .exline .tick{width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
+  .exline.done .tick{background:var(--green);border-color:var(--green);color:#fff}
+  .exline.doing{color:var(--amber)}
+  .spinner{display:inline-block;width:10px;height:10px;border:2px solid var(--amber);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .polgroup{margin-top:14px}
+  .polgroup h4{font-size:10px;letter-spacing:.11em;color:var(--muted);font-weight:650;margin-bottom:7px}
+  .polrow{
+    display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#fff;
+    font-size:12.5px;animation:pop .3s ease;
+  }
+  .polrow .pk{font-weight:650;white-space:nowrap}
+  .polrow .pv{color:#475467;flex:1}
+  .polrow .src{font-family:var(--mono);font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+
+  /* approvals */
+  .role{
+    border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin-bottom:10px;background:#fff;
+    display:flex;align-items:center;gap:12px;transition:border-color .2s;flex-wrap:wrap;
+  }
+  .role .badge{font-size:9px;font-weight:700;background:var(--amber-bg);color:var(--amber);border-radius:4px;padding:3px 7px;letter-spacing:.05em;animation:pop .3s ease;white-space:nowrap}
+  .role .sig{font-family:var(--mono);font-size:9.5px;color:var(--green);margin-top:3px}
+  .review{border-top:1px dashed var(--line);margin-top:11px;padding-top:11px;width:100%;animation:pop .25s ease}
+  .review .rv-hint{font-size:10.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em;font-weight:650}
+  .rvitem{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:12px;background:#FAFBFC;cursor:pointer;transition:all .15s}
+  .rvitem input{margin-top:2px;accent-color:var(--accent);width:14px;height:14px;flex:none;cursor:pointer}
+  .rvitem b{display:block;font-size:12px}
+  .rvitem span{color:var(--muted);font-size:11px}
+  .rvitem.checked{border-color:#B5E3C8;background:var(--green-bg)}
+  .role.active{border-color:var(--accent)}
+  .role.done{border-color:#B5E3C8;background:var(--green-bg)}
+  .avatar{
+    width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none;
+  }
+  .role.done .avatar{background:var(--green)}
+  .role .rinfo{flex:1}
+  .role .rname{font-size:13px;font-weight:650}
+  .role .rdesc{font-size:11px;color:var(--muted)}
+  .role .rstat{font-size:10px;font-weight:700;letter-spacing:.07em}
+  .role .rstat.waiting{color:var(--muted)}
+  .role .rstat.ok{color:var(--green)}
+  .role .btn{padding:7px 13px;font-size:11.5px}
+
+  /* MCP manifest */
+  .mcp-card{background:#1D2433;color:#fff;border-radius:10px;padding:16px;margin-top:14px;animation:pop .35s ease}
+  .mcp-card .mtitle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .mcp-card .mlogo{width:30px;height:30px;border-radius:8px;background:#F7931A;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+  .mcp-card .mname{font-weight:650;font-size:14px}
+  .mcp-card .msub{font-size:10.5px;color:#98A2B3}
+  .mcp-card .live{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.09em;background:#12B76A;color:#fff;border-radius:4px;padding:3px 7px}
+  .mstat{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 0;border-bottom:1px solid #333B4D;color:#CBD2DC}
+  .mstat b{color:#fff}
+  .tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .tool{font-family:var(--mono);font-size:11px;background:#28304263;border:1px solid #3D465C;color:#8FB8F2;border-radius:6px;padding:5px 11px}
+  .manifest{
+    font-family:var(--mono);font-size:10.5px;background:#151A26;border:1px solid #333B4D;border-radius:8px;
+    padding:12px;margin-top:12px;color:#98A2B3;white-space:pre;overflow-x:auto;max-height:220px;overflow-y:auto;
+  }
+  .manifest .k{color:#8FB8F2}.manifest .s{color:#7DD3A8}
+
+  .publish-banner{
+    margin-top:14px;border:1px solid #B5E3C8;background:var(--green-bg);border-radius:10px;padding:13px 16px;
+    font-weight:600;font-size:13px;display:flex;align-items:center;gap:12px;animation:pop .35s ease;color:#054F31;flex-wrap:wrap;
+  }
+
+  /* registry shelf */
+  .shelf .prod{
+    display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;background:#fff;cursor:pointer;
+  }
+  .shelf .prod:hover{border-color:var(--line-strong)}
+  .shelf .prod.newprod{border-color:#B9CDF7;background:var(--accent-bg);animation:pop .4s ease}
+  .pico{width:30px;height:30px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+  .shelf .pname{font-size:12.5px;font-weight:650}
+  .shelf .pdesc{font-size:10.5px;color:var(--muted)}
+  .shelf .pright{margin-left:auto;text-align:right;flex:none}
+  .shelf .pyield{font-family:var(--mono);font-size:11px;font-weight:600}
+  .shelf .ptag{font-size:9px;color:var(--muted);letter-spacing:.05em}
+  .shelf-empty{font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center}
+  .newtag{font-size:8.5px;font-weight:700;background:var(--accent-bg);color:var(--accent);border:1px solid #B9CDF7;border-radius:4px;padding:1px 5px;margin-left:6px;letter-spacing:.06em}
+  .prodterms{display:none;width:100%;border-top:1px dashed var(--line);margin-top:9px;padding-top:9px;font-size:11.5px;color:#475467;line-height:1.55}
+  .prod.open .prodterms{display:block;animation:pop .2s ease}
+
+  /* evidence panel */
+  .evrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .evrow .eico{width:28px;height:28px;border-radius:7px;background:#344054;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+  .evrow .ename{font-size:12px;font-weight:650}
+  .evrow .edesc{font-size:10.5px;color:var(--muted)}
+  .evrow .eright{margin-left:auto;text-align:right}
+  .evrow .eval{font-family:var(--mono);font-size:11px;font-weight:600}
+  .evrow .efresh{font-size:9.5px;font-weight:700;letter-spacing:.04em}
+  .evrow .efresh.ok{color:var(--green)}
+  .evrow .efresh.stale{color:var(--red)}
+  .evrow.stalebg{border-color:#F1B3AB;background:var(--red-bg)}
+
+  .mandate{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .mtag{font-size:10px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:#fff;color:#475467}
+  .mtag.g{background:var(--green-bg);border-color:#B5E3C8;color:var(--green)}
+  .ctrl-row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+  .ctrl-row .mode{font-size:9.5px;font-weight:700;letter-spacing:.09em;color:var(--amber);background:var(--amber-bg);border-radius:5px;padding:4px 8px}
+  .kill{border:1px solid #F1B3AB;color:var(--red);background:#fff;border-radius:8px;font-size:11px;font-weight:600;padding:6px 12px;cursor:pointer}
+  .pause{border:1px solid var(--line-strong);background:#fff;border-radius:8px;font-size:11px;font-weight:600;padding:6px 12px;cursor:pointer}
+  .spacer2{flex:1}
+
+  /* chat */
+  .chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:640px}
+  .chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#FAFBFC}
+  .chat-head .cdot{width:9px;height:9px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 3px #D3F5E2}
+  .chat-head b{font-size:13.5px}
+  .chat-head span{font-size:11px;color:var(--muted)}
+  .chat-body{flex:1;padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;max-height:620px}
+  .msg{max-width:90%;animation:pop .25s ease}
+  .msg.user{align-self:flex-end}
+  .msg.user .bubble{background:var(--ink);color:#fff;border-radius:12px 12px 3px 12px;padding:10px 14px;font-size:13px}
+  .msg.agent .bubble{background:#fff;border:1px solid var(--line);border-radius:3px 12px 12px 12px;padding:12px 14px;font-size:13px;line-height:1.5}
+  .msg .who{font-size:9.5px;font-weight:650;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .msg.user .who{text-align:right}
+  .typing{display:inline-flex;gap:4px;padding:4px 2px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#CDD2DA;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,70%,100%{opacity:.25}35%{opacity:1}}
+
+  .metrics{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 2px}
+  .metrics td{padding:6px 8px;border-bottom:1px solid #F2F4F7}
+  .metrics td.r{text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .metrics tr.hl td{background:var(--accent-bg);font-weight:650}
+
+  .gates{margin:8px 0 2px;display:flex;flex-direction:column;gap:6px}
+  .gate{display:flex;gap:9px;align-items:flex-start;border:1px solid #D8E5D3;background:#F7FBF6;border-radius:8px;padding:8px 10px;font-size:12px}
+  .gate .gi{width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9px;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .gate b{display:block;font-size:12px}
+  .gate span{color:#5d6470;font-size:11px}
+  .gate.bad{border-color:#F1B3AB;background:var(--red-bg)}
+  .gate.bad .gi{background:var(--red)}
+  .verdict{border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;letter-spacing:.05em;margin-top:8px;display:inline-block}
+  .verdict.ok{background:var(--green-bg);color:var(--green)}
+  .verdict.no{background:var(--red-bg);color:var(--red)}
+  .receipt{
+    font-family:var(--mono);font-size:10.5px;background:#1D2433;color:#AEB7C4;border-radius:8px;padding:11px 13px;margin-top:9px;
+    line-height:1.7;overflow-x:auto;white-space:pre;
+  }
+  .receipt .h{color:#7DD3A8}
+  .receipt .w{color:#F2C464}
+
+  .chips{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#FAFBFC}
+  .chip{
+    border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:600;cursor:pointer;
+  }
+  .chip:hover{background:var(--accent-bg);border-color:#B9CDF7}
+  .chip:disabled{opacity:.4;cursor:not-allowed}
+  .inputrow{display:flex;gap:9px;padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+  .inputrow input{flex:1;border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:13px;outline:none;font-family:inherit}
+  .inputrow input:focus{border-color:var(--accent)}
+  .send{border:none;background:var(--ink);color:#fff;border-radius:8px;width:42px;height:40px;font-size:15px;cursor:pointer;flex:none}
+
+  /* audit trail */
+  .ledger-card{margin-top:18px}
+  .lentry{
+    display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid var(--line);font-size:12px;animation:pop .3s ease;
+    flex-wrap:wrap;cursor:pointer;
+  }
+  .lentry:hover{background:#FAFBFC}
+  .ldetail{
+    width:100%;font-family:var(--mono);font-size:10px;background:#1D2433;color:#AEB7C4;border-radius:8px;
+    padding:11px 13px;margin:6px 0 4px;white-space:pre;overflow-x:auto;line-height:1.65;
+  }
+  .ldetail .k{color:#8FB8F2}.ldetail .s{color:#7DD3A8}
+  .audstats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+  .audstats .stat b{display:block;font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+  .audstats .stat span{font-size:9px;letter-spacing:.09em;color:var(--muted);font-weight:650}
+  .audbar{display:flex;gap:9px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .audnote{font-size:11.5px;font-weight:600;color:var(--green);background:var(--green-bg);border:1px solid #B5E3C8;border-radius:8px;padding:8px 12px;flex:1;min-width:240px}
+  .ltag{font-size:9px;font-weight:700;letter-spacing:.06em;border-radius:4px;padding:3px 7px;flex:none;margin-top:1px}
+  .ltag.publish{background:#EFF8FF;color:#175CD3}
+  .ltag.discover{background:#EFF8FF;color:#175CD3}
+  .ltag.evidence{background:#F4F1FD;color:#5925DC}
+  .ltag.decide{background:#F4F1FD;color:#5925DC}
+  .ltag.prepare{background:var(--green-bg);color:var(--green)}
+  .ltag.control{background:var(--amber-bg);color:var(--amber)}
+  .lentry .ltxt{flex:1;line-height:1.45}
+  .lentry .lhash{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;margin-top:2px}
+  .lstatus{font-size:9px;font-weight:700;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
+  .lstatus.allow{background:var(--green-bg);color:var(--green)}
+  .lstatus.deny{background:var(--red-bg);color:var(--red)}
+
+  #toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);z-index:100;
+    background:var(--ink);color:#fff;font-weight:600;font-size:13px;border-radius:8px;padding:12px 20px;
+    transition:transform .3s;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center;
+  }
+  #toast.show{transform:translateX(-50%) translateY(0)}
+
+  footer{border-top:1px solid var(--line);padding:16px 28px;font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:600;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><svg viewBox="0 0 2048 575" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="vishwa">
+    <path fill="#171A1F" transform="translate(327,139)" d="m0 0 28 1 26 4 22 6 21 8 17 8 19 12 13 10 12 11 10 10 10 13 13 23-2 4-16-4-55-17-10-3-4 1 32 19 28 17 18 11 1 1-1 7-10 12-12 16-14 18-12 14-9 10-14 15-22 22-8 7-12 11-11 9-16 13-19 14-33 22-19 11-52 27-3 1h-9l-16-8-15-10-10-8-10-9-14-14-13-17-11-18-3-7 9 2 55 17 22 7 5-1-5-4-25-13-22-12-20-12-20-14-13-11-10-9-13-13-11-14-10-14-9-16-4-11-1-4v-16l4-13 6-10 11-11 15-8 12-4 5-1h14l-6 32h2l2-5 12-18 12-16 12-14 16-16 14-11 10-7 17-10 21-9 19-6 24-5 17-2z"/>
+    <path fill="#171A1F" transform="translate(471,46)" d="m0 0h23l22 3 21 6 19 9 11 8 10 9 9 12 8 15 5 16 2 12v33l-4 24-6 21-7 19-9 20-10 20-13 23-2 5 1 5 7 8 9 9 13 18 10 18 3 10v21l-5 14-9 12-13 9-19 7-13 4h-8l5-26v-4l-17 25-10 13-12 14-11 11-11 9-13 10-20 12-19 9-24 8-26 5-10 1h-58l-11 4-26 12-30 12-31 10-30 7-30 4h-34l-24-4-18-6-17-8-12-8-12-11-8-9-8-14-5-14-2-9v-24l3 1 5 18 7 14 10 13 12 10 14 8 16 7 19 5 14 2h32l21-3 30-7 36-11 26-10 29-14 23-12 24-14 23-14 16-11 16-12 11-9 13-11 12-11 10-9 24-24 7-8 11-12 7-8 12-14 11-12 13-17 10-15 12-21 12-25 9-23 6-19 4-19 2-21-1-22-3-15-5-15-8-14-11-12-10-8-15-8-17-5-31-5-16-1-1-3z"/>
+    <path fill="#171A1F" transform="translate(1428,267)" d="m0 0h53l3 5v118l2 9 6 11 9 8 11 5 9 2 13-1 10-4 5-4h2l2-4 5-9 2-9 1-124 3-3h53l3 3 1 124 3 10 5 8 7 6 9 4 11 2 16-2 10-5 6-5 7-11 2-7 1-124 2-3h54l2 1 1 3v117l-2 18-5 15-6 11-8 10-10 9-14 8-16 6-19 4-11 1h-12l-17-2-21-6-13-7-10-10h-5l-10 10-14 8-16 5-17 2h-20l-19-3-18-6-16-9-13-11-8-10-7-14-4-15-1-13v-117z"/>
+    <path fill="#171A1F" transform="translate(1158,173)" d="m0 0h50l4 3v105l29-12 15-4 12-2 11-1h15l21 3 21 7 16 9 11 9 7 8 6 10 5 13 2 16v125l-4 4h-50l-4-3-1-115-2-10-6-12-9-7-13-6-13-3h-23l-15 4-15 8-8 7-6 12-1 6-1 116-4 3h-50l-4-3v-287z"/>
+    <path fill="#171A1F" transform="translate(1904,261)" d="m0 0h31l24 4 18 6 19 10 12 9 7 6 9 11 9 14 6 16 3 12 1 8v106l-3 3h-51l-3-2-1-3v-60l-1-40-4-17-6-11-7-8-10-7-12-6-11-3-7-1h-15l-17 3-16 6-10 6-9 8-8 14-3 10v19l4 12 7 11 7 7 14 9 15 6 15 3h21l16-3 11-4h3v45l-3 3-14 4-22 3h-23l-20-3-16-5-12-5-17-9-12-9-10-9-9-11-8-14-5-15-2-10v-24l4-18 7-16 7-11 11-13 12-10 14-9 17-8 19-6z"/>
+    <path fill="#171A1F" transform="translate(652,267)" d="m0 0h55l4 4 27 121 4 16 6 9v2l12 6 10 1 10-3 9-8 5-10 9-37 22-97 4-4h55v7l-23 100-9 38-6 15-7 11-11 11-15 10-11 5-13 4-13 2h-13l-19-3-15-5-15-8-11-9-8-10-9-17-7-26-17-72-11-48z"/>
+    <path fill="#171A1F" transform="translate(1062,263)" d="m0 0h23l16 4 17 7 3 3 1 5-11 33-2 2-9-2-14-5-4-1h-9l-8 3-5 5-3 6v6l7 12 19 28 10 13 9 11 5 10 2 9v10l-3 12-5 10-9 10-11 7-16 7-16 3h-20l-18-4-16-8-4-5 1-7 10-29 2-1 27 7h12l8-4 3-5 1-4v-7l-4-10-14-21-14-23-9-15-1-2v-22l1-20 5-10 10-7 16-7z"/>
+    <path fill="#171A1F" transform="translate(904,267)" d="m0 0h53l2 2v194l-4 3h-50l-4-4v-191z"/>
+    <path fill="#171A1F" transform="translate(402,75)" d="m0 0h24l21 3 18 5 16 8 12 9 9 10 6 10 5 11 4 17v28h-2l-8-19-7-12-11-11-13-8-16-6-16-3-11-1h-22l-24 3-22 5-14 4-6 1-36 1-23 3-22 5-27 9-21 10-16 10-16 12-12 11-12 12-8 10-6 3-8-1 3-5 9-9 11-9 10-9 11-9 16-12 20-13 21-13 24-14 27-14 24-10 36-12 23-6 19-3z"/>
+    <path fill="#171A1F" transform="translate(923,182)" d="m0 0h13l13 4 9 7 5 8 2 8-1 9-4 8-7 6-8 4-15 4-14-3-10-6-7-7-3-7v-11l4-10 5-6 10-6z"/>
+    <path fill="#171A1F" transform="translate(27,450)" d="m0 0h37l3 4 5 14 6 10 9 10 11 8 12 6 10 4 1 2-5 1h-12l-17-3-15-5-15-8-13-10-8-9-7-14z"/>
+    <path fill="#F5F6F8" transform="translate(314,182)" d="m0 0h1l5 35 4 4 37 5v2l-10 2-28 4-3 4-5 30-1 4h-2l-5-34-3-4-36-5-3-2 7-2 28-3 6-3 3-16 4-19z"/>
+    <path fill="#171A1F" transform="translate(251,3)" d="m0 0h17l3 4v13l-4 4h-15l-4-4v-13z"/>
+    <path fill="#171A1F" transform="translate(102,86)" d="m0 0h18l2 2v17l-3 2h-16l-3-2v-17z"/>
+    <path fill="#F5F6F8" transform="translate(217,262)" d="m0 0h1l1 10 3 5 4 2 10 1-1 3-12 2-3 3-2 12-2 1-3-14-3-2-12-2 15-15z"/>
+    <path fill="#171A1F" transform="translate(286,73)" d="m0 0 10 1 3 4v8l-3 5h-14l-3-4v-9l3-4z"/>
+    <path fill="#171A1F" transform="translate(178,135)" d="m0 0h10l4 3v12l-2 3-12 1-4-3-1-4v-7l2-4z"/>
+    <path fill="#171A1F" transform="translate(170,81)" d="m0 0h7l4 4v7l-4 4h-8l-3-3v-9z"/>
+    <path fill="#171A1F" transform="translate(321,30)" d="m0 0h9l2 2v10l-2 2h-11l-2-2v-9z"/>
+  </svg></div>
+  <div class="pill"><span class="dot"></span>PRODUCT MCP STUDIO · BTC PRODUCTS</div>
+  <div class="spacer"></div>
+  <div class="tabs">
+    <button class="tab active" id="tab-studio" onclick="switchView('studio')"><span class="num">01</span>PRODUCT MCP STUDIO</button>
+    <button class="tab" id="tab-surface" onclick="switchView('surface')"><span class="num">02</span>DISTRIBUTION SURFACE</button>
+  </div>
+  <button class="reset-btn" onclick="location.reload()">reset</button>
+</header>
+
+<div class="phasebar">
+  <span class="phase" id="ph-discover">DISCOVER</span>
+  <span class="phase" id="ph-validate">VALIDATE</span>
+  <span class="phase" id="ph-evidence">EVIDENCE</span>
+  <span class="phase" id="ph-policy">POLICY</span>
+  <span class="phase" id="ph-prepare">PREPARE</span>
+  <span class="phase" id="ph-receipt">RECEIPT</span>
+  <span class="note">PROTOTYPE · PRODUCT DATA ILLUSTRATIVE · SETTLEMENT REFERENCES UAT</span>
+</div>
+
+<main>
+
+<!-- ============ VIEW 1 : PRODUCT MCP STUDIO ============ -->
+<section class="view active" id="view-studio">
+  <div class="hero-line">From offering documents to an <span class="accent">agent-ready product.</span></div>
+  <div class="hero-sub">This is where a financial product stops being a PDF. Product terms, eligibility, asset evidence and execution limits are compiled into a machine-readable schema, approved by the product's own roles, and published as a <b>Product MCP</b> — discoverable, validatable and executable under policy.</div>
+  <div class="guide"><span class="gstep">STEP 1 OF 2</span><span id="guide-studio">Review the BTCvp source package below, then compile the product schema. Each document is view-only — click to inspect what the compiler reads.</span></div>
+
+  <div class="cols3">
+
+    <!-- STEP 1 : source package (view-only) -->
+    <div class="card" id="card-docs">
+      <h3><span class="stepnum">1</span>SOURCE PACKAGE — BTCvp<span class="lab illu">ILLUSTRATIVE</span></h3>
+      <div class="sub">The product's governing documents, as provided by the issuer. View-only in this walkthrough — click any document to see the fields the compiler reads.</div>
+      <div id="doclist"></div>
+      <div class="btnrow">
+        <button class="btn accent" id="btn-extract" onclick="startExtraction()">Compile product schema →</button>
+      </div>
+      <div class="tiny-note">Documents are the source of truth — every schema field below carries its source reference.</div>
+    </div>
+
+    <!-- STEP 2 : compiled schema -->
+    <div class="card dim" id="card-schema">
+      <h3><span class="stepnum">2</span>COMPILED PRODUCT SCHEMA</h3>
+      <div class="sub">Machine-readable terms, eligibility, evidence requirements and limits — everything an agent will be bound by.</div>
+      <div class="extract-progress" id="extract-progress"></div>
+      <div id="schema-out"></div>
+    </div>
+
+    <!-- STEP 3 : approvals + MCP -->
+    <div class="card dim" id="card-approve">
+      <h3><span class="stepnum">3</span>APPROVALS → PRODUCT MCP</h3>
+      <div class="sub">The product's own roles sign off before anything becomes callable. Only then is the MCP generated and published.</div>
+
+      <div class="role" id="role-pm">
+        <div class="avatar">PM</div>
+        <div class="rinfo"><div class="rname">Product Manager</div><div class="rdesc">Confirms terms, NAV basis &amp; redemption windows</div></div>
+        <span class="badge" id="pm-badge" hidden>SCHEMA AWAITING REVIEW</span>
+        <button class="btn accent" id="btn-pm" onclick="openReview('pm')" disabled>Review →</button>
+        <span class="rstat ok" id="pm-stat" hidden>APPROVED ✓</span>
+        <div class="review" id="pm-review" hidden>
+          <div class="rv-hint">CONFIRM EACH ITEM TO SIGN — nothing becomes callable until every box is checked</div>
+          <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Product structure &amp; NAV basis</b><span>BTC-denominated vault token · NAV expressed in BTC per token · yield accrues in BTC terms, non-guaranteed (TS §2, §4)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Subscription &amp; redemption terms</b><span>Min 0.5 BTC · per-subscription cap 10 BTC · redemption window with notice period (TS §5)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Strategy &amp; guardrails represented correctly</b><span>Guardrailed vault strategies · capital moves only if pre-execution constraints are satisfied (SO p.3, RF §1)</span></div></div>
+          <button class="btn primary" id="btn-pm-approve" onclick="approveRole('pm')" disabled>Approve as Product Manager — 0/3 confirmed</button>
+        </div>
+      </div>
+      <div class="role" id="role-risk">
+        <div class="avatar">RC</div>
+        <div class="rinfo"><div class="rname">Risk &amp; Compliance</div><div class="rdesc">Signs off eligibility, evidence &amp; execution bounds</div></div>
+        <span class="badge" id="risk-badge" hidden>AWAITING SIGN-OFF</span>
+        <button class="btn accent" id="btn-risk" onclick="openReview('risk')" disabled>Review →</button>
+        <span class="rstat ok" id="risk-stat" hidden>SIGNED ✓</span>
+        <div class="review" id="risk-review" hidden>
+          <div class="rv-hint">THESE BECOME HARD GATES INSIDE THE MCP — an agent cannot talk past them</div>
+          <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Eligibility gates</b><span>Eligible-investor attestation + KYC + jurisdiction allowlist before any prepared transaction (EP §2, §4)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Evidence freshness bound</b><span>Date-stamped NAV + custody / reserve attestation no older than 24h at preparation time (RF §3)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Execution bounds</b><span>Allowlisted settlement rail only · program daily cap 50 BTC · prepared packages expire unexecuted (RF §4)</span></div></div>
+          <button class="btn primary" id="btn-risk-approve" onclick="approveRole('risk')" disabled>Sign off as Risk &amp; Compliance — 0/3 confirmed</button>
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" id="btn-generate" onclick="generateMCP()" disabled>Generate BTCvp Product MCP</button>
+      </div>
+      <div id="mcp-out"></div>
+    </div>
+  </div>
+
+  <!-- registry -->
+  <div class="card ledger-card shelf" id="card-registry">
+    <h3><span class="stepnum">◈</span>PRODUCT REGISTRY<span class="lab proto">PROTOTYPE</span></h3>
+    <div class="sub">Products published here become discoverable by connected agent surfaces. Click a card to read its terms.</div>
+    <div id="shelf-btcvp"><div class="shelf-empty">BTCvp appears here once its MCP is published.</div></div>
+    <div class="prod" onclick="this.classList.toggle('open')">
+      <span class="pico" style="background:#344054">vc</span>
+      <div style="flex:1"><div class="pname">BTCvc<span class="lab illu">ILLUSTRATIVE</span></div>
+        <div class="pdesc">Execution-layer representation · registry card only in this walkthrough</div>
+        <div class="prodterms">
+          BTCvc is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context.
+          It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — which remains at all times
+          under custody control, structurally ring-fenced from execution-layer activity. Losses arising in the execution layer
+          do not transfer liability to custody-held reserves beyond the explicitly authorized deployment scope.
+          <br><br><span style="color:var(--muted)">Its MCP follows the same studio flow you just ran for BTCvp — schema, approvals, publication.</span>
+        </div>
+      </div>
+      <div class="pright"><div class="ptag">REGISTRY CARD</div><div class="ptag">▸ view terms</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEW 2 : DISTRIBUTION SURFACE ============ -->
+<section class="view" id="view-surface">
+  <div class="hero-line">Agents discover and prepare. <span class="accent">Vishwa verifies.</span> Your rails execute.</div>
+  <div class="hero-sub">The distribution partner's side: an agent surface that can find the product, validate a user against its gates, read date-stamped evidence, and prepare an approval-ready transaction — <b>under a mandate your program controls</b>. Nothing here executes on its own.</div>
+  <div class="guide"><span class="gstep">STEP 2 OF 2</span><span id="guide-surface">Use the chips below the chat: discover the product, read its card, prepare one subscription — then watch the deny path prove the policy layer is real.</span></div>
+
+  <div class="cols2">
+    <div>
+      <!-- mandate -->
+      <div class="card">
+        <h3><span class="stepnum">◎</span>PROGRAM MANDATE<span class="lab proto">PROTOTYPE</span></h3>
+        <div class="sub">Set by the distribution program — the agent operates strictly inside it.</div>
+        <div class="mandate">
+          <span class="mtag g">✓ Eligible-investor + KYC gate</span>
+          <span class="mtag g">✓ Jurisdiction allowlist</span>
+          <span class="mtag">Min 0.5 BTC</span>
+          <span class="mtag">Per-subscription cap 10 BTC</span>
+          <span class="mtag">Program daily cap 50 BTC</span>
+          <span class="mtag">Evidence freshness ≤ 24h</span>
+          <span class="mtag">Allowlisted settlement rail only</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="mode">GUARDED PREPARATION · KILL SWITCH ARMED</span>
+          <div class="spacer2"></div>
+          <button class="pause" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
+          <button class="kill" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
+        </div>
+      </div>
+
+      <!-- evidence -->
+      <div class="card" style="margin-top:18px">
+        <h3><span class="stepnum">◈</span>PRODUCT EVIDENCE<span class="lab illu">ILLUSTRATIVE</span></h3>
+        <div class="sub">Date-stamped evidence the policy engine checks before any package is prepared. Stale evidence is a hard stop, not a warning.</div>
+        <div id="evlist"></div>
+        <div class="tiny-note">Freshness bound: 24h. The deny path in the chat flips the reserve attestation stale so you can watch the gate hold.</div>
+      </div>
+
+      <!-- discovered registry -->
+      <div class="card shelf" style="margin-top:18px">
+        <h3><span class="stepnum">◇</span>DISCOVERED PRODUCTS</h3>
+        <div class="sub">What this surface's agent can currently see on the registry.</div>
+        <div id="surface-shelf"><div class="shelf-empty">Nothing discovered yet — ask the agent to discover BTC products.</div></div>
+      </div>
+    </div>
+
+    <!-- agent chat -->
+    <div class="card chat-card">
+      <div class="chat-head">
+        <span class="cdot"></span>
+        <div><b>Distribution Agent</b><br><span>Discovers products, validates users, prepares transactions. The policy engine — not the agent — decides what is prepared.</span></div>
+      </div>
+      <div class="chat-body" id="chat"></div>
+      <div class="chips" id="chips">
+        <button class="chip" onclick="ask('discover')">Discover BTC products</button>
+        <button class="chip" id="chip-card" onclick="ask('card')" disabled>Read the BTCvp product card</button>
+        <button class="chip" id="chip-sub" onclick="ask('subscribe')" disabled>Prepare a 5 BTC subscription — user U-1041</button>
+        <button class="chip" id="chip-deny" onclick="ask('deny')" disabled>Retry with stale evidence — watch the deny</button>
+      </div>
+      <div class="inputrow">
+        <input id="chatinput" placeholder="Ask the agent… e.g. what is BTCvc?" onkeydown="if(event.key==='Enter')sendFree()">
+        <button class="send" onclick="sendFree()">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- audit trail -->
+  <div class="card ledger-card">
+    <h3><span class="stepnum">≡</span>AUDIT TRAIL</h3>
+    <div class="sub">Every publication, discovery, validation, allow and deny is a signed, timestamped receipt — including the denials. Click any receipt to inspect it; export the full log.</div>
+    <div class="audstats" id="audstats"></div>
+    <div class="audbar">
+      <div class="audnote" id="audnote"></div>
+      <button class="btn" onclick="exportEvidence()">Export audit log ↓</button>
+    </div>
+    <div id="ledger"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  DISCOVER · VALIDATE · EVIDENCE · POLICY · PREPARE · RECEIPT<br>
+  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype walkthrough. All product data, figures and yields are illustrative and non-guaranteed. Settlement references are UAT. Agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute.</span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ================= shared utils ================= */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 3400);
+}
+function setPhase(name, mode){
+  const el = document.getElementById('ph-'+name);
+  if(!el) return;
+  el.classList.remove('on','done');
+  if(mode) el.classList.add(mode);
+}
+function nowTS(){ return new Date().toISOString().slice(0,19)+'Z'; }
+function nowHM(){ return new Date().toTimeString().slice(0,5); }
+
+/* ================= state ================= */
+const S = {
+  compiled:false, pmApproved:false, riskApproved:false, mcpGenerated:false, published:false,
+  discovered:false, prepared:false, evidenceStale:false, deniedOnce:false, receipts:0, _chatInit:false,
+};
+const NAV = 1.0034;                 // BTC per BTCvp token (ILLUSTRATIVE)
+const PRODUCT_VERSION = 'btcvp/1.2.0';
+
+/* ================= documents (view-only) ================= */
+const DOCS = [
+  {type:'PDF', name:'BTCvp Strategy Overview', meta:'issuer · 14 pp', rows:[
+    ['Product', 'Yield-bearing, BTC-denominated vault token — users keep BTC exposure while participating in guardrailed vault strategies', 'SO p.2'],
+    ['Coordination', 'AI coordinates allocation across approved strategies; every capital movement is verified against execution constraints before it proceeds', 'SO p.3'],
+    ['Yield basis', 'Yield accrues in BTC terms · indicative, non-guaranteed', 'SO p.5'],
+  ]},
+  {type:'PDF', name:'Strategy & Risk Framework', meta:'issuer · 22 pp', rows:[
+    ['Guardrails', 'Pre-execution constraint checks: mandate, limits, allowlisted venues, evidence freshness', 'RF §1'],
+    ['Evidence bound', 'NAV and reserve attestation must be date-stamped and no older than 24h at preparation', 'RF §3'],
+    ['Execution bounds', 'Allowlisted settlement rail · program daily cap · prepared packages expire unexecuted', 'RF §4'],
+  ]},
+  {type:'PDF', name:'Product Terms v1.2', meta:'issuer · 9 pp', rows:[
+    ['NAV basis', 'Expressed in BTC per token · date-stamped at publication', 'TS §2'],
+    ['Subscription', 'Min 0.5 BTC · per-subscription cap 10 BTC · increments of 0.1 BTC', 'TS §5'],
+    ['Redemption', 'Window-based with notice period · request prepared under the same gates', 'TS §5.3'],
+  ]},
+  {type:'ATT', name:'Reserve Attestation (date-stamped)', meta:'custody · refreshed intra-day', rows:[
+    ['Scope', 'Underlying BTC held under approved custody; reserves attested against outstanding tokens', 'AT §1'],
+    ['Freshness', 'Attestation timestamped · consumed by the policy engine as evidence, not as marketing', 'AT §2'],
+  ]},
+  {type:'ATT', name:'Custody Statement', meta:'custody · monthly', rows:[
+    ['Structure', 'Custody reserve layer is structurally ring-fenced from execution-layer activity', 'CS §2'],
+    ['Boundary', 'Execution-layer losses do not transfer liability to custody-held reserves beyond authorized scope', 'CS §3'],
+  ]},
+];
+
+function renderDocs(){
+  document.getElementById('doclist').innerHTML = DOCS.map((d,i)=>`
+    <div class="doc" id="doc-${i}">
+      <div class="dochead" onclick="document.getElementById('doc-${i}').classList.toggle('open')">
+        <span class="ftype">${d.type}</span><span class="fname">${d.name}</span>
+        <span class="fmeta">${d.meta}</span><span class="chev">▸</span>
+      </div>
+      <div class="docbody">${d.rows.map(r=>`<div class="docrow"><span class="dk">${r[0]}</span><span class="dv">${r[1]}</span><span class="src">${r[2]}</span></div>`).join('')}</div>
+    </div>`).join('');
+}
+
+/* ================= extraction + schema ================= */
+const EXTRACT_STEPS = [
+  'Reading strategy overview — product structure, NAV basis, yield representation',
+  'Parsing risk framework — guardrails, evidence bounds, execution limits',
+  'Parsing product terms — subscription, redemption, caps',
+  'Cross-checking attestations — reserve & custody evidence requirements',
+  'Compiling into a machine-enforceable product schema',
+];
+function startExtraction(){
+  document.getElementById('btn-extract').disabled = true;
+  document.getElementById('card-schema').classList.remove('dim');
+  document.getElementById('guide-studio').textContent = 'Schema compiling — every field keeps its source reference. Next: the product\'s own roles review and sign.';
+  const prog = document.getElementById('extract-progress');
+  prog.innerHTML = EXTRACT_STEPS.map((s,i)=>`<div class="exline" id="ex-${i}"><span class="tick"></span>${s}</div>`).join('');
+  EXTRACT_STEPS.forEach((s,i)=>{
+    setTimeout(()=>{
+      const el = document.getElementById('ex-'+i);
+      el.classList.add('doing'); el.querySelector('.tick').innerHTML = '<span class="spinner"></span>';
+    }, i*700);
+    setTimeout(()=>{
+      const el = document.getElementById('ex-'+i);
+      el.classList.remove('doing'); el.classList.add('done'); el.querySelector('.tick').textContent = '✓';
+      if(i === EXTRACT_STEPS.length-1) showSchema();
+    }, i*700 + 650);
+  });
+}
+
+function showSchema(){
+  document.getElementById('schema-out').innerHTML = `
+    <div class="polgroup"><h4>PRODUCT FACTS · 18</h4>
+      <div class="polrow"><span class="pk">Product</span><span class="pv">BTCvp — yield-bearing, BTC-denominated vault token; holders keep BTC exposure</span><span class="src">SO p.2</span></div>
+      <div class="polrow"><span class="pk">NAV basis</span><span class="pv">BTC per token, date-stamped · currently ${NAV.toFixed(4)} <span class="lab illu">ILLUSTRATIVE</span></span><span class="src">TS §2</span></div>
+      <div class="polrow"><span class="pk">Yield</span><span class="pv">Accrues in BTC terms — indicative and non-guaranteed everywhere it appears</span><span class="src">SO p.5</span></div>
+    </div>
+    <div class="polgroup"><h4>ELIGIBILITY &amp; EVIDENCE RULES · 7</h4>
+      <div class="polrow"><span class="pk">Investor gate</span><span class="pv">Eligible-investor attestation + KYC before any prepared transaction</span><span class="src">EP §2</span></div>
+      <div class="polrow"><span class="pk">Jurisdiction</span><span class="pv">Allowlist screened at validation, enforced again at preparation</span><span class="src">EP §4</span></div>
+      <div class="polrow"><span class="pk">Evidence</span><span class="pv">Date-stamped NAV + reserve attestation ≤ 24h old at preparation — hard stop, not a warning</span><span class="src">RF §3</span></div>
+    </div>
+    <div class="polgroup"><h4>LIMITS &amp; WINDOWS · 6</h4>
+      <div class="polrow"><span class="pk">Subscription</span><span class="pv">Min 0.5 BTC · per-subscription cap 10 BTC · program daily cap 50 BTC</span><span class="src">TS §5</span></div>
+      <div class="polrow"><span class="pk">Redemption</span><span class="pv">Window-based, notice period — request prepared under the same gates</span><span class="src">TS §5.3</span></div>
+      <div class="polrow"><span class="pk">Execution</span><span class="pv">Allowlisted settlement rail only · prepared packages expire unexecuted</span><span class="src">RF §4</span></div>
+    </div>`;
+  S.compiled = true;
+  document.getElementById('card-approve').classList.remove('dim');
+  document.getElementById('role-pm').classList.add('active');
+  document.getElementById('btn-pm').disabled = false;
+  document.getElementById('pm-badge').hidden = false;
+  document.getElementById('guide-studio').textContent = 'Schema compiled. Now run the approvals — Product Manager first, then Risk & Compliance.';
+  toast('Schema compiled — it now routes through the product\'s own approval chain →');
+}
+
+/* role review */
+function openReview(which){
+  document.getElementById('btn-'+which).style.display = 'none';
+  document.getElementById(which+'-badge').hidden = true;
+  document.getElementById(which+'-review').hidden = false;
+}
+function toggleRv(ev, el, which){
+  const cb = el.querySelector('input');
+  if(ev.target !== cb) cb.checked = !cb.checked;
+  el.classList.toggle('checked', cb.checked);
+  const panel = document.getElementById(which+'-review');
+  const total = panel.querySelectorAll('.rvitem').length;
+  const n = panel.querySelectorAll('.rvitem input:checked').length;
+  const ab = document.getElementById('btn-'+which+'-approve');
+  ab.disabled = n < total;
+  ab.textContent = (which==='pm' ? 'Approve as Product Manager' : 'Sign off as Risk & Compliance') + ` — ${n}/${total} confirmed`;
+}
+
+function approveRole(which){
+  const sigId = 'SIG-' + String(++S.receipts).padStart(3,'0');
+  if(which==='pm'){
+    S.pmApproved = true;
+    const card = document.getElementById('role-pm');
+    card.classList.remove('active'); card.classList.add('done');
+    document.getElementById('pm-review').hidden = true;
+    document.getElementById('pm-stat').hidden = false;
+    card.querySelector('.rinfo').insertAdjacentHTML('beforeend', `<div class="sig">3/3 confirmed · ${sigId} · ${nowHM()}</div>`);
+    document.getElementById('role-risk').classList.add('active');
+    document.getElementById('btn-risk').disabled = false;
+    document.getElementById('risk-badge').hidden = false;
+  }
+  if(which==='risk'){
+    S.riskApproved = true;
+    const card = document.getElementById('role-risk');
+    card.classList.remove('active'); card.classList.add('done');
+    document.getElementById('risk-review').hidden = true;
+    document.getElementById('risk-stat').hidden = false;
+    card.querySelector('.rinfo').insertAdjacentHTML('beforeend', `<div class="sig">3/3 gates confirmed · ${sigId} · ${nowHM()}</div>`);
+    document.getElementById('btn-generate').disabled = false;
+    document.getElementById('guide-studio').textContent = 'Both roles signed. Generate the Product MCP — then publish it to the registry.';
+    toast('All roles signed — generate the BTCvp Product MCP');
+  }
+}
+
+function generateMCP(){
+  document.getElementById('btn-generate').disabled = true;
+  document.getElementById('mcp-out').innerHTML = `
+    <div class="mcp-card">
+      <div class="mtitle">
+        <span class="mlogo">vp</span>
+        <div><div class="mname">BTCvp Product MCP</div><div class="msub">compiled from 5 governing documents · ${PRODUCT_VERSION}</div></div>
+        <span class="live">READY</span>
+      </div>
+      <div class="mstat"><span>Knowledge</span><b>18 product facts, source-referenced</b></div>
+      <div class="mstat"><span>Gates</span><b>7 eligibility &amp; evidence rules</b></div>
+      <div class="mstat"><span>Limits</span><b>6 execution bounds</b></div>
+      <div class="mstat" style="border:none"><span>Actions</span><b>5 controlled tools — prepare only, never execute</b></div>
+      <div class="tools">
+        <span class="tool">get_terms()</span><span class="tool">check_eligibility()</span><span class="tool">get_evidence()</span>
+        <span class="tool">prepare_subscription()</span><span class="tool">request_redemption()</span>
+      </div>
+      <div class="manifest">{
+  <span class="k">"mcp"</span>: <span class="s">"btcvp.product.vishwa"</span>,
+  <span class="k">"version"</span>: <span class="s">"${PRODUCT_VERSION}"</span>,
+  <span class="k">"approvals"</span>: [
+    { <span class="k">"role"</span>: <span class="s">"product_manager"</span>,  <span class="k">"confirmed"</span>: <span class="s">"3/3"</span> },
+    { <span class="k">"role"</span>: <span class="s">"risk_compliance"</span>,  <span class="k">"confirmed"</span>: <span class="s">"3/3"</span> }
+  ],
+  <span class="k">"tools"</span>: [
+    { <span class="k">"name"</span>: <span class="s">"get_terms"</span>,             <span class="k">"gates"</span>: [] },
+    { <span class="k">"name"</span>: <span class="s">"check_eligibility"</span>,    <span class="k">"gates"</span>: [<span class="s">"attestation"</span>,<span class="s">"kyc"</span>,<span class="s">"jurisdiction"</span>] },
+    { <span class="k">"name"</span>: <span class="s">"get_evidence"</span>,          <span class="k">"gates"</span>: [<span class="s">"date_stamped"</span>] },
+    { <span class="k">"name"</span>: <span class="s">"prepare_subscription"</span>, <span class="k">"gates"</span>: [<span class="s">"eligibility"</span>,<span class="s">"evidence_fresh_24h"</span>,<span class="s">"caps"</span>,<span class="s">"rail_allowlist"</span>] },
+    { <span class="k">"name"</span>: <span class="s">"request_redemption"</span>,   <span class="k">"gates"</span>: [<span class="s">"holder"</span>,<span class="s">"window"</span>,<span class="s">"notice"</span>] }
+  ],
+  <span class="k">"boundary"</span>: <span class="s">"tools prepare approval-ready packages — execution stays with the program's rails"</span>
+}</div>
+      <div class="btnrow">
+        <button class="btn accent" id="btn-publish" onclick="publishMCP()">Publish to registry</button>
+      </div>
+    </div>`;
+  S.mcpGenerated = true;
+  document.getElementById('mcp-out').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function publishMCP(){
+  if(S.published) return;
+  S.published = true;
+  document.getElementById('btn-publish').disabled = true;
+  document.getElementById('mcp-out').insertAdjacentHTML('beforeend', `
+    <div class="publish-banner">BTCvp is live on the registry — connected agent surfaces can now discover and call it.
+      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('surface')">Open the Distribution Surface →</button>
+    </div>`);
+  document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
+  document.getElementById('guide-studio').innerHTML = '<b>Step 1 complete.</b> BTCvp is published. Switch to the Distribution Surface (tab 02) to experience the partner side.';
+  addLedger('publish', `BTCvp Product MCP published to the registry (${PRODUCT_VERSION}) — 5 tools exposed, gates armed, both role sign-offs recorded in the manifest.`, null,
+    ['schema source-referenced','PM + RC sign-offs recorded','gates armed at publication']);
+  toast('BTCvp published — open the Distribution Surface');
+}
+
+function btcvpShelfCard(isNew){
+  return `
+    <div class="prod${isNew?' newprod':''}" onclick="this.classList.toggle('open')">
+      <span class="pico" style="background:#F7931A">vp</span>
+      <div style="flex:1"><div class="pname">BTCvp${isNew?'<span class="newtag">NEW</span>':''}<span class="lab illu">ILLUSTRATIVE</span></div>
+        <div class="pdesc">Yield-bearing · BTC-denominated vault token · via btcvp.product.vishwa</div>
+        <div class="prodterms">
+          <b>Machine-readable card (get_terms)</b><br>
+          NAV ${NAV.toFixed(4)} BTC/token, date-stamped · yield accrues in BTC terms, indicative &amp; non-guaranteed ·
+          min 0.5 BTC · per-subscription cap 10 BTC · daily cap 50 BTC · evidence freshness ≤ 24h ·
+          redemption window with notice · allowlisted settlement rail only · ${PRODUCT_VERSION}
+        </div>
+      </div>
+      <div class="pright"><div class="pyield">NAV ${NAV.toFixed(4)} BTC</div><div class="ptag">MCP · PUBLISHED</div></div>
+    </div>`;
+}
+
+/* ================= evidence panel ================= */
+function evidenceAge(){ return S.evidenceStale ? '26h ago' : '42 min ago'; }
+function renderEvidence(){
+  const stale = S.evidenceStale;
+  document.getElementById('evlist').innerHTML = `
+    <div class="evrow">
+      <span class="eico">NAV</span>
+      <div><div class="ename">Net asset value</div><div class="edesc">BTC per token · date-stamped at publication</div></div>
+      <div class="eright"><div class="eval">${NAV.toFixed(4)} BTC</div><div class="efresh ok">stamped today ✓</div></div>
+    </div>
+    <div class="evrow${stale?' stalebg':''}">
+      <span class="eico" ${stale?'style="background:var(--red)"':''}>PoR</span>
+      <div><div class="ename">Reserve attestation</div><div class="edesc">Reserves attested against outstanding tokens</div></div>
+      <div class="eright"><div class="eval">attested ${evidenceAge()}</div><div class="efresh ${stale?'stale':'ok'}">${stale?'STALE — exceeds 24h bound ✕':'within 24h bound ✓'}</div></div>
+    </div>
+    <div class="evrow">
+      <span class="eico">CST</span>
+      <div><div class="ename">Custody statement</div><div class="edesc">Reserve layer ring-fenced from execution layer</div></div>
+      <div class="eright"><div class="eval">current period</div><div class="efresh ok">on file ✓</div></div>
+    </div>`;
+}
+
+/* ================= chat ================= */
+const chat = document.getElementById('chat');
+function addMsg(who, html){
+  const m = document.createElement('div');
+  m.className = 'msg ' + who;
+  m.innerHTML = `<div class="who">${who==='user'?'PROGRAM DESK':'DISTRIBUTION AGENT'}</div><div class="bubble">${html}</div>`;
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+  return m;
+}
+function agentReply(html, delay=900){
+  const t = addMsg('agent','<span class="typing"><i></i><i></i><i></i></span>');
+  return new Promise(res=>{
+    setTimeout(()=>{ t.querySelector('.bubble').innerHTML = html; chat.scrollTop = chat.scrollHeight; res(t); }, delay);
+  });
+}
+function agentIntro(){
+  agentReply(`I can <b>discover products, validate users and prepare transactions</b> — inside your program mandate. I never execute: prepared packages go to your rails, and the policy engine's decision (allow or deny) is receipted either way.`, 600);
+}
+
+async function ask(intent, freeText){
+  const labels = {
+    discover:'Discover BTC products on the registry',
+    card:'Read the BTCvp product card',
+    subscribe:'Prepare a 5 BTC subscription for user U-1041',
+    deny:'Retry the same subscription while evidence is stale',
+  };
+  addMsg('user', freeText || labels[intent] || intent);
+
+  if(intent==='discover'){
+    setPhase('discover','on');
+    if(!S.published){
+      await agentReply(`Registry scan complete — I can see <b>BTCvc</b> as a registry card, but <b>BTCvp's MCP has not been published yet</b>. Run the studio flow first (tab 01): compile the schema, collect both sign-offs, publish. Then I can discover and call it here.`);
+      setPhase('discover',null);
+      return;
+    }
+    S.discovered = true;
+    document.getElementById('surface-shelf').innerHTML = btcvpShelfCard(false) + `
+      <div class="prod" onclick="this.classList.toggle('open')">
+        <span class="pico" style="background:#344054">vc</span>
+        <div style="flex:1"><div class="pname">BTCvc</div><div class="pdesc">Execution-layer representation · registry card</div>
+        <div class="prodterms">Execution-layer representation tied to a valid proof-of-reserve state — not ownership of, or a redemption right to, the underlying BTC. Ask me “what is BTCvc?” for the boundary language.</div></div>
+        <div class="pright"><div class="ptag">REGISTRY CARD</div></div>
+      </div>`;
+    await agentReply(`Registry scan complete — <b>1 callable product, 1 registry card</b>:
+      <div class="gates" style="margin-top:8px">
+        <div class="gate"><span class="gi">＋</span><div><b>BTCvp — yield-bearing, BTC-denominated vault token</b><span>Discovered via <code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION} · 5 tools, all prepare-only</span></div></div>
+        <div class="gate"><span class="gi">◇</span><div><b>BTCvc — execution-layer representation</b><span>Registry card only in this walkthrough — same studio flow applies when its MCP is published</span></div></div>
+      </div>
+      I read products through their MCP — terms, gates and evidence requirements — not as tokens. Next: <b>read the BTCvp product card</b>.`);
+    document.getElementById('chip-card').disabled = false;
+    setPhase('discover','done');
+    addLedger('discover', `Agent surface discovered BTCvp (${PRODUCT_VERSION}) on the registry — terms, gates and evidence requirements read via MCP.`, null,
+      ['manifest version pinned','tools enumerated: 5','all tools prepare-only']);
+  }
+
+  if(intent==='card'){
+    await agentReply(`<b>BTCvp product card</b> — machine-readable, via <code>get_terms()</code>: <span class="lab illu">ILLUSTRATIVE</span>
+      <table class="metrics">
+        <tr><td>Structure</td><td class="r">BTC-denominated vault token</td></tr>
+        <tr><td>NAV (date-stamped)</td><td class="r">${NAV.toFixed(4)} BTC / token</td></tr>
+        <tr><td>Yield basis</td><td class="r">accrues in BTC terms · non-guaranteed</td></tr>
+        <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC</td></tr>
+        <tr><td>Program daily cap</td><td class="r">50 BTC</td></tr>
+        <tr><td>Evidence freshness</td><td class="r">≤ 24h at preparation</td></tr>
+        <tr><td>Redemption</td><td class="r">window + notice</td></tr>
+        <tr class="hl"><td>Execution boundary</td><td class="r">prepare-only · your rails execute</td></tr>
+      </table>
+      Holders keep BTC exposure; capital moves only if pre-execution constraints are satisfied. Ready to <b>prepare a subscription</b> — the policy engine will gate it.`);
+    document.getElementById('chip-sub').disabled = false;
+  }
+
+  if(intent==='subscribe'){
+    setPhase('validate','on');
+    await agentReply(`Preparing <b>5.0 BTC → BTCvp</b> for user <b>U-1041</b>. Validation first — <code>check_eligibility()</code>:
+      <div class="gates">
+        <div class="gate"><span class="gi">✓</span><div><b>Eligible-investor attestation</b><span>U-1041 attestation on file, current period</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>KYC</b><span>Passed · program-side verification reference on record</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Jurisdiction allowlist</b><span>U-1041 region on the program allowlist</span></div></div>
+      </div>`, 1100);
+    setPhase('validate','done'); setPhase('evidence','on');
+    await agentReply(`Evidence — <code>get_evidence()</code>, date-stamped:
+      <table class="metrics">
+        <tr><td>NAV</td><td class="r">${NAV.toFixed(4)} BTC/token · stamped today</td></tr>
+        <tr><td>Reserve attestation</td><td class="r">attested ${evidenceAge()}</td></tr>
+        <tr><td>Custody statement</td><td class="r">current period · ring-fenced</td></tr>
+      </table>`, 1000);
+    setPhase('evidence','done'); setPhase('policy','on');
+    await agentReply(`Policy engine decision for <b>5.0 BTC subscription</b>:
+      <div class="gates">
+        <div class="gate"><span class="gi">✓</span><div><b>Amount bounds</b><span>5.0 BTC — above 0.5 min, below the 10 BTC per-subscription cap</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Program daily cap</b><span>5.0 of 50 BTC used today</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation ${evidenceAge()} — within the 24h bound</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Settlement rail</b><span>Program's allowlisted rail — inside the mandate</span></div></div>
+      </div>
+      <span class="verdict ok">ALLOW — package prepared</span>
+      <div class="receipt">✓ prepare_subscription(U-1041, 5.0 BTC)
+  → 4.9831 BTCvp @ NAV ${NAV.toFixed(4)} BTC/token   <span class="w">[ILLUSTRATIVE]</span>
+  → approval-ready package handed to program rails  <span class="w">[UAT]</span>
+    settlement ref PHR-UAT-88213 · custody unchanged
+✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
+  <span class="h">prepared, not executed — execution stays with your rails</span></div>`, 1500);
+    S.prepared = true;
+    setPhase('policy','done'); setPhase('prepare','done'); setPhase('receipt','on');
+    addLedger('prepare', `ALLOW — 5.0 BTC subscription for U-1041 prepared (4.9831 BTCvp @ NAV ${NAV.toFixed(4)}). Package handed to program rails, settlement ref PHR-UAT-88213 (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
+      ['eligibility 3/3 ✓','evidence fresh ✓','caps ✓','rail allowlisted ✓']);
+    document.getElementById('chip-deny').disabled = false;
+    await agentReply(`That's the success path. Now the part that proves the policy layer is real: <b>retry with stale evidence</b> — the same request should be <b>denied, and the denial receipted</b>.`, 900);
+    setTimeout(()=>setPhase('receipt','done'), 1500);
+  }
+
+  if(intent==='deny'){
+    S.evidenceStale = true;
+    renderEvidence();
+    setPhase('policy','on');
+    await agentReply(`Reserve attestation is now <b>26h old</b> (flipped for this walkthrough — see the evidence panel). Same request, same user, same amount:
+      <div class="gates">
+        <div class="gate"><span class="gi">✓</span><div><b>Eligibility</b><span>U-1041 unchanged — still passes 3/3</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Amount &amp; caps</b><span>5.0 BTC — still inside all bounds</span></div></div>
+        <div class="gate bad"><span class="gi">✕</span><div><b>Evidence freshness — EVIDENCE_STALE</b><span>Reserve attestation 26h old exceeds the 24h bound. Hard stop — the agent cannot talk past it.</span></div></div>
+      </div>
+      <span class="verdict no">DENY — nothing was prepared</span>
+      <div class="receipt">✕ prepare_subscription(U-1041, 5.0 BTC) → DENIED
+  reason EVIDENCE_STALE · attestation 26h &gt; 24h bound
+✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · DENY · ${nowTS()}
+  <span class="h">the denial is evidence too — an auditor sees the attempt, the rule, the stop</span></div>
+      To proceed, the evidence has to be refreshed — not the rule relaxed.`, 1600);
+    S.deniedOnce = true;
+    setPhase('policy','done'); setPhase('receipt','on');
+    addLedger('decide', `DENY — same 5.0 BTC subscription refused: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
+      ['eligibility ✓','caps ✓','evidence_freshness ✕ EVIDENCE_STALE']);
+    const m = await agentReply(`<button class="btn accent" onclick="refreshEvidence(this)">Request fresh attestation → re-plan</button>`, 700);
+  }
+}
+
+async function refreshEvidence(btn){
+  btn.disabled = true;
+  S.evidenceStale = false;
+  renderEvidence();
+  addLedger('evidence', `Fresh reserve attestation received (UAT) — evidence panel updated, freshness back inside the 24h bound.`, null,
+    ['attestation re-stamped','freshness bound satisfied']);
+  await agentReply(`Fresh attestation received <span class="lab uat">UAT</span> — re-planning the same request:
+    <div class="gates">
+      <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation re-stamped minutes ago — inside the 24h bound</span></div></div>
+    </div>
+    <span class="verdict ok">ALLOW — package prepared on re-plan</span>
+    <div class="receipt">✓ re-plan → prepare_subscription(U-1041, 5.0 BTC)
+  → 4.9831 BTCvp @ NAV ${NAV.toFixed(4)} · settlement ref PHR-UAT-88219  <span class="w">[UAT]</span>
+✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}</div>
+    Deny → refresh → re-plan, all receipted. That loop — not the subscription itself — is what makes the product safe to distribute through agents.`, 1400);
+  addLedger('prepare', `ALLOW on re-plan — same 5.0 BTC subscription prepared after evidence refresh (settlement ref PHR-UAT-88219, UAT).`, 'allow',
+    ['evidence fresh ✓','all prior gates ✓','re-plan traced to original deny']);
+  setPhase('receipt','done');
+  document.getElementById('guide-surface').innerHTML = '<b>Walkthrough complete.</b> Product card · allow · deny · re-plan — every decision is in the audit trail below, exportable.';
+}
+
+/* free text */
+function sendFree(){
+  const inp = document.getElementById('chatinput');
+  const v = inp.value.trim(); if(!v) return;
+  inp.value = '';
+  const lower = v.toLowerCase();
+  if(lower.includes('btcvc')){
+    addMsg('user', v);
+    return agentReply(`<b>BTCvc</b> is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context. It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — the custody reserve layer is structurally ring-fenced, and execution-layer losses do not transfer liability to custody-held reserves beyond the explicitly authorized scope. In this walkthrough it appears as a registry card; its MCP follows the same studio flow as BTCvp.`);
+  }
+  if(lower.includes('discover')||lower.includes('registry')||lower.includes('find')) return ask('discover', v);
+  if(lower.includes('card')||lower.includes('terms')||lower.includes('nav')) return ask('card', v);
+  if(lower.includes('redeem')||lower.includes('redemption')){
+    addMsg('user', v);
+    return agentReply(`Redemptions run through <code>request_redemption()</code> under the same gates — holder check, redemption window, notice period, fresh evidence — and produce the same allow/deny receipts. This walkthrough demonstrates the subscription path; the redemption path is identical in structure.`);
+  }
+  if(lower.includes('stale')||lower.includes('deny')||lower.includes('refuse')) return ask('deny', v);
+  if(lower.includes('subscribe')||lower.includes('prepare')||lower.includes('btc')) return ask('subscribe', v);
+  if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')){
+    addMsg('user', v);
+    return agentReply(`Your program mandate: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, program daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I prepare inside it; the policy engine decides; every decision is receipted.`);
+  }
+  addMsg('user', v);
+  agentReply(`I can <b>discover BTC products</b>, read the <b>BTCvp product card</b>, <b>prepare a subscription</b> (watch the gates), or show the <b>deny path</b> with stale evidence. You can also ask “what is BTCvc?”`);
+}
+
+/* ================= audit trail ================= */
+const LEDGER = [];
+const ACTORS = {publish:'registry.vishwa', discover:'agent.surface', evidence:'evidence.service', decide:'policy.engine.v1', prepare:'policy.engine.v1', control:'program:ops-admin'};
+function rcpId(){ return 'RCP-' + String(S.receipts + 1).padStart(4,'0'); }
+
+function addLedger(tag, text, status, checks){
+  S.receipts++;
+  LEDGER.push({
+    seq: LEDGER.length + 1,
+    id: 'RCP-' + String(LEDGER.length + 1).padStart(4,'0'),
+    ts: nowTS(),
+    actor: ACTORS[tag] || tag,
+    tag, text, status: status || null,
+    policy_checks: checks || [],
+  });
+  renderLedger();
+}
+
+function renderLedger(){
+  const l = document.getElementById('ledger');
+  l.innerHTML = [...LEDGER].reverse().map(e => {
+    const st = e.status ? `<span class="lstatus ${e.status}" style="margin-left:8px">${e.status.toUpperCase()}</span>` : '';
+    return `<div class="lentry" data-seq="${e.seq}" onclick="toggleReceipt(event,this)">
+      <span class="ltag ${e.tag}">${e.tag.toUpperCase()}</span>
+      <div class="ltxt">${e.text}${st}</div>
+      <span class="lhash">${e.id} · ${e.ts.slice(11,19)}</span>
+      <div class="ldetail" hidden>${receiptJSON(e)}</div>
+    </div>`;
+  }).join('');
+  const checks = LEDGER.reduce((n,e)=>n+e.policy_checks.length, 0);
+  const denies = LEDGER.filter(e=>e.status==='deny').length;
+  document.getElementById('audstats').innerHTML = `
+    <div class="stat"><b>${LEDGER.length}</b><span>RECEIPTS</span></div>
+    <div class="stat"><b>${checks}</b><span>POLICY CHECKS RECORDED</span></div>
+    <div class="stat"><b>${denies}</b><span>DENIED &amp; RECEIPTED</span></div>
+    <div class="stat"><b>0</b><span>OVERRIDES / GAPS</span></div>`;
+  document.getElementById('audnote').textContent =
+    `Complete trail — ${LEDGER.length} receipts, allows and denies alike, no overrides, no gaps`;
+}
+
+function receiptJSON(e){
+  const checks = e.policy_checks.length
+    ? `[ <span class="s">"${e.policy_checks.join('"</span>, <span class="s">"')}"</span> ]` : '[]';
+  return `{
+  <span class="k">"receipt"</span>: <span class="s">"${e.id}"</span>,  <span class="k">"ts"</span>: <span class="s">"${e.ts}"</span>,
+  <span class="k">"actor"</span>: <span class="s">"${e.actor}"</span>,
+  <span class="k">"product"</span>: <span class="s">"${PRODUCT_VERSION}"</span>,
+  <span class="k">"action"</span>: <span class="s">"${e.tag.toUpperCase()}${e.status ? ' · '+e.status.toUpperCase() : ''}"</span>,
+  <span class="k">"policy_checks"</span>: ${checks}
+}`;
+}
+
+function toggleReceipt(ev, el){
+  if(ev.target.closest('.ldetail')) return;
+  const d = el.querySelector('.ldetail');
+  d.hidden = !d.hidden;
+}
+
+function exportEvidence(){
+  const pack = {
+    ledger: 'btcvp.program.audit',
+    product_version: PRODUCT_VERSION,
+    exported_at: new Date().toISOString(),
+    labels: 'PROTOTYPE walkthrough · product data ILLUSTRATIVE · settlement references UAT',
+    receipts: LEDGER.map(e => ({receipt:e.id, ts:e.ts, actor:e.actor, action:e.tag, status:e.status, policy_checks:e.policy_checks, memo:e.text.replace(/<[^>]+>/g,'')})),
+  };
+  const blob = new Blob([JSON.stringify(pack, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'btcvp-audit-log.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Audit log exported — every allow and deny, with labels');
+}
+
+/* ================= view switch + boot ================= */
+function switchView(v){
+  document.getElementById('view-studio').classList.toggle('active', v==='studio');
+  document.getElementById('view-surface').classList.toggle('active', v==='surface');
+  document.getElementById('tab-studio').classList.toggle('active', v==='studio');
+  document.getElementById('tab-surface').classList.toggle('active', v==='surface');
+  window.scrollTo({top:0, behavior:'instant'});
+  if(v==='surface' && !S._chatInit){ S._chatInit = true; agentIntro(); }
+}
+
+renderDocs();
+renderEvidence();
+
+/* seed the trail */
+addLedger('control', `Program ops-admin recorded the distribution mandate — eligibility gates, caps, evidence freshness bound, allowlisted rail, kill switch armed. Agent scope: prepare only.`, null,
+  ['mandate recorded','agent scope: prepare-only','kill switch armed']);
+</script>
+</body>
+</html>
