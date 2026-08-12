@@ -80,7 +80,7 @@
   .guide .gstep{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--accent);color:#fff;border-radius:5px;padding:3px 8px;letter-spacing:.08em;flex:none}
 
   .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-  @media(max-width:1100px){.cols3{grid-template-columns:1fr}}
+  @media(max-width:880px){.cols3{grid-template-columns:1fr}}
   .cols2{display:grid;grid-template-columns:440px 1fr;gap:18px;align-items:start}
   @media(max-width:1100px){.cols2{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
@@ -121,8 +121,9 @@
   .doc .ftype{font-family:var(--mono);font-size:9px;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:3px 5px;flex:none}
   .doc .fname{font-size:12.5px;font-weight:600;flex:1}
   .doc .fmeta{font-size:10px;color:var(--muted);white-space:nowrap}
-  .doc .chev{color:var(--muted);font-size:11px;flex:none;transition:transform .15s}
-  .doc.open .chev{transform:rotate(90deg)}
+  .doc .chev{color:var(--accent);font-size:10.5px;font-weight:650;flex:none;white-space:nowrap}
+  .doc.open .chev::after{content:'Hide ▴'}
+  .doc:not(.open) .chev::after{content:'View ▾'}
   .docbody{display:none;border-top:1px dashed var(--line);padding:10px 12px;background:#FAFBFC}
   .doc.open .docbody{display:block;animation:pop .2s ease}
   .docrow{display:flex;gap:9px;padding:5px 0;font-size:12px;align-items:flex-start}
@@ -378,35 +379,33 @@
 
 <!-- ============ VIEW 1 : PRODUCT MCP STUDIO ============ -->
 <section class="view active" id="view-studio">
-  <div class="hero-line">From offering documents to an <span class="accent">agent-ready product.</span></div>
-  <div class="hero-sub">This is where a financial product stops being a PDF. Product terms, eligibility, asset evidence and execution limits are compiled into a machine-readable schema, approved by the product's own roles, and published as a <b>Product MCP</b> — discoverable, validatable and executable under policy.</div>
-  <div class="guide"><span class="gstep">STEP 1 OF 2</span><span id="guide-studio">Review the BTCvp source package below, then compile the product schema. Each document is view-only — click to inspect what the compiler reads.</span></div>
+  <div class="hero-line">From offering documents to an <span class="accent">agent-ready product</span> — three steps, left to right.</div>
+  <div class="hero-sub" id="guide-studio">Documents → schema → approvals &amp; publish. Start with step 1: compile the BTCvp package.</div>
 
   <div class="cols3">
 
     <!-- STEP 1 : source package (view-only) -->
     <div class="card" id="card-docs">
-      <h3><span class="stepnum">1</span>SOURCE PACKAGE — BTCvp<span class="lab illu">ILLUSTRATIVE</span></h3>
-      <div class="sub">The product's governing documents, as provided by the issuer. View-only in this walkthrough — click any document to see the fields the compiler reads.</div>
+      <h3><span class="stepnum">1</span>SOURCE DOCUMENTS<span class="lab illu">ILLUSTRATIVE</span></h3>
+      <div class="sub">The issuer's governing documents, view-only.</div>
       <div id="doclist"></div>
       <div class="btnrow">
         <button class="btn accent" id="btn-extract" onclick="startExtraction()">Compile product schema →</button>
       </div>
-      <div class="tiny-note">Documents are the source of truth — every schema field below carries its source reference.</div>
     </div>
 
     <!-- STEP 2 : compiled schema -->
     <div class="card dim" id="card-schema">
-      <h3><span class="stepnum">2</span>COMPILED PRODUCT SCHEMA</h3>
-      <div class="sub">Machine-readable terms, eligibility, evidence requirements and limits — everything an agent will be bound by.</div>
+      <h3><span class="stepnum">2</span>PRODUCT SCHEMA</h3>
+      <div class="sub">Machine-readable — every field keeps its source reference.</div>
       <div class="extract-progress" id="extract-progress"></div>
       <div id="schema-out"></div>
     </div>
 
     <!-- STEP 3 : approvals + MCP -->
     <div class="card dim" id="card-approve">
-      <h3><span class="stepnum">3</span>APPROVALS → PRODUCT MCP</h3>
-      <div class="sub">The product's own roles sign off before anything becomes callable. Only then is the MCP generated and published.</div>
+      <h3><span class="stepnum">3</span>APPROVE &amp; PUBLISH</h3>
+      <div class="sub">Two role sign-offs, then the MCP goes live.</div>
 
       <div class="role" id="role-pm">
         <div class="avatar">PM</div>
@@ -447,7 +446,7 @@
   <!-- registry -->
   <div class="card ledger-card shelf" id="card-registry">
     <h3><span class="stepnum">◈</span>PRODUCT REGISTRY<span class="lab proto">PROTOTYPE</span></h3>
-    <div class="sub">Products published here become discoverable by connected agent surfaces. Click a card to read its terms.</div>
+    <div class="sub">Published products, discoverable by connected agents.</div>
     <div id="shelf-btcvp"><div class="shelf-empty">BTCvp appears here once its MCP is published.</div></div>
     <div class="prod" onclick="this.classList.toggle('open')">
       <span class="pico" style="background:#344054">vc</span>
@@ -469,7 +468,7 @@
 <!-- ============ VIEW 2 : TREASURY AGENT ============ -->
 <section class="view" id="view-surface">
   <div class="hero-line">Put idle BTC to work. <span class="accent">Keep BTC exposure.</span> Stay in control.</div>
-  <div class="hero-sub">You are an institutional treasury holding BTC. Talk to your agent in plain language — it reads your positions, finds the product, and prepares the transaction. <b>It never executes:</b> the policy engine gates every step, and your rails move the money.</div>
+  <div class="hero-sub">You are an institutional treasury. Just talk to the agent — it prepares, the policy engine gates, your rails execute.</div>
 
   <!-- agent chat -->
   <div class="card chat-card chat-solo">
@@ -572,7 +571,7 @@ function renderDocs(){
     <div class="doc" id="doc-${i}">
       <div class="dochead" onclick="document.getElementById('doc-${i}').classList.toggle('open')">
         <span class="ftype">${d.type}</span><span class="fname">${d.name}</span>
-        <span class="fmeta">${d.meta}</span><span class="chev">▸</span>
+        <span class="fmeta">${d.meta}</span><span class="chev"></span>
       </div>
       <div class="docbody">${d.rows.map(r=>`<div class="docrow"><span class="dk">${r[0]}</span><span class="dv">${r[1]}</span><span class="src">${r[2]}</span></div>`).join('')}</div>
     </div>`).join('');
@@ -589,7 +588,7 @@ const EXTRACT_STEPS = [
 function startExtraction(){
   document.getElementById('btn-extract').disabled = true;
   document.getElementById('card-schema').classList.remove('dim');
-  document.getElementById('guide-studio').textContent = 'Schema compiling — every field keeps its source reference. Next: the product\'s own roles review and sign.';
+  document.getElementById('guide-studio').textContent = 'Step 2 — schema compiling, every field keeps its source reference.';
   const prog = document.getElementById('extract-progress');
   prog.innerHTML = EXTRACT_STEPS.map((s,i)=>`<div class="exline" id="ex-${i}"><span class="tick"></span>${s}</div>`).join('');
   EXTRACT_STEPS.forEach((s,i)=>{
@@ -627,8 +626,8 @@ function showSchema(){
   document.getElementById('role-pm').classList.add('active');
   document.getElementById('btn-pm').disabled = false;
   document.getElementById('pm-badge').hidden = false;
-  document.getElementById('guide-studio').textContent = 'Schema compiled. Now run the approvals — Product Manager first, then Risk & Compliance.';
-  toast('Schema compiled — it now routes through the product\'s own approval chain →');
+  document.getElementById('guide-studio').textContent = 'Step 3 — approvals: Product Manager first, then Risk & Compliance.';
+  toast('Schema compiled — now step 3, the approval chain →');
 }
 
 /* role review */
@@ -670,7 +669,7 @@ function approveRole(which){
     document.getElementById('risk-stat').hidden = false;
     card.querySelector('.rinfo').insertAdjacentHTML('beforeend', `<div class="sig">3/3 gates confirmed · ${sigId} · ${nowHM()}</div>`);
     document.getElementById('btn-generate').disabled = false;
-    document.getElementById('guide-studio').textContent = 'Both roles signed. Generate the Product MCP — then publish it to the registry.';
+    document.getElementById('guide-studio').textContent = 'Both roles signed — generate the Product MCP, then publish.';
     toast('All roles signed — generate the BTCvp Product MCP');
   }
 }
@@ -725,7 +724,7 @@ function publishMCP(){
       <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('surface')">Open the Treasury Agent →</button>
     </div>`);
   document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
-  document.getElementById('guide-studio').innerHTML = '<b>Step 1 complete.</b> BTCvp is published. Open the <b>Treasury Agent</b> (tab 02) and experience it as the holder — in plain language.';
+  document.getElementById('guide-studio').innerHTML = '<b>Published.</b> Now open the <b>Treasury Agent</b> (tab 02) and use it as the holder.';
   addLedger('publish', `BTCvp Product MCP published to the registry (${PRODUCT_VERSION}) — 5 tools exposed, gates armed, both role sign-offs recorded in the manifest.`, null,
     ['schema source-referenced','PM + RC sign-offs recorded','gates armed at publication']);
   toast('BTCvp published — open the Distribution Surface');
