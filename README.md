@@ -8,7 +8,7 @@ Flow (per internal story alignment doc, §3 Product Demo):
 `DISCOVER → VALIDATE → EVIDENCE → POLICY → PREPARE → RECEIPT`
 
 - **Tab 01 — Product MCP Studio:** BTCvp source package (view-only documents) → compiled schema with source references → PM + Risk sign-offs → MCP manifest (5 prepare-only tools incl. `get_evidence()`) → publish to registry. BTCvc appears as a registry card only, with its execution-layer boundary language.
-- **Tab 02 — Distribution Surface:** agent discovers BTCvp, reads the machine-readable card, prepares one subscription (**ALLOW**), then retries with stale reserve attestation (**DENY — EVIDENCE_STALE**), refreshes evidence, and re-plans (**ALLOW**). Every decision — including the deny — is a receipted, exportable audit entry.
+- **Tab 02 — Treasury Agent:** you are an institutional treasury holding 120 BTC (96 idle). One plain-language chat: ask for your positions, ask to put idle BTC to work (agent discovers BTCvp and explains why it fits), subscribe any amount (**ALLOW** — positions update in-chat), try above the 10 BTC cap (**DENY — CAP_BREACH**), or ask "what if the evidence goes stale?" for the **DENY — EVIDENCE_STALE → refresh → re-plan** arc. Every decision receipted and exportable.
 
 Language discipline: agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute. No volume claims. Every component labeled PROTOTYPE / ILLUSTRATIVE / UAT.
 

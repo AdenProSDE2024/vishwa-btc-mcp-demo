@@ -240,6 +240,8 @@
 
   /* chat */
   .chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:640px}
+  .chat-solo{max-width:920px;margin:0 auto;min-height:700px}
+  .chat-solo .chat-body{max-height:none;min-height:440px}
   .chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#FAFBFC}
   .chat-head .cdot{width:9px;height:9px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 3px #D3F5E2}
   .chat-head b{font-size:13.5px}
@@ -357,7 +359,7 @@
   <div class="spacer"></div>
   <div class="tabs">
     <button class="tab active" id="tab-studio" onclick="switchView('studio')"><span class="num">01</span>PRODUCT MCP STUDIO</button>
-    <button class="tab" id="tab-surface" onclick="switchView('surface')"><span class="num">02</span>DISTRIBUTION SURFACE</button>
+    <button class="tab" id="tab-surface" onclick="switchView('surface')"><span class="num">02</span>TREASURY AGENT</button>
   </div>
   <button class="reset-btn" onclick="location.reload()">reset</button>
 </header>
@@ -464,68 +466,30 @@
   </div>
 </section>
 
-<!-- ============ VIEW 2 : DISTRIBUTION SURFACE ============ -->
+<!-- ============ VIEW 2 : TREASURY AGENT ============ -->
 <section class="view" id="view-surface">
-  <div class="hero-line">Agents discover and prepare. <span class="accent">Vishwa verifies.</span> Your rails execute.</div>
-  <div class="hero-sub">The distribution partner's side: an agent surface that can find the product, validate a user against its gates, read date-stamped evidence, and prepare an approval-ready transaction — <b>under a mandate your program controls</b>. Nothing here executes on its own.</div>
-  <div class="guide"><span class="gstep">STEP 2 OF 2</span><span id="guide-surface">Use the chips below the chat: discover the product, read its card, prepare one subscription — then watch the deny path prove the policy layer is real.</span></div>
+  <div class="hero-line">Put idle BTC to work. <span class="accent">Keep BTC exposure.</span> Stay in control.</div>
+  <div class="hero-sub">You are an institutional treasury holding BTC. Talk to your agent in plain language — it reads your positions, finds the product, and prepares the transaction. <b>It never executes:</b> the policy engine gates every step, and your rails move the money.</div>
 
-  <div class="cols2">
-    <div>
-      <!-- mandate -->
-      <div class="card">
-        <h3><span class="stepnum">◎</span>PROGRAM MANDATE<span class="lab proto">PROTOTYPE</span></h3>
-        <div class="sub">Set by the distribution program — the agent operates strictly inside it.</div>
-        <div class="mandate">
-          <span class="mtag g">✓ Eligible-investor + KYC gate</span>
-          <span class="mtag g">✓ Jurisdiction allowlist</span>
-          <span class="mtag">Min 0.5 BTC</span>
-          <span class="mtag">Per-subscription cap 10 BTC</span>
-          <span class="mtag">Program daily cap 50 BTC</span>
-          <span class="mtag">Evidence freshness ≤ 24h</span>
-          <span class="mtag">Allowlisted settlement rail only</span>
-        </div>
-        <div class="ctrl-row">
-          <span class="mode">GUARDED PREPARATION · KILL SWITCH ARMED</span>
-          <div class="spacer2"></div>
-          <button class="pause" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
-          <button class="kill" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
-        </div>
-      </div>
-
-      <!-- evidence -->
-      <div class="card" style="margin-top:18px">
-        <h3><span class="stepnum">◈</span>PRODUCT EVIDENCE<span class="lab illu">ILLUSTRATIVE</span></h3>
-        <div class="sub">Date-stamped evidence the policy engine checks before any package is prepared. Stale evidence is a hard stop, not a warning.</div>
-        <div id="evlist"></div>
-        <div class="tiny-note">Freshness bound: 24h. The deny path in the chat flips the reserve attestation stale so you can watch the gate hold.</div>
-      </div>
-
-      <!-- discovered registry -->
-      <div class="card shelf" style="margin-top:18px">
-        <h3><span class="stepnum">◇</span>DISCOVERED PRODUCTS</h3>
-        <div class="sub">What this surface's agent can currently see on the registry.</div>
-        <div id="surface-shelf"><div class="shelf-empty">Nothing discovered yet — ask the agent to discover BTC products.</div></div>
-      </div>
+  <!-- agent chat -->
+  <div class="card chat-card chat-solo">
+    <div class="chat-head">
+      <span class="cdot"></span>
+      <div><b>Treasury Agent</b><br><span>Reads your positions · discovers products on the registry · prepares transactions under your mandate — the policy engine decides what goes through</span></div>
+      <div class="spacer2"></div>
+      <button class="pause" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
+      <button class="kill" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
     </div>
-
-    <!-- agent chat -->
-    <div class="card chat-card">
-      <div class="chat-head">
-        <span class="cdot"></span>
-        <div><b>Distribution Agent</b><br><span>Discovers products, validates users, prepares transactions. The policy engine — not the agent — decides what is prepared.</span></div>
-      </div>
-      <div class="chat-body" id="chat"></div>
-      <div class="chips" id="chips">
-        <button class="chip" onclick="ask('discover')">Discover BTC products</button>
-        <button class="chip" id="chip-card" onclick="ask('card')" disabled>Read the BTCvp product card</button>
-        <button class="chip" id="chip-sub" onclick="ask('subscribe')" disabled>Prepare a 5 BTC subscription — user U-1041</button>
-        <button class="chip" id="chip-deny" onclick="ask('deny')" disabled>Retry with stale evidence — watch the deny</button>
-      </div>
-      <div class="inputrow">
-        <input id="chatinput" placeholder="Ask the agent… e.g. what is BTCvc?" onkeydown="if(event.key==='Enter')sendFree()">
-        <button class="send" onclick="sendFree()">↑</button>
-      </div>
+    <div class="chat-body" id="chat"></div>
+    <div class="chips" id="chips">
+      <button class="chip" onclick="ask('positions')">What's in my treasury?</button>
+      <button class="chip" onclick="ask('discover')">Put my idle BTC to work</button>
+      <button class="chip" id="chip-sub" onclick="ask('subscribe')" disabled>Subscribe 5 BTC to BTCvp</button>
+      <button class="chip" id="chip-deny" onclick="ask('deny')" disabled>Subscribe 30 BTC</button>
+    </div>
+    <div class="inputrow">
+      <input id="chatinput" placeholder="Type anything… e.g. subscribe 3 btc · what's my mandate · what is BTCvc" onkeydown="if(event.key==='Enter')sendFree()">
+      <button class="send" onclick="sendFree()">↑</button>
     </div>
   </div>
 
@@ -571,6 +535,7 @@ function nowHM(){ return new Date().toTimeString().slice(0,5); }
 const S = {
   compiled:false, pmApproved:false, riskApproved:false, mcpGenerated:false, published:false,
   discovered:false, prepared:false, evidenceStale:false, deniedOnce:false, receipts:0, _chatInit:false,
+  dailyUsed:0, _retryAmt:0,
 };
 const NAV = 1.0034;                 // BTC per BTCvp token (ILLUSTRATIVE)
 const PRODUCT_VERSION = 'btcvp/1.2.0';
@@ -756,11 +721,11 @@ function publishMCP(){
   S.published = true;
   document.getElementById('btn-publish').disabled = true;
   document.getElementById('mcp-out').insertAdjacentHTML('beforeend', `
-    <div class="publish-banner">BTCvp is live on the registry — connected agent surfaces can now discover and call it.
-      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('surface')">Open the Distribution Surface →</button>
+    <div class="publish-banner">BTCvp is live on the registry — connected agents can now discover and call it.
+      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('surface')">Open the Treasury Agent →</button>
     </div>`);
   document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
-  document.getElementById('guide-studio').innerHTML = '<b>Step 1 complete.</b> BTCvp is published. Switch to the Distribution Surface (tab 02) to experience the partner side.';
+  document.getElementById('guide-studio').innerHTML = '<b>Step 1 complete.</b> BTCvp is published. Open the <b>Treasury Agent</b> (tab 02) and experience it as the holder — in plain language.';
   addLedger('publish', `BTCvp Product MCP published to the registry (${PRODUCT_VERSION}) — 5 tools exposed, gates armed, both role sign-offs recorded in the manifest.`, null,
     ['schema source-referenced','PM + RC sign-offs recorded','gates armed at publication']);
   toast('BTCvp published — open the Distribution Surface');
@@ -783,26 +748,18 @@ function btcvpShelfCard(isNew){
     </div>`;
 }
 
-/* ================= evidence panel ================= */
+/* ================= treasury positions ================= */
 function evidenceAge(){ return S.evidenceStale ? '26h ago' : '42 min ago'; }
-function renderEvidence(){
-  const stale = S.evidenceStale;
-  document.getElementById('evlist').innerHTML = `
-    <div class="evrow">
-      <span class="eico">NAV</span>
-      <div><div class="ename">Net asset value</div><div class="edesc">BTC per token · date-stamped at publication</div></div>
-      <div class="eright"><div class="eval">${NAV.toFixed(4)} BTC</div><div class="efresh ok">stamped today ✓</div></div>
-    </div>
-    <div class="evrow${stale?' stalebg':''}">
-      <span class="eico" ${stale?'style="background:var(--red)"':''}>PoR</span>
-      <div><div class="ename">Reserve attestation</div><div class="edesc">Reserves attested against outstanding tokens</div></div>
-      <div class="eright"><div class="eval">attested ${evidenceAge()}</div><div class="efresh ${stale?'stale':'ok'}">${stale?'STALE — exceeds 24h bound ✕':'within 24h bound ✓'}</div></div>
-    </div>
-    <div class="evrow">
-      <span class="eico">CST</span>
-      <div><div class="ename">Custody statement</div><div class="edesc">Reserve layer ring-fenced from execution layer</div></div>
-      <div class="eright"><div class="eval">current period</div><div class="efresh ok">on file ✓</div></div>
-    </div>`;
+const POS = { idle: 96.0, float: 24.0, vp: 0 };   // BTC · BTC · BTCvp tokens (ILLUSTRATIVE)
+function positionsCard(highlightVp){
+  const vpBtc = POS.vp * NAV;
+  const total = POS.idle + POS.float + vpBtc;
+  return `<table class="metrics">
+      <tr><td>Idle BTC · custody</td><td class="r">${POS.idle.toFixed(4)} BTC</td></tr>
+      <tr><td>Operational float</td><td class="r">${POS.float.toFixed(4)} BTC</td></tr>
+      <tr${highlightVp?' class="hl"':''}><td>BTCvp · vault token${POS.vp?'':' — none yet'}</td><td class="r">${POS.vp?POS.vp.toFixed(4)+' tok ≈ '+vpBtc.toFixed(4)+' BTC':'—'}</td></tr>
+      <tr class="hl"><td>Total treasury (BTC terms)</td><td class="r">${total.toFixed(4)} BTC</td></tr>
+    </table>`;
 }
 
 /* ================= chat ================= */
@@ -810,7 +767,7 @@ const chat = document.getElementById('chat');
 function addMsg(who, html){
   const m = document.createElement('div');
   m.className = 'msg ' + who;
-  m.innerHTML = `<div class="who">${who==='user'?'PROGRAM DESK':'DISTRIBUTION AGENT'}</div><div class="bubble">${html}</div>`;
+  m.innerHTML = `<div class="who">${who==='user'?'YOU · TREASURY':'TREASURY AGENT'}</div><div class="bubble">${html}</div>`;
   chat.appendChild(m);
   chat.scrollTop = chat.scrollHeight;
   return m;
@@ -822,143 +779,157 @@ function agentReply(html, delay=900){
   });
 }
 function agentIntro(){
-  agentReply(`I can <b>discover products, validate users and prepare transactions</b> — inside your program mandate. I never execute: prepared packages go to your rails, and the policy engine's decision (allow or deny) is receipted either way.`, 600);
+  agentReply(`Good to see you. Your treasury holds <b>120 BTC</b> — <b>96 BTC sitting idle</b> in custody, 24 BTC in operational float. <span class="lab illu">ILLUSTRATIVE</span><br><br>
+    I can put idle BTC to work <b>without giving up BTC exposure or custody</b> — I discover products, check your eligibility and the product's evidence, and prepare the transaction. I never execute: the policy engine gates every step, your rails move the funds, and every decision is receipted.<br><br>
+    Try: <i>"What's in my treasury?"</i> or <i>"Put my idle BTC to work."</i>`, 700);
 }
 
-async function ask(intent, freeText){
+async function ask(intent, freeText, amt){
   const labels = {
-    discover:'Discover BTC products on the registry',
-    card:'Read the BTCvp product card',
-    subscribe:'Prepare a 5 BTC subscription for user U-1041',
-    deny:'Retry the same subscription while evidence is stale',
+    positions:"What's in my treasury?",
+    discover:'Put my idle BTC to work — I want to keep BTC exposure',
+    subscribe:'Subscribe 5 BTC to BTCvp',
+    deny:'Subscribe 30 BTC',
   };
   addMsg('user', freeText || labels[intent] || intent);
+
+  if(intent==='positions'){
+    await agentReply(`Here's your treasury right now: <span class="lab illu">ILLUSTRATIVE</span>
+      ${positionsCard(false)}
+      <b>${POS.idle.toFixed(0)} BTC is idle</b> — held in custody, earning nothing. ${POS.vp?'Your BTCvp position accrues yield in BTC terms.':'If you want it working without giving up BTC exposure, say <i>"put my idle BTC to work."</i>'}`);
+  }
 
   if(intent==='discover'){
     setPhase('discover','on');
     if(!S.published){
-      await agentReply(`Registry scan complete — I can see <b>BTCvc</b> as a registry card, but <b>BTCvp's MCP has not been published yet</b>. Run the studio flow first (tab 01): compile the schema, collect both sign-offs, publish. Then I can discover and call it here.`);
+      await agentReply(`I scanned the registry — <b>BTCvc</b> is listed as a registry card, but <b>BTCvp's MCP hasn't been published yet</b>, so I can't read its terms or prepare anything against it.<br><br>That's the point of the studio: a product only becomes usable to me after its schema is compiled, signed off and published. <b>Run tab 01 first</b>, then come back.`);
       setPhase('discover',null);
       return;
     }
     S.discovered = true;
-    document.getElementById('surface-shelf').innerHTML = btcvpShelfCard(false) + `
-      <div class="prod" onclick="this.classList.toggle('open')">
-        <span class="pico" style="background:#344054">vc</span>
-        <div style="flex:1"><div class="pname">BTCvc</div><div class="pdesc">Execution-layer representation · registry card</div>
-        <div class="prodterms">Execution-layer representation tied to a valid proof-of-reserve state — not ownership of, or a redemption right to, the underlying BTC. Ask me “what is BTCvc?” for the boundary language.</div></div>
-        <div class="pright"><div class="ptag">REGISTRY CARD</div></div>
-      </div>`;
-    await agentReply(`Registry scan complete — <b>1 callable product, 1 registry card</b>:
+    await agentReply(`I found a match on the registry. <b>BTCvp</b> — a vault token designed for exactly this: <span class="lab illu">ILLUSTRATIVE</span>
       <div class="gates" style="margin-top:8px">
-        <div class="gate"><span class="gi">＋</span><div><b>BTCvp — yield-bearing, BTC-denominated vault token</b><span>Discovered via <code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION} · 5 tools, all prepare-only</span></div></div>
-        <div class="gate"><span class="gi">◇</span><div><b>BTCvc — execution-layer representation</b><span>Registry card only in this walkthrough — same studio flow applies when its MCP is published</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>You keep BTC exposure</b><span>The token is BTC-denominated — NAV is ${NAV.toFixed(4)} BTC per token, yield accrues in BTC terms (non-guaranteed)</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Custody doesn't move</b><span>Underlying BTC stays under approved custody, ring-fenced from execution activity</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Guardrailed by design</b><span>Capital moves only if pre-execution constraints are satisfied — checked by Vishwa, not promised by the strategy</span></div></div>
       </div>
-      I read products through their MCP — terms, gates and evidence requirements — not as tokens. Next: <b>read the BTCvp product card</b>.`);
-    document.getElementById('chip-card').disabled = false;
+      <table class="metrics">
+        <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC per subscription</td></tr>
+        <tr><td>Evidence required</td><td class="r">date-stamped NAV + reserve attestation ≤ 24h</td></tr>
+        <tr><td>Redemption</td><td class="r">window + notice, same gates</td></tr>
+        <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · your rails execute</td></tr>
+      </table>
+      I read all of this through its MCP (<code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION}) — the same terms its own Product Manager and Risk signed. Want to start with <b>5 BTC</b>?`);
+    document.getElementById('chip-sub').disabled = false;
     setPhase('discover','done');
-    addLedger('discover', `Agent surface discovered BTCvp (${PRODUCT_VERSION}) on the registry — terms, gates and evidence requirements read via MCP.`, null,
+    addLedger('discover', `Agent discovered BTCvp (${PRODUCT_VERSION}) on the registry — terms, gates and evidence requirements read via MCP, matched to holder's goal (yield, keep BTC exposure).`, null,
       ['manifest version pinned','tools enumerated: 5','all tools prepare-only']);
   }
 
-  if(intent==='card'){
-    await agentReply(`<b>BTCvp product card</b> — machine-readable, via <code>get_terms()</code>: <span class="lab illu">ILLUSTRATIVE</span>
-      <table class="metrics">
-        <tr><td>Structure</td><td class="r">BTC-denominated vault token</td></tr>
-        <tr><td>NAV (date-stamped)</td><td class="r">${NAV.toFixed(4)} BTC / token</td></tr>
-        <tr><td>Yield basis</td><td class="r">accrues in BTC terms · non-guaranteed</td></tr>
-        <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC</td></tr>
-        <tr><td>Program daily cap</td><td class="r">50 BTC</td></tr>
-        <tr><td>Evidence freshness</td><td class="r">≤ 24h at preparation</td></tr>
-        <tr><td>Redemption</td><td class="r">window + notice</td></tr>
-        <tr class="hl"><td>Execution boundary</td><td class="r">prepare-only · your rails execute</td></tr>
-      </table>
-      Holders keep BTC exposure; capital moves only if pre-execution constraints are satisfied. Ready to <b>prepare a subscription</b> — the policy engine will gate it.`);
-    document.getElementById('chip-sub').disabled = false;
-  }
+  if(intent==='subscribe') return subscribeFlow(amt || 5);
+  if(intent==='deny')      return subscribeFlow(amt || 30);
+}
 
-  if(intent==='subscribe'){
-    setPhase('validate','on');
-    await agentReply(`Preparing <b>5.0 BTC → BTCvp</b> for user <b>U-1041</b>. Validation first — <code>check_eligibility()</code>:
-      <div class="gates">
-        <div class="gate"><span class="gi">✓</span><div><b>Eligible-investor attestation</b><span>U-1041 attestation on file, current period</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>KYC</b><span>Passed · program-side verification reference on record</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Jurisdiction allowlist</b><span>U-1041 region on the program allowlist</span></div></div>
-      </div>`, 1100);
-    setPhase('validate','done'); setPhase('evidence','on');
-    await agentReply(`Evidence — <code>get_evidence()</code>, date-stamped:
-      <table class="metrics">
-        <tr><td>NAV</td><td class="r">${NAV.toFixed(4)} BTC/token · stamped today</td></tr>
-        <tr><td>Reserve attestation</td><td class="r">attested ${evidenceAge()}</td></tr>
-        <tr><td>Custody statement</td><td class="r">current period · ring-fenced</td></tr>
-      </table>`, 1000);
-    setPhase('evidence','done'); setPhase('policy','on');
-    await agentReply(`Policy engine decision for <b>5.0 BTC subscription</b>:
-      <div class="gates">
-        <div class="gate"><span class="gi">✓</span><div><b>Amount bounds</b><span>5.0 BTC — above 0.5 min, below the 10 BTC per-subscription cap</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Program daily cap</b><span>5.0 of 50 BTC used today</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation ${evidenceAge()} — within the 24h bound</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Settlement rail</b><span>Program's allowlisted rail — inside the mandate</span></div></div>
-      </div>
-      <span class="verdict ok">ALLOW — package prepared</span>
-      <div class="receipt">✓ prepare_subscription(U-1041, 5.0 BTC)
-  → 4.9831 BTCvp @ NAV ${NAV.toFixed(4)} BTC/token   <span class="w">[ILLUSTRATIVE]</span>
-  → approval-ready package handed to program rails  <span class="w">[UAT]</span>
-    settlement ref PHR-UAT-88213 · custody unchanged
-✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
-  <span class="h">prepared, not executed — execution stays with your rails</span></div>`, 1500);
-    S.prepared = true;
-    setPhase('policy','done'); setPhase('prepare','done'); setPhase('receipt','on');
-    addLedger('prepare', `ALLOW — 5.0 BTC subscription for U-1041 prepared (4.9831 BTCvp @ NAV ${NAV.toFixed(4)}). Package handed to program rails, settlement ref PHR-UAT-88213 (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
-      ['eligibility 3/3 ✓','evidence fresh ✓','caps ✓','rail allowlisted ✓']);
-    document.getElementById('chip-deny').disabled = false;
-    await agentReply(`That's the success path. Now the part that proves the policy layer is real: <b>retry with stale evidence</b> — the same request should be <b>denied, and the denial receipted</b>.`, 900);
-    setTimeout(()=>setPhase('receipt','done'), 1500);
+let UAT_REF = 88213;
+async function subscribeFlow(amount){
+  if(!S.discovered){
+    await agentReply(`Before I can prepare anything, let me find the product on the registry — say <i>"put my idle BTC to work"</i> first${S.published?'':', and make sure BTCvp is published from the studio (tab 01)'}.`);
+    return;
   }
+  const a = Math.round(amount*10)/10;
+  setPhase('validate','on');
+  await agentReply(`Preparing <b>${a.toFixed(1)} BTC → BTCvp</b>. Your eligibility first — <code>check_eligibility()</code>:
+    <div class="gates">
+      <div class="gate"><span class="gi">✓</span><div><b>Eligible-investor attestation</b><span>Your treasury's attestation on file, current period</span></div></div>
+      <div class="gate"><span class="gi">✓</span><div><b>KYC / entity verification</b><span>On record with the program</span></div></div>
+      <div class="gate"><span class="gi">✓</span><div><b>Jurisdiction</b><span>Your entity's region is on the allowlist</span></div></div>
+    </div>`, 1000);
+  setPhase('validate','done'); setPhase('evidence','on');
+  await agentReply(`Product evidence — <code>get_evidence()</code>, date-stamped:
+    <table class="metrics">
+      <tr><td>NAV</td><td class="r">${NAV.toFixed(4)} BTC/token · stamped today</td></tr>
+      <tr><td>Reserve attestation</td><td class="r">attested ${evidenceAge()}</td></tr>
+      <tr><td>Custody statement</td><td class="r">current period · ring-fenced</td></tr>
+    </table>`, 900);
+  setPhase('evidence','done'); setPhase('policy','on');
 
-  if(intent==='deny'){
-    S.evidenceStale = true;
-    renderEvidence();
-    setPhase('policy','on');
-    await agentReply(`Reserve attestation is now <b>26h old</b> (flipped for this walkthrough — see the evidence panel). Same request, same user, same amount:
+  /* ---- deny: per-subscription cap ---- */
+  if(a > 10){
+    await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
       <div class="gates">
-        <div class="gate"><span class="gi">✓</span><div><b>Eligibility</b><span>U-1041 unchanged — still passes 3/3</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Amount &amp; caps</b><span>5.0 BTC — still inside all bounds</span></div></div>
-        <div class="gate bad"><span class="gi">✕</span><div><b>Evidence freshness — EVIDENCE_STALE</b><span>Reserve attestation 26h old exceeds the 24h bound. Hard stop — the agent cannot talk past it.</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Eligibility &amp; evidence</b><span>All clear — this is not the problem</span></div></div>
+        <div class="gate bad"><span class="gi">✕</span><div><b>Per-subscription cap — CAP_BREACH</b><span>${a.toFixed(1)} BTC exceeds the 10 BTC cap the product's own Risk signed into the MCP. Hard stop — I can't talk past it, and neither can you.</span></div></div>
       </div>
       <span class="verdict no">DENY — nothing was prepared</span>
-      <div class="receipt">✕ prepare_subscription(U-1041, 5.0 BTC) → DENIED
-  reason EVIDENCE_STALE · attestation 26h &gt; 24h bound
+      <div class="receipt">✕ prepare_subscription(treasury, ${a.toFixed(1)} BTC) → DENIED
+  reason CAP_BREACH · ${a.toFixed(1)} &gt; 10.0 per-subscription cap
 ✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · DENY · ${nowTS()}
   <span class="h">the denial is evidence too — an auditor sees the attempt, the rule, the stop</span></div>
-      To proceed, the evidence has to be refreshed — not the rule relaxed.`, 1600);
+      I can prepare up to <b>10 BTC per subscription</b> — want me to run 10, or split ${a.toFixed(0)} across days under the 50 BTC daily cap with your sign-off each time?`, 1500);
     S.deniedOnce = true;
     setPhase('policy','done'); setPhase('receipt','on');
-    addLedger('decide', `DENY — same 5.0 BTC subscription refused: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
-      ['eligibility ✓','caps ✓','evidence_freshness ✕ EVIDENCE_STALE']);
-    const m = await agentReply(`<button class="btn accent" onclick="refreshEvidence(this)">Request fresh attestation → re-plan</button>`, 700);
+    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused: CAP_BREACH (${a.toFixed(1)} > 10 BTC per-subscription cap). Nothing prepared; denial receipted.`, 'deny',
+      ['eligibility ✓','evidence ✓','per_subscription_cap ✕ CAP_BREACH']);
+    setTimeout(()=>setPhase('receipt','done'), 1500);
+    return;
   }
+
+  /* ---- deny: stale evidence (free-text easter egg) ---- */
+  if(S.evidenceStale){
+    await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
+      <div class="gates">
+        <div class="gate"><span class="gi">✓</span><div><b>Eligibility, amount &amp; caps</b><span>All inside bounds</span></div></div>
+        <div class="gate bad"><span class="gi">✕</span><div><b>Evidence freshness — EVIDENCE_STALE</b><span>Reserve attestation is ${evidenceAge().replace(' ago','')} old — beyond the 24h bound. Hard stop, not a warning.</span></div></div>
+      </div>
+      <span class="verdict no">DENY — nothing was prepared</span>
+      <div class="receipt">✕ prepare_subscription(treasury, ${a.toFixed(1)} BTC) → DENIED
+  reason EVIDENCE_STALE · attestation 26h &gt; 24h bound
+✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>
+      To proceed, the evidence has to be refreshed — not the rule relaxed.`, 1500);
+    S.deniedOnce = true;
+    setPhase('policy','done'); setPhase('receipt','on');
+    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
+      ['eligibility ✓','caps ✓','evidence_freshness ✕ EVIDENCE_STALE']);
+    S._retryAmt = a;
+    await agentReply(`<button class="btn accent" onclick="refreshEvidence(this)">Request fresh attestation → re-plan</button>`, 700);
+    return;
+  }
+
+  /* ---- allow ---- */
+  const tokens = a / NAV;
+  const ref = 'PHR-UAT-' + (UAT_REF++);
+  await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
+    <div class="gates">
+      <div class="gate"><span class="gi">✓</span><div><b>Amount bounds</b><span>${a.toFixed(1)} BTC — above 0.5 min, within the 10 BTC per-subscription cap</span></div></div>
+      <div class="gate"><span class="gi">✓</span><div><b>Daily cap</b><span>${(S.dailyUsed+a).toFixed(1)} of 50 BTC used today</span></div></div>
+      <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation ${evidenceAge()} — within the 24h bound</span></div></div>
+      <div class="gate"><span class="gi">✓</span><div><b>Settlement rail</b><span>Allowlisted rail — inside your mandate</span></div></div>
+    </div>
+    <span class="verdict ok">ALLOW — package prepared</span>
+    <div class="receipt">✓ prepare_subscription(treasury, ${a.toFixed(1)} BTC)
+  → ${tokens.toFixed(4)} BTCvp @ NAV ${NAV.toFixed(4)} BTC/token   <span class="w">[ILLUSTRATIVE]</span>
+  → approval-ready package handed to your rails  <span class="w">[UAT]</span>
+    settlement ref ${ref} · custody unchanged
+✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
+  <span class="h">prepared, not executed — execution stays with your rails</span></div>`, 1400);
+  POS.idle -= a; POS.vp += tokens; S.dailyUsed += a; S.prepared = true;
+  setPhase('policy','done'); setPhase('prepare','done'); setPhase('receipt','on');
+  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription prepared (${tokens.toFixed(4)} BTCvp @ NAV ${NAV.toFixed(4)}). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
+    ['eligibility 3/3 ✓','evidence fresh ✓','caps ✓','rail allowlisted ✓']);
+  await agentReply(`Done — here's your treasury after settlement: <span class="lab illu">ILLUSTRATIVE</span>
+    ${positionsCard(true)}
+    Same BTC exposure, and the BTCvp position now accrues yield in BTC terms. ${S.deniedOnce?'':'Curious what happens when a request breaks the rules? Try <b>"subscribe 30 BTC"</b> — the cap is 10.'}`, 1200);
+  document.getElementById('chip-deny').disabled = false;
+  setTimeout(()=>setPhase('receipt','done'), 1500);
 }
 
 async function refreshEvidence(btn){
   btn.disabled = true;
   S.evidenceStale = false;
-  renderEvidence();
-  addLedger('evidence', `Fresh reserve attestation received (UAT) — evidence panel updated, freshness back inside the 24h bound.`, null,
+  addLedger('evidence', `Fresh reserve attestation received (UAT) — freshness back inside the 24h bound.`, null,
     ['attestation re-stamped','freshness bound satisfied']);
-  await agentReply(`Fresh attestation received <span class="lab uat">UAT</span> — re-planning the same request:
-    <div class="gates">
-      <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation re-stamped minutes ago — inside the 24h bound</span></div></div>
-    </div>
-    <span class="verdict ok">ALLOW — package prepared on re-plan</span>
-    <div class="receipt">✓ re-plan → prepare_subscription(U-1041, 5.0 BTC)
-  → 4.9831 BTCvp @ NAV ${NAV.toFixed(4)} · settlement ref PHR-UAT-88219  <span class="w">[UAT]</span>
-✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}</div>
-    Deny → refresh → re-plan, all receipted. That loop — not the subscription itself — is what makes the product safe to distribute through agents.`, 1400);
-  addLedger('prepare', `ALLOW on re-plan — same 5.0 BTC subscription prepared after evidence refresh (settlement ref PHR-UAT-88219, UAT).`, 'allow',
-    ['evidence fresh ✓','all prior gates ✓','re-plan traced to original deny']);
-  setPhase('receipt','done');
-  document.getElementById('guide-surface').innerHTML = '<b>Walkthrough complete.</b> Product card · allow · deny · re-plan — every decision is in the audit trail below, exportable.';
+  await agentReply(`Fresh attestation received <span class="lab uat">UAT</span> — re-planning the same request. Deny → refresh → re-plan, all receipted: that loop is what makes a product safe to reach through agents.`, 1000);
+  return subscribeFlow(S._retryAmt || 5);
 }
 
 /* free text */
@@ -971,20 +942,28 @@ function sendFree(){
     addMsg('user', v);
     return agentReply(`<b>BTCvc</b> is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context. It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — the custody reserve layer is structurally ring-fenced, and execution-layer losses do not transfer liability to custody-held reserves beyond the explicitly authorized scope. In this walkthrough it appears as a registry card; its MCP follows the same studio flow as BTCvp.`);
   }
-  if(lower.includes('discover')||lower.includes('registry')||lower.includes('find')) return ask('discover', v);
-  if(lower.includes('card')||lower.includes('terms')||lower.includes('nav')) return ask('card', v);
+  if(lower.includes('stale')||(lower.includes('evidence')&&(lower.includes('old')||lower.includes('expire')||lower.includes('fresh')))){
+    addMsg('user', v);
+    S.evidenceStale = true;
+    return agentReply(`Good question — let's make it real. The reserve attestation is now <b>26h old</b> (flipped for this walkthrough). Try a subscription and watch the freshness gate hold: say <i>"subscribe 5 btc"</i>.`);
+  }
+  const m = lower.replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*btc/);
+  if(m && (lower.includes('subscribe')||lower.includes('invest')||lower.includes('put')||lower.includes('buy')||lower.includes('allocate'))){
+    return ask('subscribe', v, parseFloat(m[1]));
+  }
+  if(lower.includes('subscribe')||lower.includes('invest')) return ask('subscribe', v);
+  if(lower.includes('treasury')||lower.includes('position')||lower.includes('balance')||lower.includes('holding')) return ask('positions', v);
+  if(lower.includes('work')||lower.includes('yield')||lower.includes('idle')||lower.includes('discover')||lower.includes('product')||lower.includes('find')) return ask('discover', v);
   if(lower.includes('redeem')||lower.includes('redemption')){
     addMsg('user', v);
     return agentReply(`Redemptions run through <code>request_redemption()</code> under the same gates — holder check, redemption window, notice period, fresh evidence — and produce the same allow/deny receipts. This walkthrough demonstrates the subscription path; the redemption path is identical in structure.`);
   }
-  if(lower.includes('stale')||lower.includes('deny')||lower.includes('refuse')) return ask('deny', v);
-  if(lower.includes('subscribe')||lower.includes('prepare')||lower.includes('btc')) return ask('subscribe', v);
-  if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')){
+  if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')||lower.includes('rule')){
     addMsg('user', v);
-    return agentReply(`Your program mandate: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, program daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I prepare inside it; the policy engine decides; every decision is receipted.`);
+    return agentReply(`Your mandate: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I prepare inside it; the policy engine decides; every decision — allow or deny — is receipted below.`);
   }
   addMsg('user', v);
-  agentReply(`I can <b>discover BTC products</b>, read the <b>BTCvp product card</b>, <b>prepare a subscription</b> (watch the gates), or show the <b>deny path</b> with stale evidence. You can also ask “what is BTCvc?”`);
+  agentReply(`Try: <i>"what's in my treasury?"</i> · <i>"put my idle BTC to work"</i> · <i>"subscribe 5 btc"</i> (any amount — the cap is 10, see what happens above it) · <i>"what is BTCvc?"</i> · <i>"what if the evidence goes stale?"</i>`);
 }
 
 /* ================= audit trail ================= */
@@ -1073,7 +1052,6 @@ function switchView(v){
 }
 
 renderDocs();
-renderEvidence();
 
 /* seed the trail */
 addLedger('control', `Program ops-admin recorded the distribution mandate — eligibility gates, caps, evidence freshness bound, allowlisted rail, kill switch armed. Agent scope: prepare only.`, null,
