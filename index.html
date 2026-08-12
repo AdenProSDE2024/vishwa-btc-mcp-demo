@@ -111,6 +111,7 @@
   .lab.illu{background:#F2F4F7;color:#475467;border:1px solid var(--line)}
   .lab.uat{background:var(--amber-bg);color:var(--amber);border:1px solid #F0D593}
   .lab.proto{background:var(--accent-bg);color:var(--accent);border:1px solid #B9CDF7}
+  .lab.live{background:var(--green-bg);color:var(--green);border:1px solid #B5E3C8}
 
   /* ---------- documents (view-only) ---------- */
   .doc{
@@ -409,13 +410,13 @@
 
       <div class="role" id="role-pm">
         <div class="avatar">PM</div>
-        <div class="rinfo"><div class="rname">Product Manager</div><div class="rdesc">Confirms terms, NAV basis &amp; redemption windows</div></div>
+        <div class="rinfo"><div class="rname">Product Manager</div><div class="rdesc">Confirms terms, conversion ratio &amp; redemption windows</div></div>
         <span class="badge" id="pm-badge" hidden>SCHEMA AWAITING REVIEW</span>
         <button class="btn accent" id="btn-pm" onclick="openReview('pm')" disabled>Review →</button>
         <span class="rstat ok" id="pm-stat" hidden>APPROVED ✓</span>
         <div class="review" id="pm-review" hidden>
           <div class="rv-hint">CONFIRM EACH ITEM TO SIGN — nothing becomes callable until every box is checked</div>
-          <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Product structure &amp; NAV basis</b><span>BTC-denominated vault token · NAV expressed in BTC per token · yield accrues in BTC terms, non-guaranteed (TS §2, §4)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Product structure &amp; conversion ratio</b><span>BTC-denominated vault token · 1 BTCvp = 1 BTC at conversion · coordinated yield, non-guaranteed (TS §2, §4)</span></div></div>
           <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Subscription &amp; redemption terms</b><span>Min 0.5 BTC · per-subscription cap 10 BTC · redemption window with notice period (TS §5)</span></div></div>
           <div class="rvitem" onclick="toggleRv(event,this,'pm')"><input type="checkbox"><div><b>Strategy &amp; guardrails represented correctly</b><span>Guardrailed vault strategies · capital moves only if pre-execution constraints are satisfied (SO p.3, RF §1)</span></div></div>
           <button class="btn primary" id="btn-pm-approve" onclick="approveRole('pm')" disabled>Approve as Product Manager — 0/3 confirmed</button>
@@ -430,7 +431,7 @@
         <div class="review" id="risk-review" hidden>
           <div class="rv-hint">THESE BECOME HARD GATES INSIDE THE MCP — an agent cannot talk past them</div>
           <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Eligibility gates</b><span>Eligible-investor attestation + KYC + jurisdiction allowlist before any prepared transaction (EP §2, §4)</span></div></div>
-          <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Evidence freshness bound</b><span>Date-stamped NAV + custody / reserve attestation no older than 24h at preparation time (RF §3)</span></div></div>
+          <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Evidence freshness bound</b><span>Date-stamped reserve / custody attestation no older than 24h at preparation time (RF §3)</span></div></div>
           <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Execution bounds</b><span>Allowlisted settlement rail only · program daily cap 50 BTC · prepared packages expire unexecuted (RF §4)</span></div></div>
           <button class="btn primary" id="btn-risk-approve" onclick="approveRole('risk')" disabled>Sign off as Risk &amp; Compliance — 0/3 confirmed</button>
         </div>
@@ -509,7 +510,7 @@
 
 <footer>
   DISCOVER · VALIDATE · EVIDENCE · POLICY · PREPARE · RECEIPT<br>
-  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype walkthrough. All product data, figures and yields are illustrative and non-guaranteed. Settlement references are UAT. Agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute.</span>
+  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype walkthrough. Live product parameters (1 BTCvp = 1 BTC ratio, Pharos Pacific, deployment date) are public; amounts, caps and yields are illustrative and non-guaranteed. Settlement references are UAT. Agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute.</span>
 </footer>
 
 <div id="toast"></div>
@@ -536,25 +537,25 @@ const S = {
   discovered:false, prepared:false, evidenceStale:false, deniedOnce:false, receipts:0, _chatInit:false,
   dailyUsed:0, _retryAmt:0,
 };
-const NAV = 1.0034;                 // BTC per BTCvp token (ILLUSTRATIVE)
+const RATIO = 1.0;                  // Current ratio 1 BTCvp = 1 BTC — live product parameter, public
 const PRODUCT_VERSION = 'btcvp/1.2.0';
 
 /* ================= documents (view-only) ================= */
 const DOCS = [
   {type:'PDF', name:'BTCvp Strategy Overview', meta:'issuer · 14 pp', rows:[
-    ['Product', 'Yield-bearing, BTC-denominated vault token — users keep BTC exposure while participating in guardrailed vault strategies', 'SO p.2'],
-    ['Coordination', 'AI coordinates allocation across approved strategies; every capital movement is verified against execution constraints before it proceeds', 'SO p.3'],
-    ['Yield basis', 'Yield accrues in BTC terms · indicative, non-guaranteed', 'SO p.5'],
+    ['Product', 'BTC-denominated vault token — users keep BTC exposure; Naro / Ciara coordinates yield generation', 'SO p.2'],
+    ['Verification', 'Veta verifies every capital movement against execution constraints before it proceeds', 'SO p.3'],
+    ['Yield basis', 'Coordinated yield in BTC terms · indicative, non-guaranteed', 'SO p.5'],
   ]},
   {type:'PDF', name:'Strategy & Risk Framework', meta:'issuer · 22 pp', rows:[
     ['Guardrails', 'Pre-execution constraint checks: mandate, limits, allowlisted venues, evidence freshness', 'RF §1'],
-    ['Evidence bound', 'NAV and reserve attestation must be date-stamped and no older than 24h at preparation', 'RF §3'],
+    ['Evidence bound', 'Reserve attestation must be date-stamped and no older than 24h at preparation', 'RF §3'],
     ['Execution bounds', 'Allowlisted settlement rail · program daily cap · prepared packages expire unexecuted', 'RF §4'],
   ]},
   {type:'PDF', name:'Product Terms v1.2', meta:'issuer · 9 pp', rows:[
-    ['NAV basis', 'Expressed in BTC per token · date-stamped at publication', 'TS §2'],
-    ['Subscription', 'Min 0.5 BTC · per-subscription cap 10 BTC · increments of 0.1 BTC', 'TS §5'],
-    ['Redemption', 'Window-based with notice period · request prepared under the same gates', 'TS §5.3'],
+    ['Conversion ratio', '1 BTCvp = 1 BTC at conversion · live parameter, shown on the public vault page', 'TS §2'],
+    ['Network', 'Pharos Pacific · deployed 10 June 2026 · confirmation typically ~60 minutes', 'TS §3'],
+    ['Subscription', 'Min 0.5 BTC · per-subscription cap 10 BTC · increments of 0.1 BTC (illustrative)', 'TS §5'],
   ]},
   {type:'ATT', name:'Reserve Attestation (date-stamped)', meta:'custody · refreshed intra-day', rows:[
     ['Scope', 'Underlying BTC held under approved custody; reserves attested against outstanding tokens', 'AT §1'],
@@ -579,7 +580,7 @@ function renderDocs(){
 
 /* ================= extraction + schema ================= */
 const EXTRACT_STEPS = [
-  'Reading strategy overview — product structure, NAV basis, yield representation',
+  'Reading strategy overview — product structure, conversion ratio, yield representation',
   'Parsing risk framework — guardrails, evidence bounds, execution limits',
   'Parsing product terms — subscription, redemption, caps',
   'Cross-checking attestations — reserve & custody evidence requirements',
@@ -607,14 +608,15 @@ function startExtraction(){
 function showSchema(){
   document.getElementById('schema-out').innerHTML = `
     <div class="polgroup"><h4>PRODUCT FACTS · 18</h4>
-      <div class="polrow"><span class="pk">Product</span><span class="pv">BTCvp — yield-bearing, BTC-denominated vault token; holders keep BTC exposure</span><span class="src">SO p.2</span></div>
-      <div class="polrow"><span class="pk">NAV basis</span><span class="pv">BTC per token, date-stamped · currently ${NAV.toFixed(4)} <span class="lab illu">ILLUSTRATIVE</span></span><span class="src">TS §2</span></div>
-      <div class="polrow"><span class="pk">Yield</span><span class="pv">Accrues in BTC terms — indicative and non-guaranteed everywhere it appears</span><span class="src">SO p.5</span></div>
+      <div class="polrow"><span class="pk">Product</span><span class="pv">BTCvp — BTC-denominated vault token; holders keep BTC exposure</span><span class="src">SO p.2</span></div>
+      <div class="polrow"><span class="pk">Ratio</span><span class="pv">1 BTCvp = 1 BTC at conversion <span class="lab live">LIVE · PUBLIC</span></span><span class="src">TS §2</span></div>
+      <div class="polrow"><span class="pk">Network</span><span class="pv">Pharos Pacific · deployed 10 Jun 2026 · ~60 min confirmation <span class="lab live">LIVE · PUBLIC</span></span><span class="src">TS §3</span></div>
+      <div class="polrow"><span class="pk">Yield</span><span class="pv">Coordinated by Naro / Ciara · verified by Veta · non-guaranteed everywhere it appears</span><span class="src">SO p.5</span></div>
     </div>
     <div class="polgroup"><h4>ELIGIBILITY &amp; EVIDENCE RULES · 7</h4>
       <div class="polrow"><span class="pk">Investor gate</span><span class="pv">Eligible-investor attestation + KYC before any prepared transaction</span><span class="src">EP §2</span></div>
       <div class="polrow"><span class="pk">Jurisdiction</span><span class="pv">Allowlist screened at validation, enforced again at preparation</span><span class="src">EP §4</span></div>
-      <div class="polrow"><span class="pk">Evidence</span><span class="pv">Date-stamped NAV + reserve attestation ≤ 24h old at preparation — hard stop, not a warning</span><span class="src">RF §3</span></div>
+      <div class="polrow"><span class="pk">Evidence</span><span class="pv">Date-stamped reserve attestation ≤ 24h old at preparation — hard stop, not a warning</span><span class="src">RF §3</span></div>
     </div>
     <div class="polgroup"><h4>LIMITS &amp; WINDOWS · 6</h4>
       <div class="polrow"><span class="pk">Subscription</span><span class="pv">Min 0.5 BTC · per-subscription cap 10 BTC · program daily cap 50 BTC</span><span class="src">TS §5</span></div>
@@ -734,16 +736,16 @@ function btcvpShelfCard(isNew){
   return `
     <div class="prod${isNew?' newprod':''}" onclick="this.classList.toggle('open')">
       <span class="pico" style="background:#F7931A">vp</span>
-      <div style="flex:1"><div class="pname">BTCvp${isNew?'<span class="newtag">NEW</span>':''}<span class="lab illu">ILLUSTRATIVE</span></div>
-        <div class="pdesc">Yield-bearing · BTC-denominated vault token · via btcvp.product.vishwa</div>
+      <div style="flex:1"><div class="pname">BTCvp${isNew?'<span class="newtag">NEW</span>':''}</div>
+        <div class="pdesc">BTC-denominated vault token · Pharos Pacific · via btcvp.product.vishwa</div>
         <div class="prodterms">
           <b>Machine-readable card (get_terms)</b><br>
-          NAV ${NAV.toFixed(4)} BTC/token, date-stamped · yield accrues in BTC terms, indicative &amp; non-guaranteed ·
-          min 0.5 BTC · per-subscription cap 10 BTC · daily cap 50 BTC · evidence freshness ≤ 24h ·
-          redemption window with notice · allowlisted settlement rail only · ${PRODUCT_VERSION}
+          1 BTCvp = 1 BTC at conversion (live, public) · yield coordinated by Naro / Ciara, verified by Veta, non-guaranteed ·
+          min 0.5 BTC · per-subscription cap 10 BTC · daily cap 50 BTC (illustrative) · evidence freshness ≤ 24h ·
+          confirmation ~60 min · redemption window with notice · ${PRODUCT_VERSION}
         </div>
       </div>
-      <div class="pright"><div class="pyield">NAV ${NAV.toFixed(4)} BTC</div><div class="ptag">MCP · PUBLISHED</div></div>
+      <div class="pright"><div class="pyield">1 BTCvp = 1 BTC</div><div class="ptag">MCP · PUBLISHED</div></div>
     </div>`;
 }
 
@@ -751,12 +753,12 @@ function btcvpShelfCard(isNew){
 function evidenceAge(){ return S.evidenceStale ? '26h ago' : '42 min ago'; }
 const POS = { idle: 96.0, float: 24.0, vp: 0 };   // BTC · BTC · BTCvp tokens (ILLUSTRATIVE)
 function positionsCard(highlightVp){
-  const vpBtc = POS.vp * NAV;
+  const vpBtc = POS.vp * RATIO;
   const total = POS.idle + POS.float + vpBtc;
   return `<table class="metrics">
       <tr><td>Idle BTC · custody</td><td class="r">${POS.idle.toFixed(4)} BTC</td></tr>
       <tr><td>Operational float</td><td class="r">${POS.float.toFixed(4)} BTC</td></tr>
-      <tr${highlightVp?' class="hl"':''}><td>BTCvp · vault token${POS.vp?'':' — none yet'}</td><td class="r">${POS.vp?POS.vp.toFixed(4)+' tok ≈ '+vpBtc.toFixed(4)+' BTC':'—'}</td></tr>
+      <tr${highlightVp?' class="hl"':''}><td>BTCvp · vault token${POS.vp?'':' — none yet'}</td><td class="r">${POS.vp?POS.vp.toFixed(4)+' BTCvp = '+vpBtc.toFixed(4)+' BTC':'—'}</td></tr>
       <tr class="hl"><td>Total treasury (BTC terms)</td><td class="r">${total.toFixed(4)} BTC</td></tr>
     </table>`;
 }
@@ -806,16 +808,16 @@ async function ask(intent, freeText, amt){
       return;
     }
     S.discovered = true;
-    await agentReply(`I found a match on the registry. <b>BTCvp</b> — a vault token designed for exactly this: <span class="lab illu">ILLUSTRATIVE</span>
+    await agentReply(`I found a match on the registry. <b>BTCvp</b> — a vault token designed for exactly this:
       <div class="gates" style="margin-top:8px">
-        <div class="gate"><span class="gi">✓</span><div><b>You keep BTC exposure</b><span>The token is BTC-denominated — NAV is ${NAV.toFixed(4)} BTC per token, yield accrues in BTC terms (non-guaranteed)</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>You keep BTC exposure</b><span>1 BTCvp = 1 BTC at conversion <span class="lab live">LIVE · PUBLIC</span> — yield is coordinated by Naro / Ciara in BTC terms (non-guaranteed)</span></div></div>
         <div class="gate"><span class="gi">✓</span><div><b>Custody doesn't move</b><span>Underlying BTC stays under approved custody, ring-fenced from execution activity</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Guardrailed by design</b><span>Capital moves only if pre-execution constraints are satisfied — checked by Vishwa, not promised by the strategy</span></div></div>
+        <div class="gate"><span class="gi">✓</span><div><b>Every movement verified</b><span>Veta verifies every capital movement against execution constraints before it proceeds</span></div></div>
       </div>
       <table class="metrics">
-        <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC per subscription</td></tr>
-        <tr><td>Evidence required</td><td class="r">date-stamped NAV + reserve attestation ≤ 24h</td></tr>
-        <tr><td>Redemption</td><td class="r">window + notice, same gates</td></tr>
+        <tr><td>Network</td><td class="r">Pharos Pacific · ~60 min confirmation</td></tr>
+        <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC (illustrative)</td></tr>
+        <tr><td>Evidence required</td><td class="r">reserve attestation ≤ 24h, date-stamped</td></tr>
         <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · your rails execute</td></tr>
       </table>
       I read all of this through its MCP (<code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION}) — the same terms its own Product Manager and Risk signed. Want to start with <b>5 BTC</b>?`);
@@ -846,7 +848,7 @@ async function subscribeFlow(amount){
   setPhase('validate','done'); setPhase('evidence','on');
   await agentReply(`Product evidence — <code>get_evidence()</code>, date-stamped:
     <table class="metrics">
-      <tr><td>NAV</td><td class="r">${NAV.toFixed(4)} BTC/token · stamped today</td></tr>
+      <tr><td>Conversion ratio</td><td class="r">1 BTCvp = 1 BTC · live, public</td></tr>
       <tr><td>Reserve attestation</td><td class="r">attested ${evidenceAge()}</td></tr>
       <tr><td>Custody statement</td><td class="r">current period · ring-fenced</td></tr>
     </table>`, 900);
@@ -895,7 +897,7 @@ async function subscribeFlow(amount){
   }
 
   /* ---- allow ---- */
-  const tokens = a / NAV;
+  const tokens = a / RATIO;
   const ref = 'PHR-UAT-' + (UAT_REF++);
   await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
     <div class="gates">
@@ -906,14 +908,14 @@ async function subscribeFlow(amount){
     </div>
     <span class="verdict ok">ALLOW — package prepared</span>
     <div class="receipt">✓ prepare_subscription(treasury, ${a.toFixed(1)} BTC)
-  → ${tokens.toFixed(4)} BTCvp @ NAV ${NAV.toFixed(4)} BTC/token   <span class="w">[ILLUSTRATIVE]</span>
+  → ${tokens.toFixed(4)} BTCvp @ 1 BTCvp = 1 BTC   <span class="h">[LIVE RATIO]</span>
   → approval-ready package handed to your rails  <span class="w">[UAT]</span>
-    settlement ref ${ref} · custody unchanged
+    settlement ref ${ref} · Pharos Pacific · confirmation ~60 min · custody unchanged
 ✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
   <span class="h">prepared, not executed — execution stays with your rails</span></div>`, 1400);
   POS.idle -= a; POS.vp += tokens; S.dailyUsed += a; S.prepared = true;
   setPhase('policy','done'); setPhase('prepare','done'); setPhase('receipt','on');
-  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription prepared (${tokens.toFixed(4)} BTCvp @ NAV ${NAV.toFixed(4)}). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
+  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription prepared (${tokens.toFixed(4)} BTCvp at the live 1:1 ratio). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
     ['eligibility 3/3 ✓','evidence fresh ✓','caps ✓','rail allowlisted ✓']);
   await agentReply(`Done — here's your treasury after settlement: <span class="lab illu">ILLUSTRATIVE</span>
     ${positionsCard(true)}
