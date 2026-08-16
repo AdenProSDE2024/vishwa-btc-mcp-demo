@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishwa — Product MCP Studio & Distribution Surface</title>
+<title>Vishwa — Agent-Ready Financial Products</title>
 <style>
   :root{
     --bg:#F5F6F8;
@@ -43,10 +43,10 @@
   }
   .pill .dot{width:8px;height:8px;border-radius:50%;background:#12B76A}
   .spacer{flex:1}
-  .tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;flex-wrap:wrap}
   .tab{
     border:none;background:transparent;color:var(--muted);
-    font-weight:600;font-size:12.5px;letter-spacing:.03em;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s;
+    font-weight:600;font-size:12px;letter-spacing:.03em;padding:8px 13px;border-radius:6px;cursor:pointer;transition:all .15s;
   }
   .tab.active{background:var(--ink);color:#fff}
   .tab .num{opacity:.5;margin-right:6px;font-family:var(--mono);font-size:10.5px}
@@ -62,6 +62,7 @@
   }
   .phase.on{opacity:1;background:var(--accent-bg);border-color:#B9CDF7;color:var(--accent)}
   .phase.done{opacity:1;background:var(--green-bg);border-color:#B5E3C8;color:var(--green)}
+  .phasemap{font-size:10px;color:var(--muted);letter-spacing:.04em;font-weight:500}
   .phasebar .note{margin-left:auto;font-size:10.5px;color:var(--muted);letter-spacing:.06em;font-weight:600}
 
   main{padding:26px 28px 80px;max-width:1480px;margin:0 auto}
@@ -70,22 +71,22 @@
 
   .hero-line{font-size:clamp(18px,2vw,22px);font-weight:650;letter-spacing:-0.01em;line-height:1.3;margin-bottom:6px}
   .hero-line .accent{color:var(--accent)}
-  .hero-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px;max-width:860px}
+  .hero-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px;max-width:920px}
 
-  /* guide bar for self-serve walkthrough */
-  .guide{
-    display:flex;align-items:center;gap:10px;border:1px solid #B9CDF7;background:var(--accent-bg);
-    border-radius:8px;padding:9px 14px;margin-bottom:20px;font-size:12.5px;color:#1D3A8A;font-weight:600;max-width:860px;
-  }
-  .guide .gstep{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--accent);color:#fff;border-radius:5px;padding:3px 8px;letter-spacing:.08em;flex:none}
+  /* product lifecycle strip */
+  .flowstrip{display:flex;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+  .fstep{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 14px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;color:#475467}
+  .fstep.hot{background:var(--accent-bg);border-color:#B9CDF7;color:var(--accent)}
+  .fstep.won{background:var(--green-bg);border-color:#B5E3C8;color:var(--green)}
+  .farrow{color:var(--muted);font-size:11px;font-weight:700}
 
   .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
   @media(max-width:880px){.cols3{grid-template-columns:1fr}}
-  .cols2{display:grid;grid-template-columns:440px 1fr;gap:18px;align-items:start}
+  .cols2{display:grid;grid-template-columns:480px 1fr;gap:18px;align-items:start}
   @media(max-width:1100px){.cols2{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
   .card.dim{opacity:.5;pointer-events:none}
-  .card h3{font-size:11px;letter-spacing:.11em;font-weight:650;color:#475467;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .card h3{font-size:11px;letter-spacing:.11em;font-weight:650;color:#475467;display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
   .stepnum{
     width:21px;height:21px;border-radius:6px;background:var(--ink);color:#fff;
     display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:650;flex:none;
@@ -180,37 +181,47 @@
   .role .rstat.ok{color:var(--green)}
   .role .btn{padding:7px 13px;font-size:11.5px}
 
-  /* MCP manifest */
+  /* agent-ready package */
   .mcp-card{background:#1D2433;color:#fff;border-radius:10px;padding:16px;margin-top:14px;animation:pop .35s ease}
-  .mcp-card .mtitle{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .mcp-card .mtitle{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
   .mcp-card .mlogo{width:30px;height:30px;border-radius:8px;background:#F7931A;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
   .mcp-card .mname{font-weight:650;font-size:14px}
   .mcp-card .msub{font-size:10.5px;color:#98A2B3}
   .mcp-card .live{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.09em;background:#12B76A;color:#fff;border-radius:4px;padding:3px 7px}
-  .mstat{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 0;border-bottom:1px solid #333B4D;color:#CBD2DC}
-  .mstat b{color:#fff}
+  .mstat{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #333B4D;color:#CBD2DC}
+  .mstat b{color:#fff;text-align:right}
   .tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .tool{font-family:var(--mono);font-size:11px;background:#28304263;border:1px solid #3D465C;color:#8FB8F2;border-radius:6px;padding:5px 11px}
+  .iface-note{font-size:10px;color:#98A2B3;margin-top:10px;line-height:1.6}
+  .mf-toggle{border:none;background:none;color:#8FB8F2;font-size:10.5px;font-weight:600;cursor:pointer;text-decoration:underline;margin-top:8px;font-family:var(--mono)}
   .manifest{
     font-family:var(--mono);font-size:10.5px;background:#151A26;border:1px solid #333B4D;border-radius:8px;
-    padding:12px;margin-top:12px;color:#98A2B3;white-space:pre;overflow-x:auto;max-height:220px;overflow-y:auto;
+    padding:12px;margin-top:10px;color:#98A2B3;white-space:pre;overflow-x:auto;max-height:220px;overflow-y:auto;
   }
   .manifest .k{color:#8FB8F2}.manifest .s{color:#7DD3A8}
 
   .publish-banner{
     margin-top:14px;border:1px solid #B5E3C8;background:var(--green-bg);border-radius:10px;padding:13px 16px;
-    font-weight:600;font-size:13px;display:flex;align-items:center;gap:12px;animation:pop .35s ease;color:#054F31;flex-wrap:wrap;
+    font-weight:650;font-size:13px;display:flex;align-items:center;gap:12px;animation:pop .35s ease;color:#054F31;flex-wrap:wrap;
   }
+  .distpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;animation:pop .35s ease}
+  @media(max-width:880px){.distpanel{grid-template-columns:1fr}}
+  .dcol{border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:#fff}
+  .dcol h5{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-bottom:7px}
+  .dcol div{font-size:11.5px;padding:2.5px 0;color:#344054}
+  .dcol .ok{color:var(--green);font-weight:700;margin-right:5px}
+  .dist-claim{font-size:12px;color:#475467;margin-top:12px;border-left:3px solid var(--accent);padding:4px 0 4px 12px;line-height:1.6}
 
   /* registry shelf */
   .shelf .prod{
-    display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;background:#fff;cursor:pointer;
+    display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;background:#fff;cursor:pointer;flex-wrap:wrap;
   }
   .shelf .prod:hover{border-color:var(--line-strong)}
   .shelf .prod.newprod{border-color:#B9CDF7;background:var(--accent-bg);animation:pop .4s ease}
   .pico{width:30px;height:30px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex:none}
   .shelf .pname{font-size:12.5px;font-weight:650}
   .shelf .pdesc{font-size:10.5px;color:var(--muted)}
+  .shelf .pbullets{font-size:11px;color:#475467;margin-top:5px;line-height:1.6}
   .shelf .pright{margin-left:auto;text-align:right;flex:none}
   .shelf .pyield{font-family:var(--mono);font-size:11px;font-weight:600}
   .shelf .ptag{font-size:9px;color:var(--muted);letter-spacing:.05em}
@@ -219,26 +230,15 @@
   .prodterms{display:none;width:100%;border-top:1px dashed var(--line);margin-top:9px;padding-top:9px;font-size:11.5px;color:#475467;line-height:1.55}
   .prod.open .prodterms{display:block;animation:pop .2s ease}
 
-  /* evidence panel */
-  .evrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
-  .evrow .eico{width:28px;height:28px;border-radius:7px;background:#344054;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
-  .evrow .ename{font-size:12px;font-weight:650}
-  .evrow .edesc{font-size:10.5px;color:var(--muted)}
-  .evrow .eright{margin-left:auto;text-align:right}
-  .evrow .eval{font-family:var(--mono);font-size:11px;font-weight:600}
-  .evrow .efresh{font-size:9.5px;font-weight:700;letter-spacing:.04em}
-  .evrow .efresh.ok{color:var(--green)}
-  .evrow .efresh.stale{color:var(--red)}
-  .evrow.stalebg{border-color:#F1B3AB;background:var(--red-bg)}
-
-  .mandate{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-  .mtag{font-size:10px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:#fff;color:#475467}
-  .mtag.g{background:var(--green-bg);border-color:#B5E3C8;color:var(--green)}
-  .ctrl-row{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
-  .ctrl-row .mode{font-size:9.5px;font-weight:700;letter-spacing:.09em;color:var(--amber);background:var(--amber-bg);border-radius:5px;padding:4px 8px}
-  .kill{border:1px solid #F1B3AB;color:var(--red);background:#fff;border-radius:8px;font-size:11px;font-weight:600;padding:6px 12px;cursor:pointer}
-  .pause{border:1px solid var(--line-strong);background:#fff;border-radius:8px;font-size:11px;font-weight:600;padding:6px 12px;cursor:pointer}
-  .spacer2{flex:1}
+  /* three-layer strip */
+  .layerstrip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:0 auto 16px;max-width:920px}
+  @media(max-width:700px){.layerstrip{grid-template-columns:1fr;gap:6px}.layerarrow{display:none}}
+  .layer{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;text-align:center}
+  .layer b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em}
+  .layer span{font-size:10.5px;color:var(--muted)}
+  .layer.veta{border-color:#B9CDF7;background:var(--accent-bg)}
+  .layer.veta b{color:var(--accent)}
+  .layerarrow{align-self:center;color:var(--muted);font-weight:700}
 
   /* chat */
   .chat-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:640px}
@@ -272,15 +272,47 @@
   .gate span{color:#5d6470;font-size:11px}
   .gate.bad{border-color:#F1B3AB;background:var(--red-bg)}
   .gate.bad .gi{background:var(--red)}
+
+  /* discovery compare cards */
+  .pcard{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:6px 0;background:#fff;font-size:12px}
+  .pcard.ok{border-color:#B5E3C8;background:#F7FBF6}
+  .pcard.no{border-color:#EAD5D2;background:#FDF8F7;opacity:.9}
+  .pcard .ph{display:flex;gap:8px;align-items:center;font-weight:650;flex-wrap:wrap}
+  .pcard .pverdict{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.06em}
+  .pcard.ok .pverdict{color:var(--green)}
+  .pcard.no .pverdict{color:var(--red)}
+  .pcard .tags{margin-top:4px;color:#5d6470;font-size:11px;line-height:1.55}
+
+  /* Veta pre-execution checks */
+  .vchecks{margin:8px 0 2px;border:1px solid #B9CDF7;border-radius:8px;overflow:hidden}
+  .vhead{background:var(--accent-bg);color:var(--accent);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:7px 10px;border-bottom:1px solid #B9CDF7}
+  .vrow{display:flex;align-items:baseline;gap:10px;padding:5px 10px;font-size:11.5px;border-bottom:1px solid #F2F4F7;background:#fff}
+  .vrow:last-child{border-bottom:none}
+  .vrow .vk{font-weight:600;flex:1}
+  .vrow .vv{color:var(--muted);font-family:var(--mono);font-size:10px;text-align:right}
+  .vrow .vs{font-weight:700;width:16px;text-align:center;flex:none}
+  .vrow.ok .vs{color:var(--green)}
+  .vrow.bad{background:var(--red-bg)}
+  .vrow.bad .vs{color:var(--red)}
+  .vrow.bad .vk,.vrow.bad .vv{color:var(--red)}
+  .vrow.skip{opacity:.45}
+
   .verdict{border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;letter-spacing:.05em;margin-top:8px;display:inline-block}
   .verdict.ok{background:var(--green-bg);color:var(--green)}
   .verdict.no{background:var(--red-bg);color:var(--red)}
+
+  /* intent → authorization → prepared → rail chain */
+  .chain{margin-top:10px;border-left:2px solid var(--line-strong);padding-left:12px;display:flex;flex-direction:column;gap:8px}
+  .chainrow .ck{display:block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--muted)}
+  .chainrow .cv{font-size:12px}
+
   .receipt{
     font-family:var(--mono);font-size:10.5px;background:#1D2433;color:#AEB7C4;border-radius:8px;padding:11px 13px;margin-top:9px;
     line-height:1.7;overflow-x:auto;white-space:pre;
   }
   .receipt .h{color:#7DD3A8}
   .receipt .w{color:#F2C464}
+  .receipt .r{color:#F0A9A0}
 
   .chips{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#FAFBFC}
   .chip{
@@ -292,6 +324,45 @@
   .inputrow input{flex:1;border:1px solid var(--line-strong);border-radius:8px;padding:10px 14px;font-size:13px;outline:none;font-family:inherit}
   .inputrow input:focus{border-color:var(--accent)}
   .send{border:none;background:var(--ink);color:#fff;border-radius:8px;width:42px;height:40px;font-size:15px;cursor:pointer;flex:none}
+  .chat-footnote{max-width:920px;margin:10px auto 0;text-align:center;font-size:11px;color:var(--muted)}
+  .chat-footnote button{border:none;background:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:11px;text-decoration:underline}
+
+  /* ---------- live program ---------- */
+  .bigstat{font-size:36px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .bigsub{font-size:11.5px;color:var(--muted);margin:6px 0 16px;line-height:1.6}
+  .progrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .pgcell{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;transition:all .2s}
+  .pgcell .pgk{font-size:9px;letter-spacing:.09em;color:var(--muted);font-weight:700}
+  .pgcell .pgv{font-size:12.5px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+  .pgcell.okc .pgv{color:var(--green)}
+  .pgcell.bad{border-color:#F1B3AB;background:var(--red-bg)}
+  .pgcell.bad .pgv{color:var(--red)}
+  .pgcell.warn{border-color:#F0D593;background:var(--amber-bg)}
+  .pgcell.warn .pgv{color:var(--amber)}
+  .prognote{font-size:11.5px;color:#475467;margin-top:14px;border-left:3px solid var(--accent);padding:4px 0 4px 12px;line-height:1.65}
+
+  .tl{display:flex;flex-direction:column;gap:10px}
+  .tlcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff;animation:pop .3s ease;font-size:12.5px;line-height:1.55}
+  .tlcard .tltag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .tlcard.evt{border-color:#F0D593;background:var(--amber-bg)}
+  .tlcard.evt .tltag{color:var(--amber)}
+  .tlcard.blockedc{border-color:#F1B3AB;background:var(--red-bg)}
+  .tlcard.blockedc .tltag{color:var(--red)}
+  .tlcard.okc{border-color:#B5E3C8;background:var(--green-bg)}
+  .tlcard.okc .tltag{color:var(--green)}
+
+  /* ---------- execution memory ---------- */
+  .memstats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  .memstats .stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  .memstats .stat span{font-size:9px;letter-spacing:.09em;color:var(--muted);font-weight:650}
+  .memrow{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:12px;animation:pop .3s ease;line-height:1.5}
+  .memrow .mico{width:26px;height:26px;border-radius:7px;background:#5925DC;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none}
+  .memrow .msrc{font-size:9.5px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+  .fly{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(max-width:880px){.fly{grid-template-columns:1fr}}
+  .flycell{border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:12px;background:#fff;line-height:1.5}
+  .flycell b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:var(--accent);margin-bottom:4px}
+  .mem-guard{font-size:11.5px;color:#475467;margin-top:12px;border-left:3px solid var(--line-strong);padding:4px 0 4px 12px;line-height:1.65}
 
   /* audit trail */
   .ledger-card{margin-top:18px}
@@ -317,6 +388,7 @@
   .ltag.decide{background:#F4F1FD;color:#5925DC}
   .ltag.prepare{background:var(--green-bg);color:var(--green)}
   .ltag.control{background:var(--amber-bg);color:var(--amber)}
+  .ltag.memory{background:#F4F1FD;color:#5925DC}
   .lentry .ltxt{flex:1;line-height:1.45}
   .lentry .lhash{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;margin-top:2px}
   .lstatus{font-size:9px;font-weight:700;border-radius:4px;padding:2px 6px;letter-spacing:.05em}
@@ -357,31 +429,41 @@
     <path fill="#171A1F" transform="translate(170,81)" d="m0 0h7l4 4v7l-4 4h-8l-3-3v-9z"/>
     <path fill="#171A1F" transform="translate(321,30)" d="m0 0h9l2 2v10l-2 2h-11l-2-2v-9z"/>
   </svg></div>
-  <div class="pill"><span class="dot"></span>PRODUCT MCP STUDIO · BTC PRODUCTS</div>
+  <div class="pill"><span class="dot"></span>AGENT-READY FINANCIAL PRODUCTS · BTC</div>
   <div class="spacer"></div>
   <div class="tabs">
-    <button class="tab active" id="tab-studio" onclick="switchView('studio')"><span class="num">01</span>PRODUCT MCP STUDIO</button>
-    <button class="tab" id="tab-surface" onclick="switchView('surface')"><span class="num">02</span>TREASURY AGENT</button>
+    <button class="tab active" id="tab-studio" onclick="switchView('studio')"><span class="num">01</span>PRODUCT STUDIO</button>
+    <button class="tab" id="tab-dist" onclick="switchView('dist')"><span class="num">02</span>DISTRIBUTION</button>
+    <button class="tab" id="tab-program" onclick="switchView('program')"><span class="num">03</span>LIVE PROGRAM</button>
+    <button class="tab" id="tab-memory" onclick="switchView('memory')"><span class="num">04</span>EXECUTION MEMORY</button>
   </div>
   <button class="reset-btn" onclick="location.reload()">reset</button>
 </header>
 
 <div class="phasebar">
   <span class="phase" id="ph-discover">DISCOVER</span>
+  <span class="phase" id="ph-understand">UNDERSTAND</span>
   <span class="phase" id="ph-validate">VALIDATE</span>
-  <span class="phase" id="ph-evidence">EVIDENCE</span>
-  <span class="phase" id="ph-policy">POLICY</span>
-  <span class="phase" id="ph-prepare">PREPARE</span>
-  <span class="phase" id="ph-receipt">RECEIPT</span>
+  <span class="phase" id="ph-authorize">AUTHORIZE</span>
+  <span class="phase" id="ph-execute">EXECUTE</span>
+  <span class="phase" id="ph-learn">LEARN</span>
+  <span class="phasemap">product schema · evidence · Veta policy · transaction preparation · rails · receipts</span>
   <span class="note">PROTOTYPE · PRODUCT DATA ILLUSTRATIVE · SETTLEMENT REFERENCES UAT</span>
 </div>
 
 <main>
 
-<!-- ============ VIEW 1 : PRODUCT MCP STUDIO ============ -->
+<!-- ============ VIEW 1 : PRODUCT STUDIO ============ -->
 <section class="view active" id="view-studio">
-  <div class="hero-line">From offering documents to an <span class="accent">agent-ready product</span> — three steps, left to right.</div>
-  <div class="hero-sub" id="guide-studio">Documents → schema → approvals &amp; publish. Start with step 1: compile the BTCvp package.</div>
+  <div class="hero-line">Turn financial products into <span class="accent">agent-ready software</span>.</div>
+  <div class="hero-sub" id="guide-studio">From product terms to agent distribution, validation and transaction preparation — while Veta controls every capital movement before execution. Start left: compile the BTCvp package.</div>
+
+  <div class="flowstrip">
+    <span class="fstep hot" id="fs-product">PRODUCT</span><span class="farrow">→</span>
+    <span class="fstep" id="fs-ready">AGENT-READY</span><span class="farrow">→</span>
+    <span class="fstep" id="fs-dist">DISTRIBUTED</span><span class="farrow">→</span>
+    <span class="fstep" id="fs-tx">TRANSACTED</span>
+  </div>
 
   <div class="cols3">
 
@@ -403,10 +485,10 @@
       <div id="schema-out"></div>
     </div>
 
-    <!-- STEP 3 : approvals + MCP -->
+    <!-- STEP 3 : approvals + agent-ready package -->
     <div class="card dim" id="card-approve">
       <h3><span class="stepnum">3</span>APPROVE &amp; PUBLISH</h3>
-      <div class="sub">Two role sign-offs, then the MCP goes live.</div>
+      <div class="sub">Two role sign-offs, then the product becomes distributable.</div>
 
       <div class="role" id="role-pm">
         <div class="avatar">PM</div>
@@ -429,7 +511,7 @@
         <button class="btn accent" id="btn-risk" onclick="openReview('risk')" disabled>Review →</button>
         <span class="rstat ok" id="risk-stat" hidden>SIGNED ✓</span>
         <div class="review" id="risk-review" hidden>
-          <div class="rv-hint">THESE BECOME HARD GATES INSIDE THE MCP — an agent cannot talk past them</div>
+          <div class="rv-hint">THESE BECOME HARD GATES VETA ENFORCES — an agent cannot talk past them</div>
           <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Eligibility gates</b><span>Eligible-investor attestation + KYC + jurisdiction allowlist before any prepared transaction (EP §2, §4)</span></div></div>
           <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Evidence freshness bound</b><span>Date-stamped reserve / custody attestation no older than 24h at preparation time (RF §3)</span></div></div>
           <div class="rvitem" onclick="toggleRv(event,this,'risk')"><input type="checkbox"><div><b>Execution bounds</b><span>Allowlisted settlement rail only · program daily cap 50 BTC · prepared packages expire unexecuted (RF §4)</span></div></div>
@@ -438,7 +520,7 @@
       </div>
 
       <div class="btnrow">
-        <button class="btn primary" id="btn-generate" onclick="generateMCP()" disabled>Generate BTCvp Product MCP</button>
+        <button class="btn primary" id="btn-generate" onclick="generatePackage()" disabled>Assemble agent-ready package</button>
       </div>
       <div id="mcp-out"></div>
     </div>
@@ -448,37 +530,59 @@
   <div class="card ledger-card shelf" id="card-registry">
     <h3><span class="stepnum">◈</span>PRODUCT REGISTRY<span class="lab proto">PROTOTYPE</span></h3>
     <div class="sub">Published products, discoverable by connected agents.</div>
-    <div id="shelf-btcvp"><div class="shelf-empty">BTCvp appears here once its MCP is published.</div></div>
+    <div id="shelf-btcvp"><div class="shelf-empty">BTCvp appears here once its agent-ready package is published.</div></div>
     <div class="prod" onclick="this.classList.toggle('open')">
       <span class="pico" style="background:#344054">vc</span>
       <div style="flex:1"><div class="pname">BTCvc<span class="lab illu">ILLUSTRATIVE</span></div>
-        <div class="pdesc">Execution-layer representation · registry card only in this walkthrough</div>
+        <div class="pdesc">BTC-backed execution representation</div>
+        <div class="pbullets">BTC-backed · proof-of-reserve bound · execution-layer asset · agent-ready: registry card in this walkthrough</div>
         <div class="prodterms">
+          <b>Legal boundary</b><br>
           BTCvc is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context.
           It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — which remains at all times
           under custody control, structurally ring-fenced from execution-layer activity. Losses arising in the execution layer
           do not transfer liability to custody-held reserves beyond the explicitly authorized deployment scope.
-          <br><br><span style="color:var(--muted)">Its MCP follows the same studio flow you just ran for BTCvp — schema, approvals, publication.</span>
+          <br><br><span style="color:var(--muted)">Its agent-ready package follows the same studio flow as BTCvp — schema, approvals, publication.</span>
         </div>
       </div>
-      <div class="pright"><div class="ptag">REGISTRY CARD</div><div class="ptag">▸ view terms</div></div>
+      <div class="pright"><div class="ptag">REGISTRY CARD</div><div class="ptag">▸ view agent-ready terms</div></div>
+    </div>
+    <div class="prod" onclick="this.classList.toggle('open')">
+      <span class="pico" style="background:#98A2B3">yn</span>
+      <div style="flex:1"><div class="pname">BTC Structured Yield Note<span class="lab illu">ILLUSTRATIVE</span></div>
+        <div class="pdesc">Third-party issuer · listed for discovery comparison</div>
+        <div class="prodterms">
+          A fictional comparison product used in this walkthrough so agents have something to filter out:
+          its jurisdiction allowlist does not include this treasury's region, and its reserve evidence is past its freshness bound.
+          Agents discover it, validate it, and set it aside — with reasons.
+        </div>
+      </div>
+      <div class="pright"><div class="ptag">REGISTRY CARD</div><div class="ptag">▸ view</div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ VIEW 2 : TREASURY AGENT ============ -->
-<section class="view" id="view-surface">
+<!-- ============ VIEW 2 : DISTRIBUTION ============ -->
+<section class="view" id="view-dist">
   <div class="hero-line">Put idle BTC to work. <span class="accent">Keep BTC exposure.</span> Stay in control.</div>
-  <div class="hero-sub">You are an institutional treasury. Just talk to the agent — it prepares, the policy engine gates, your rails execute.</div>
+  <div class="hero-sub">You are an institutional treasury. Agents discover and compare products, then prepare transactions — Veta authorizes or blocks every capital movement before your rails execute it.</div>
+
+  <div class="layerstrip">
+    <div class="layer"><b>AGENT</b><span>decides what it wants to do</span></div>
+    <div class="layerarrow">→</div>
+    <div class="layer veta"><b>VETA</b><span>authorizes or blocks the capital movement</span></div>
+    <div class="layerarrow">→</div>
+    <div class="layer"><b>EXECUTION RAIL</b><span>executes the authorized transaction</span></div>
+  </div>
 
   <!-- agent chat -->
   <div class="card chat-card chat-solo">
     <div class="chat-head">
       <span class="cdot"></span>
-      <div><b>Treasury Agent</b><br><span>Reads your positions · discovers products on the registry · prepares transactions under your mandate — the policy engine decides what goes through</span></div>
-      <div class="spacer2"></div>
-      <button class="pause" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
-      <button class="kill" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
+      <div><b>Treasury Agent</b><br><span>Reads your positions · discovers products on the registry · prepares transactions under your mandate — Veta verifies every capital movement before execution</span></div>
+      <div class="spacer2" style="flex:1"></div>
+      <button class="btn" style="border-color:var(--line-strong);font-size:11px;padding:6px 12px" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
+      <button class="btn" style="border-color:#F1B3AB;color:var(--red);font-size:11px;padding:6px 12px" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
     </div>
     <div class="chat-body" id="chat"></div>
     <div class="chips" id="chips">
@@ -492,25 +596,91 @@
       <button class="send" onclick="sendFree()">↑</button>
     </div>
   </div>
+  <div class="chat-footnote">Every decision — allow or deny — is receipted and feeds execution memory. <button onclick="switchView('memory')">View 04 · Execution Memory →</button></div>
+</section>
 
-  <!-- audit trail -->
-  <div class="card ledger-card">
-    <h3><span class="stepnum">≡</span>AUDIT TRAIL</h3>
-    <div class="sub">Every publication, discovery, validation, allow and deny is a signed, timestamped receipt — including the denials. Click any receipt to inspect it; export the full log.</div>
-    <div class="audstats" id="audstats"></div>
-    <div class="audbar">
-      <div class="audnote" id="audnote"></div>
-      <button class="btn" onclick="exportEvidence()">Export audit log ↓</button>
+<!-- ============ VIEW 3 : LIVE PROGRAM ============ -->
+<section class="view" id="view-program">
+  <div class="hero-line">BTCvp is live. <span class="accent">$20M+ outstanding</span> — and every next capital action still passes through Veta.</div>
+  <div class="hero-sub">Distribution is not the end of control. Existing positions are governed state; every new subscription, redemption or reallocation re-enters pre-execution verification before any rail moves capital.</div>
+
+  <div class="cols2">
+    <!-- program status board -->
+    <div class="card">
+      <h3><span class="stepnum">▣</span>PROGRAM STATUS — ACTIVE<span class="lab uat">STATE FEED UAT</span></h3>
+      <div class="sub">Flagship BTCvp program on Pharos Pacific.</div>
+      <div class="bigstat">$20M+ <span style="font-size:14px;font-weight:650;color:var(--muted)">BTCvp OUTSTANDING</span><span class="lab live">LIVE · PUBLIC</span></div>
+      <div class="bigsub">410.0019 BTCVP ≈ $26.15M as of 15 Aug 2026 · 1 BTCvp = 1 BTC · verifiable on the public vault page · live since 10 Jun 2026</div>
+      <div class="progrid">
+        <div class="pgcell"><div class="pgk">PRODUCT VERSION</div><div class="pgv">btcvp/1.2.0 <span class="lab illu">ILLUSTRATIVE</span></div></div>
+        <div class="pgcell okc"><div class="pgk">CURRENT MANDATE</div><div class="pgv">ACTIVE</div></div>
+        <div class="pgcell okc" id="pg-evidence"><div class="pgk">RESERVE EVIDENCE</div><div class="pgv">FRESH · attested 3h ago</div></div>
+        <div class="pgcell"><div class="pgk">APPROVED RAILS</div><div class="pgv">2 allowlisted <span class="lab illu">ILLUSTRATIVE</span></div></div>
+        <div class="pgcell okc" id="pg-policy"><div class="pgk">POLICY STATUS</div><div class="pgv">WITHIN BOUNDS</div></div>
+        <div class="pgcell" id="pg-exceptions"><div class="pgk">OPEN EXCEPTIONS</div><div class="pgv">0</div></div>
+        <div class="pgcell"><div class="pgk">ALLOCATIONS</div><div class="pgv">4 institutional <span class="lab illu">ILLUSTRATIVE</span></div></div>
+        <div class="pgcell okc"><div class="pgk">KILL SWITCH</div><div class="pgv">ARMED</div></div>
+      </div>
+      <div class="prognote">Vishwa does not watch prices or P&amp;L — that is the manager's job. What stays under control here is narrower and harder:
+        <b>any new capital action against this program must re-enter Veta before execution.</b> Observe state → new intent → re-validate → authorize or block → execute → receipt.</div>
     </div>
-    <div id="ledger"></div>
+
+    <!-- ongoing control scenario -->
+    <div class="card">
+      <h3><span class="stepnum">◍</span>ONGOING CONTROL — LIVE SCENARIO<span class="lab illu">ILLUSTRATIVE</span></h3>
+      <div class="sub">The real world changes after distribution. Watch what happens to the <i>next</i> capital movement.</div>
+      <div class="tl" id="progflow">
+        <div class="tlcard"><span class="tltag">STATE</span>Program running normally. Reserve attestation fresh, all capital actions available. Existing $20M+ outstanding is governed state — not a completed sale.</div>
+      </div>
+      <div class="btnrow">
+        <button class="btn accent" id="pbtn-event" onclick="progEvent()">Advance to T+26h — attestation crosses the 24h bound →</button>
+        <button class="btn" id="pbtn-sub" onclick="progSubscribe()" disabled>Agent intent: subscribe another 5 BTC</button>
+        <button class="btn" id="pbtn-refresh" onclick="progRefresh()" disabled>Request fresh attestation</button>
+      </div>
+      <div class="tiny-note">Existing positions are never auto-unwound by an evidence event — only <b>new</b> capital actions requiring fresh evidence are blocked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEW 4 : EXECUTION MEMORY ============ -->
+<section class="view" id="view-memory">
+  <div class="hero-line">$20M+ outstanding · <span class="accent">still governed</span> — and every outcome makes the next transaction easier.</div>
+  <div class="hero-sub">Approvals, refusals, exceptions, evidence paths and execution outcomes accumulate as private execution memory. Public APIs can be copied; this history cannot.</div>
+
+  <div class="cols2">
+    <div class="card">
+      <h3><span class="stepnum">◎</span>EXECUTION MEMORY<span class="lab illu">ILLUSTRATIVE DEMO ACTIVITY</span></h3>
+      <div class="sub">Baseline counters are seeded for this walkthrough; your session's actions increment them live.</div>
+      <div class="memstats" id="memstats"></div>
+      <div class="tiny-note" style="margin-bottom:12px">BTCvp program activity — not production figures. Demo counters only.</div>
+      <div id="memlist"></div>
+      <div class="mem-guard"><b>What learns:</b> retrieval, routing, evidence collection, recovery paths.
+        <b>What never self-modifies:</b> hard policy, permissions, approval authority. The 24h evidence bound stays institution-defined — the agent just learns to check it first.</div>
+      <div class="fly">
+        <div class="flycell"><b>EVERY PRODUCT</b>adds schema — machine-readable terms, eligibility, evidence, actions.</div>
+        <div class="flycell"><b>EVERY INTEGRATION</b>adds distribution — another surface agents reach the product through.</div>
+        <div class="flycell"><b>EVERY EXECUTION</b>adds memory — verified outcomes that compound into better preparation.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="stepnum">≡</span>AUDIT TRAIL</h3>
+      <div class="sub">Every publication, discovery, validation, allow and deny is a signed, timestamped receipt — including the denials. Click any receipt to inspect it; export the full log.</div>
+      <div class="audstats" id="audstats"></div>
+      <div class="audbar">
+        <div class="audnote" id="audnote"></div>
+        <button class="btn" onclick="exportEvidence()">Export audit log ↓</button>
+      </div>
+      <div id="ledger"></div>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  DISCOVER · VALIDATE · EVIDENCE · POLICY · PREPARE · RECEIPT<br>
-  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype walkthrough. Live product parameters (1 BTCvp = 1 BTC ratio, Pharos Pacific, deployment date) are public; amounts, caps and yields are illustrative and non-guaranteed. Settlement references are UAT. Agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute.</span>
+  DISCOVER · UNDERSTAND · VALIDATE · AUTHORIZE · EXECUTE · LEARN<br>
+  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype walkthrough. Live product parameters (1 BTCvp = 1 BTC ratio, Pharos Pacific, deployment date, outstanding supply 410.0019 BTCVP ≈ $26.15M as of 15 Aug 2026) are public and verifiable on the vault page; amounts, caps, yields and activity counters are illustrative and non-guaranteed. Settlement references are UAT. Agents discover and prepare; Vishwa verifies — Veta is its execution-control layer; the distribution program and existing rails execute. Every product adds schema. Every integration adds distribution. Every execution adds memory.</span>
 </footer>
 
 <div id="toast"></div>
@@ -533,12 +703,15 @@ function nowHM(){ return new Date().toTimeString().slice(0,5); }
 
 /* ================= state ================= */
 const S = {
-  compiled:false, pmApproved:false, riskApproved:false, mcpGenerated:false, published:false,
+  compiled:false, pmApproved:false, riskApproved:false, pkgGenerated:false, published:false,
   discovered:false, prepared:false, evidenceStale:false, deniedOnce:false, receipts:0, _chatInit:false,
-  dailyUsed:0, _retryAmt:0,
+  dailyUsed:0, _retryAmt:0, learnedEvidenceFirst:false,
+  progStage:0, progStale:false,
 };
 const RATIO = 1.0;                  // Current ratio 1 BTCvp = 1 BTC — live product parameter, public
 const PRODUCT_VERSION = 'btcvp/1.2.0';
+let VTA_N = 181;
+function vtaId(){ return 'VTA-' + String(++VTA_N).padStart(4,'0'); }
 
 /* ================= documents (view-only) ================= */
 const DOCS = [
@@ -559,7 +732,7 @@ const DOCS = [
   ]},
   {type:'ATT', name:'Reserve Attestation (date-stamped)', meta:'custody · refreshed intra-day', rows:[
     ['Scope', 'Underlying BTC held under approved custody; reserves attested against outstanding tokens', 'AT §1'],
-    ['Freshness', 'Attestation timestamped · consumed by the policy engine as evidence, not as marketing', 'AT §2'],
+    ['Freshness', 'Attestation timestamped · consumed by Veta as evidence, not as marketing', 'AT §2'],
   ]},
   {type:'ATT', name:'Custody Statement', meta:'custody · monthly', rows:[
     ['Structure', 'Custody reserve layer is structurally ring-fenced from execution-layer activity', 'CS §2'],
@@ -589,7 +762,7 @@ const EXTRACT_STEPS = [
 function startExtraction(){
   document.getElementById('btn-extract').disabled = true;
   document.getElementById('card-schema').classList.remove('dim');
-  document.getElementById('guide-studio').textContent = 'Step 2 — schema compiling, every field keeps its source reference.';
+  document.getElementById('guide-studio').textContent = 'Schema compiling — every field keeps its source reference.';
   const prog = document.getElementById('extract-progress');
   prog.innerHTML = EXTRACT_STEPS.map((s,i)=>`<div class="exline" id="ex-${i}"><span class="tick"></span>${s}</div>`).join('');
   EXTRACT_STEPS.forEach((s,i)=>{
@@ -628,8 +801,8 @@ function showSchema(){
   document.getElementById('role-pm').classList.add('active');
   document.getElementById('btn-pm').disabled = false;
   document.getElementById('pm-badge').hidden = false;
-  document.getElementById('guide-studio').textContent = 'Step 3 — approvals: Product Manager first, then Risk & Compliance.';
-  toast('Schema compiled — now step 3, the approval chain →');
+  document.getElementById('guide-studio').textContent = 'Approvals next — Product Manager first, then Risk & Compliance.';
+  toast('Schema compiled — now the approval chain →');
 }
 
 /* role review */
@@ -671,65 +844,96 @@ function approveRole(which){
     document.getElementById('risk-stat').hidden = false;
     card.querySelector('.rinfo').insertAdjacentHTML('beforeend', `<div class="sig">3/3 gates confirmed · ${sigId} · ${nowHM()}</div>`);
     document.getElementById('btn-generate').disabled = false;
-    document.getElementById('guide-studio').textContent = 'Both roles signed — generate the Product MCP, then publish.';
-    toast('All roles signed — generate the BTCvp Product MCP');
+    document.getElementById('guide-studio').textContent = 'Both roles signed — assemble the agent-ready package, then publish for distribution.';
+    toast('All roles signed — assemble the agent-ready package');
   }
 }
 
-function generateMCP(){
+function generatePackage(){
   document.getElementById('btn-generate').disabled = true;
+  document.getElementById('fs-ready').classList.add('hot');
+  document.getElementById('fs-product').classList.remove('hot');
+  document.getElementById('fs-product').classList.add('won');
   document.getElementById('mcp-out').innerHTML = `
     <div class="mcp-card">
       <div class="mtitle">
         <span class="mlogo">vp</span>
-        <div><div class="mname">BTCvp Product MCP</div><div class="msub">compiled from 5 governing documents · ${PRODUCT_VERSION}</div></div>
+        <div><div class="mname">BTCvp Agent-Ready Product Package</div><div class="msub">assembled from 5 governing documents · ${PRODUCT_VERSION}</div></div>
         <span class="live">READY</span>
       </div>
-      <div class="mstat"><span>Knowledge</span><b>18 product facts, source-referenced</b></div>
-      <div class="mstat"><span>Gates</span><b>7 eligibility &amp; evidence rules</b></div>
-      <div class="mstat"><span>Limits</span><b>6 execution bounds</b></div>
-      <div class="mstat" style="border:none"><span>Actions</span><b>5 controlled tools — prepare only, never execute</b></div>
+      <div class="mstat"><span>Product schema</span><b>18 facts, machine-readable, source-referenced</b></div>
+      <div class="mstat"><span>Eligibility rules</span><b>7 gates — investor, KYC, jurisdiction</b></div>
+      <div class="mstat"><span>Evidence requirements</span><b>date-stamped attestations, freshness-bound</b></div>
+      <div class="mstat"><span>Execution policies</span><b>6 bounds — caps, rails, package expiry</b></div>
+      <div class="mstat" style="border:none"><span>Transaction actions</span><b>5 controlled actions — prepare only, never execute</b></div>
       <div class="tools">
         <span class="tool">get_terms()</span><span class="tool">check_eligibility()</span><span class="tool">get_evidence()</span>
         <span class="tool">prepare_subscription()</span><span class="tool">request_redemption()</span>
       </div>
-      <div class="manifest">{
-  <span class="k">"mcp"</span>: <span class="s">"btcvp.product.vishwa"</span>,
+      <div class="iface-note">Published through MCP-compatible interfaces. The interface is an implementation detail — the agent-ready package is the product: terms an agent can read, rules Veta enforces, actions that only ever prepare.</div>
+      <button class="mf-toggle" onclick="const m=document.getElementById('mf');m.style.display=m.style.display==='none'?'block':'none';this.textContent=m.style.display==='none'?'view interface manifest ▾':'hide interface manifest ▴'">view interface manifest ▾</button>
+      <div class="manifest" id="mf" style="display:none">{
+  <span class="k">"package"</span>: <span class="s">"btcvp.product.vishwa"</span>,
   <span class="k">"version"</span>: <span class="s">"${PRODUCT_VERSION}"</span>,
+  <span class="k">"interface"</span>: <span class="s">"mcp-compatible"</span>,
   <span class="k">"approvals"</span>: [
     { <span class="k">"role"</span>: <span class="s">"product_manager"</span>,  <span class="k">"confirmed"</span>: <span class="s">"3/3"</span> },
     { <span class="k">"role"</span>: <span class="s">"risk_compliance"</span>,  <span class="k">"confirmed"</span>: <span class="s">"3/3"</span> }
   ],
-  <span class="k">"tools"</span>: [
+  <span class="k">"actions"</span>: [
     { <span class="k">"name"</span>: <span class="s">"get_terms"</span>,             <span class="k">"gates"</span>: [] },
     { <span class="k">"name"</span>: <span class="s">"check_eligibility"</span>,    <span class="k">"gates"</span>: [<span class="s">"attestation"</span>,<span class="s">"kyc"</span>,<span class="s">"jurisdiction"</span>] },
     { <span class="k">"name"</span>: <span class="s">"get_evidence"</span>,          <span class="k">"gates"</span>: [<span class="s">"date_stamped"</span>] },
     { <span class="k">"name"</span>: <span class="s">"prepare_subscription"</span>, <span class="k">"gates"</span>: [<span class="s">"eligibility"</span>,<span class="s">"evidence_fresh_24h"</span>,<span class="s">"caps"</span>,<span class="s">"rail_allowlist"</span>] },
     { <span class="k">"name"</span>: <span class="s">"request_redemption"</span>,   <span class="k">"gates"</span>: [<span class="s">"holder"</span>,<span class="s">"window"</span>,<span class="s">"notice"</span>] }
   ],
-  <span class="k">"boundary"</span>: <span class="s">"tools prepare approval-ready packages — execution stays with the program's rails"</span>
+  <span class="k">"boundary"</span>: <span class="s">"actions prepare approval-ready packages — Veta authorizes, the program's rails execute"</span>
 }</div>
       <div class="btnrow">
-        <button class="btn accent" id="btn-publish" onclick="publishMCP()">Publish to registry</button>
+        <button class="btn accent" id="btn-publish" onclick="publishPackage()">Publish for agent distribution</button>
       </div>
     </div>`;
-  S.mcpGenerated = true;
+  S.pkgGenerated = true;
   document.getElementById('mcp-out').scrollIntoView({behavior:'smooth', block:'center'});
 }
 
-function publishMCP(){
+function publishPackage(){
   if(S.published) return;
   S.published = true;
   document.getElementById('btn-publish').disabled = true;
+  document.getElementById('fs-dist').classList.add('hot');
+  document.getElementById('fs-ready').classList.remove('hot');
+  document.getElementById('fs-ready').classList.add('won');
   document.getElementById('mcp-out').insertAdjacentHTML('beforeend', `
-    <div class="publish-banner">BTCvp is live on the registry — connected agents can now discover and call it.
-      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('surface')">Open the Treasury Agent →</button>
-    </div>`);
+    <div class="publish-banner">AVAILABLE FOR AGENT DISTRIBUTION — connected agents can now discover, validate and transact BTCvp.
+      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('dist')">Open Distribution →</button>
+    </div>
+    <div class="distpanel">
+      <div class="dcol"><h5>DISTRIBUTION</h5>
+        <div><span class="ok">✓</span>Treasury agents</div>
+        <div><span class="ok">✓</span>Institutional channels</div>
+        <div><span class="ok">✓</span>Qualified investor programs</div>
+        <div><span class="ok">✓</span>Partner marketplaces</div>
+      </div>
+      <div class="dcol"><h5>MACHINE-READABLE</h5>
+        <div><span class="ok">✓</span>Terms</div>
+        <div><span class="ok">✓</span>Eligibility</div>
+        <div><span class="ok">✓</span>Evidence</div>
+        <div><span class="ok">✓</span>Transaction actions</div>
+      </div>
+      <div class="dcol"><h5>TRANSACTION-READY</h5>
+        <div><span class="ok">✓</span>Policy mapped</div>
+        <div><span class="ok">✓</span>Approved rails</div>
+        <div><span class="ok">✓</span>Execution limits</div>
+        <div><span class="ok">✓</span>Receipts &amp; memory wired</div>
+      </div>
+    </div>
+    <div class="dist-claim">An API makes a product <b>callable</b>. Vishwa makes it <b>distributable and transaction-ready</b> — with Veta controlling every capital movement before execution.</div>`);
   document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
-  document.getElementById('guide-studio').innerHTML = '<b>Published.</b> Now open the <b>Treasury Agent</b> (tab 02) and use it as the holder.';
-  addLedger('publish', `BTCvp Product MCP published to the registry (${PRODUCT_VERSION}) — 5 tools exposed, gates armed, both role sign-offs recorded in the manifest.`, null,
+  document.getElementById('guide-studio').innerHTML = '<b>Published.</b> Now open <b>02 Distribution</b> and act as the treasury holder.';
+  addLedger('publish', `BTCvp agent-ready package published to the registry (${PRODUCT_VERSION}) — 5 prepare-only actions exposed through an MCP-compatible interface, gates armed, both role sign-offs recorded.`, null,
     ['schema source-referenced','PM + RC sign-offs recorded','gates armed at publication']);
-  toast('BTCvp published — open the Distribution Surface');
+  toast('BTCvp available for agent distribution — open 02 Distribution');
 }
 
 function btcvpShelfCard(isNew){
@@ -737,7 +941,7 @@ function btcvpShelfCard(isNew){
     <div class="prod${isNew?' newprod':''}" onclick="this.classList.toggle('open')">
       <span class="pico" style="background:#F7931A">vp</span>
       <div style="flex:1"><div class="pname">BTCvp${isNew?'<span class="newtag">NEW</span>':''}</div>
-        <div class="pdesc">BTC-denominated vault token · Pharos Pacific · via btcvp.product.vishwa</div>
+        <div class="pdesc">BTC-denominated vault token · Pharos Pacific · agent-ready package ${PRODUCT_VERSION}</div>
         <div class="prodterms">
           <b>Machine-readable card (get_terms)</b><br>
           1 BTCvp = 1 BTC at conversion (live, public) · yield coordinated by Naro / Ciara, verified by Veta, non-guaranteed ·
@@ -745,7 +949,7 @@ function btcvpShelfCard(isNew){
           confirmation ~60 min · redemption window with notice · ${PRODUCT_VERSION}
         </div>
       </div>
-      <div class="pright"><div class="pyield">1 BTCvp = 1 BTC</div><div class="ptag">MCP · PUBLISHED</div></div>
+      <div class="pright"><div class="pyield">1 BTCvp = 1 BTC</div><div class="ptag">AGENT-READY · PUBLISHED</div></div>
     </div>`;
 }
 
@@ -761,6 +965,30 @@ function positionsCard(highlightVp){
       <tr${highlightVp?' class="hl"':''}><td>BTCvp · vault token${POS.vp?'':' — none yet'}</td><td class="r">${POS.vp?POS.vp.toFixed(4)+' BTCvp = '+vpBtc.toFixed(4)+' BTC':'—'}</td></tr>
       <tr class="hl"><td>Total treasury (BTC terms)</td><td class="r">${total.toFixed(4)} BTC</td></tr>
     </table>`;
+}
+
+/* ================= Veta check rendering ================= */
+function vetaChecksHTML(a, failKey){
+  const checks = [
+    ['mandate',      'Mandate match',              'BTC-denominated vault products permitted'],
+    ['eligibility',  'Investor eligibility',       'attestation current period'],
+    ['kyc',          'KYC / entity verification',  'on record with program'],
+    ['jurisdiction', 'Jurisdiction',               'entity region allowlisted'],
+    ['evidence',     'Reserve evidence freshness', S.evidenceStale && failKey==='evidence' ? 'attested 26h ago — bound ≤ 24h' : 'attested '+evidenceAge()+' · ≤ 24h'],
+    ['exposure',     'Exposure limit',             'post-trade exposure within mandate'],
+    ['subcap',       'Per-subscription cap',       a.toFixed(1)+' BTC vs ≤ 10 BTC'],
+    ['dailycap',     'Program daily cap',          (S.dailyUsed+a).toFixed(1)+' of 50 BTC today'],
+    ['rail',         'Approved execution route',   'allowlisted settlement rail'],
+    ['settle',       'Settlement condition',       'confirmation window ~60 min accepted'],
+  ];
+  let failed = false;
+  const rows = checks.map(c=>{
+    if(failed) return `<div class="vrow skip"><span class="vs">·</span><span class="vk">${c[1]}</span><span class="vv">not evaluated — fail-fast</span></div>`;
+    if(c[0]===failKey){ failed = true;
+      return `<div class="vrow bad"><span class="vs">✕</span><span class="vk">${c[1]}</span><span class="vv">${c[2]}</span></div>`; }
+    return `<div class="vrow ok"><span class="vs">✓</span><span class="vk">${c[1]}</span><span class="vv">${c[2]}</span></div>`;
+  }).join('');
+  return `<div class="vchecks"><div class="vhead">VETA PRE-EXECUTION CHECKS · ${PRODUCT_VERSION}</div>${rows}</div>`;
 }
 
 /* ================= chat ================= */
@@ -781,7 +1009,7 @@ function agentReply(html, delay=900){
 }
 function agentIntro(){
   agentReply(`Good to see you. Your treasury holds <b>120 BTC</b> — <b>96 BTC sitting idle</b> in custody, 24 BTC in operational float. <span class="lab illu">ILLUSTRATIVE</span><br><br>
-    I can put idle BTC to work <b>without giving up BTC exposure or custody</b> — I discover products, check your eligibility and the product's evidence, and prepare the transaction. I never execute: the policy engine gates every step, your rails move the funds, and every decision is receipted.<br><br>
+    I can put idle BTC to work <b>without giving up BTC exposure or custody</b> — I discover products on the registry, compare them against your mandate, and prepare transactions. I never execute: <b>Veta authorizes or blocks every capital movement</b>, your rails move the funds, and every decision is receipted.<br><br>
     Try: <i>"What's in my treasury?"</i> or <i>"Put my idle BTC to work."</i>`, 700);
 }
 
@@ -803,28 +1031,32 @@ async function ask(intent, freeText, amt){
   if(intent==='discover'){
     setPhase('discover','on');
     if(!S.published){
-      await agentReply(`I scanned the registry — <b>BTCvc</b> is listed as a registry card, but <b>BTCvp's MCP hasn't been published yet</b>, so I can't read its terms or prepare anything against it.<br><br>That's the point of the studio: a product only becomes usable to me after its schema is compiled, signed off and published. <b>Run tab 01 first</b>, then come back.`);
+      await agentReply(`I scanned the registry — <b>BTCvc</b> and a structured yield note are listed as registry cards, but <b>BTCvp's agent-ready package hasn't been published yet</b>, so I can't read its terms or prepare anything against it.<br><br>That's the point of the studio: a product only becomes usable to me after its schema is compiled, signed off and published. <b>Run tab 01 first</b>, then come back.`);
       setPhase('discover',null);
       return;
     }
-    S.discovered = true;
-    await agentReply(`I found a match on the registry. <b>BTCvp</b> — a vault token designed for exactly this:
-      <div class="gates" style="margin-top:8px">
-        <div class="gate"><span class="gi">✓</span><div><b>You keep BTC exposure</b><span>1 BTCvp = 1 BTC at conversion <span class="lab live">LIVE · PUBLIC</span> — yield is coordinated by Naro / Ciara in BTC terms (non-guaranteed)</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Custody doesn't move</b><span>Underlying BTC stays under approved custody, ring-fenced from execution activity</span></div></div>
-        <div class="gate"><span class="gi">✓</span><div><b>Every movement verified</b><span>Veta verifies every capital movement against execution constraints before it proceeds</span></div></div>
-      </div>
+    S.discovered = true; SESS.disc++;
+    await agentReply(`Scanning the registry — <b>3 BTC-denominated products found.</b> Validating each against your treasury's mandate:
+      <div class="pcard ok"><div class="ph"><span class="pico" style="background:#F7931A;width:22px;height:22px;font-size:10px">vp</span>BTCvp<span class="pverdict">ELIGIBLE ✓</span></div>
+        <div class="tags">BTC exposure retained (1 BTCvp = 1 BTC, live public ratio) · indicative BTC-terms yield, non-guaranteed · min 0.5 BTC · evidence current · eligible for this treasury ✓</div></div>
+      <div class="pcard no"><div class="ph"><span class="pico" style="background:#98A2B3;width:22px;height:22px;font-size:10px">yn</span>BTC Structured Yield Note<span class="pverdict">FILTERED ✕</span></div>
+        <div class="tags">jurisdiction mismatch ✕ — your region is not on its allowlist · reserve evidence stale ✕ — past its freshness bound</div></div>
+      <div class="pcard no"><div class="ph"><span class="pico" style="background:#344054;width:22px;height:22px;font-size:10px">vc</span>BTCvc<span class="pverdict">OUT OF SCOPE ✕</span></div>
+        <div class="tags">execution-layer representation, not a treasury subscription product — outside your mandate; registry card only</div></div>`, 1100);
+    setPhase('discover','done'); setPhase('understand','on');
+    await agentReply(`<b>BTCvp</b> is the match. Reading its full terms through the agent-ready package (<code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION}) — the same terms its own Product Manager and Risk signed:
       <table class="metrics">
+        <tr><td>Conversion</td><td class="r">1 BTCvp = 1 BTC <span class="lab live">LIVE · PUBLIC</span></td></tr>
         <tr><td>Network</td><td class="r">Pharos Pacific · ~60 min confirmation</td></tr>
         <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC (illustrative)</td></tr>
         <tr><td>Evidence required</td><td class="r">reserve attestation ≤ 24h, date-stamped</td></tr>
-        <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · your rails execute</td></tr>
+        <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · Veta authorizes · your rails execute</td></tr>
       </table>
-      I read all of this through its MCP (<code>btcvp.product.vishwa</code> · ${PRODUCT_VERSION}) — the same terms its own Product Manager and Risk signed. Want to start with <b>5 BTC</b>?`);
+      Custody doesn't move — underlying BTC stays ring-fenced from execution activity. Want to start with <b>5 BTC</b>?`, 1100);
     document.getElementById('chip-sub').disabled = false;
-    setPhase('discover','done');
-    addLedger('discover', `Agent discovered BTCvp (${PRODUCT_VERSION}) on the registry — terms, gates and evidence requirements read via MCP, matched to holder's goal (yield, keep BTC exposure).`, null,
-      ['manifest version pinned','tools enumerated: 5','all tools prepare-only']);
+    setPhase('understand','done');
+    addLedger('discover', `Agent discovered 3 BTC-denominated products on the registry; BTCvp (${PRODUCT_VERSION}) validated as the mandate match. Yield note filtered (jurisdiction, stale evidence); BTCvc out of scope.`, null,
+      ['3 products discovered','2 filtered with reasons','manifest version pinned','all actions prepare-only']);
   }
 
   if(intent==='subscribe') return subscribeFlow(amt || 5);
@@ -839,58 +1071,56 @@ async function subscribeFlow(amount){
   }
   const a = Math.round(amount*10)/10;
   setPhase('validate','on');
-  await agentReply(`Preparing <b>${a.toFixed(1)} BTC → BTCvp</b>. Your eligibility first — <code>check_eligibility()</code>:
+  const learnedNote = S.learnedEvidenceFirst
+    ? `<div class="gates" style="margin-bottom:8px"><div class="gate"><span class="gi">◎</span><div><b>Checking reserve evidence first</b><span>Learned from a prior refusal — a stale attestation once blocked a preparation late. Evidence now verified before the package is assembled: attested ${evidenceAge()}.</span></div></div></div>` : '';
+  await agentReply(`Preparing <b>${a.toFixed(1)} BTC → BTCvp</b>. ${learnedNote}Your eligibility first — <code>check_eligibility()</code>:
     <div class="gates">
       <div class="gate"><span class="gi">✓</span><div><b>Eligible-investor attestation</b><span>Your treasury's attestation on file, current period</span></div></div>
       <div class="gate"><span class="gi">✓</span><div><b>KYC / entity verification</b><span>On record with the program</span></div></div>
       <div class="gate"><span class="gi">✓</span><div><b>Jurisdiction</b><span>Your entity's region is on the allowlist</span></div></div>
     </div>`, 1000);
-  setPhase('validate','done'); setPhase('evidence','on');
-  await agentReply(`Product evidence — <code>get_evidence()</code>, date-stamped:
-    <table class="metrics">
-      <tr><td>Conversion ratio</td><td class="r">1 BTCvp = 1 BTC · live, public</td></tr>
-      <tr><td>Reserve attestation</td><td class="r">attested ${evidenceAge()}</td></tr>
-      <tr><td>Custody statement</td><td class="r">current period · ring-fenced</td></tr>
-    </table>`, 900);
-  setPhase('evidence','done'); setPhase('policy','on');
+  SESS.valid++;
+  setPhase('validate','done'); setPhase('authorize','on');
 
   /* ---- deny: per-subscription cap ---- */
   if(a > 10){
-    await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
-      <div class="gates">
-        <div class="gate"><span class="gi">✓</span><div><b>Eligibility &amp; evidence</b><span>All clear — this is not the problem</span></div></div>
-        <div class="gate bad"><span class="gi">✕</span><div><b>Per-subscription cap — CAP_BREACH</b><span>${a.toFixed(1)} BTC exceeds the 10 BTC cap the product's own Risk signed into the MCP. Hard stop — I can't talk past it, and neither can you.</span></div></div>
-      </div>
-      <span class="verdict no">DENY — nothing was prepared</span>
-      <div class="receipt">✕ prepare_subscription(treasury, ${a.toFixed(1)} BTC) → DENIED
-  reason CAP_BREACH · ${a.toFixed(1)} &gt; 10.0 per-subscription cap
-✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · DENY · ${nowTS()}
-  <span class="h">the denial is evidence too — an auditor sees the attempt, the rule, the stop</span></div>
-      I can prepare up to <b>10 BTC per subscription</b> — want me to run 10, or split ${a.toFixed(0)} across days under the 50 BTC daily cap with your sign-off each time?`, 1500);
-    S.deniedOnce = true;
-    setPhase('policy','done'); setPhase('receipt','on');
-    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused: CAP_BREACH (${a.toFixed(1)} > 10 BTC per-subscription cap). Nothing prepared; denial receipted.`, 'deny',
-      ['eligibility ✓','evidence ✓','per_subscription_cap ✕ CAP_BREACH']);
-    setTimeout(()=>setPhase('receipt','done'), 1500);
+    await agentReply(`Intent handed to Veta for <b>${a.toFixed(1)} BTC</b> — pre-execution checks, fail-fast:
+      ${vetaChecksHTML(a,'subcap')}
+      <span class="verdict no">DENIED BY VETA — nothing was prepared, no capital moved</span>
+      <div class="receipt"><span class="r">VETA DENIAL RECEIPT</span>
+policy      subscription_cap
+requested   ${a.toFixed(1)} BTC
+allowed     ≤ 10 BTC per subscription
+override    none — hard policy does not self-modify
+receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}
+<span class="h">the denial is evidence too — an auditor sees the attempt, the rule, the stop</span></div>
+      I can prepare <b>10 BTC now</b>, or split the ${a.toFixed(0)} BTC across days under the 50 BTC daily program cap — with your sign-off each time.`, 1500);
+    S.deniedOnce = true; SESS.block++;
+    setPhase('authorize','done'); setPhase('learn','on');
+    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused by Veta: CAP_BREACH (${a.toFixed(1)} > 10 BTC per-subscription cap). Nothing prepared; denial receipted.`, 'deny',
+      ['eligibility ✓','evidence ✓','per_subscription_cap ✕ CAP_BREACH','remaining checks not evaluated']);
+    addMemory('refusal · CAP_BREACH', `Requests above the per-subscription cap now trigger an automatic split proposal at intent time — 10 BTC now, remainder scheduled under the daily program cap.`);
+    setTimeout(()=>setPhase('learn','done'), 1500);
     return;
   }
 
   /* ---- deny: stale evidence (free-text easter egg) ---- */
   if(S.evidenceStale){
-    await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
-      <div class="gates">
-        <div class="gate"><span class="gi">✓</span><div><b>Eligibility, amount &amp; caps</b><span>All inside bounds</span></div></div>
-        <div class="gate bad"><span class="gi">✕</span><div><b>Evidence freshness — EVIDENCE_STALE</b><span>Reserve attestation is ${evidenceAge().replace(' ago','')} old — beyond the 24h bound. Hard stop, not a warning.</span></div></div>
-      </div>
-      <span class="verdict no">DENY — nothing was prepared</span>
-      <div class="receipt">✕ prepare_subscription(treasury, ${a.toFixed(1)} BTC) → DENIED
-  reason EVIDENCE_STALE · attestation 26h &gt; 24h bound
-✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>
-      To proceed, the evidence has to be refreshed — not the rule relaxed.`, 1500);
-    S.deniedOnce = true;
-    setPhase('policy','done'); setPhase('receipt','on');
-    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
+    await agentReply(`Intent handed to Veta for <b>${a.toFixed(1)} BTC</b> — pre-execution checks, fail-fast:
+      ${vetaChecksHTML(a,'evidence')}
+      <span class="verdict no">DENIED BY VETA — nothing was prepared, no capital moved</span>
+      <div class="receipt"><span class="r">VETA DENIAL RECEIPT</span>
+policy      evidence_freshness
+attestation 26h old
+bound       ≤ 24h at preparation
+override    none — the evidence gets refreshed, not the rule relaxed
+receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>`, 1500);
+    S.deniedOnce = true; SESS.block++;
+    setPhase('authorize','done'); setPhase('learn','on');
+    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused by Veta: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
       ['eligibility ✓','caps ✓','evidence_freshness ✕ EVIDENCE_STALE']);
+    addMemory('refusal · EVIDENCE_STALE', `Reserve freshness caused a preparation failure — future BTCvp preparations check reserve evidence before assembling the approval package.`);
+    S.learnedEvidenceFirst = true;
     S._retryAmt = a;
     await agentReply(`<button class="btn accent" onclick="refreshEvidence(this)">Request fresh attestation → re-plan</button>`, 700);
     return;
@@ -899,29 +1129,31 @@ async function subscribeFlow(amount){
   /* ---- allow ---- */
   const tokens = a / RATIO;
   const ref = 'PHR-UAT-' + (UAT_REF++);
-  await agentReply(`Policy engine decision for <b>${a.toFixed(1)} BTC</b>:
-    <div class="gates">
-      <div class="gate"><span class="gi">✓</span><div><b>Amount bounds</b><span>${a.toFixed(1)} BTC — above 0.5 min, within the 10 BTC per-subscription cap</span></div></div>
-      <div class="gate"><span class="gi">✓</span><div><b>Daily cap</b><span>${(S.dailyUsed+a).toFixed(1)} of 50 BTC used today</span></div></div>
-      <div class="gate"><span class="gi">✓</span><div><b>Evidence freshness</b><span>Reserve attestation ${evidenceAge()} — within the 24h bound</span></div></div>
-      <div class="gate"><span class="gi">✓</span><div><b>Settlement rail</b><span>Allowlisted rail — inside your mandate</span></div></div>
+  const vta = vtaId();
+  await agentReply(`Intent handed to Veta for <b>${a.toFixed(1)} BTC</b> — pre-execution checks, fail-fast:
+    ${vetaChecksHTML(a,null)}
+    <span class="verdict ok">AUTHORIZED BY VETA · ${vta}</span>`, 1400);
+  setPhase('authorize','done'); setPhase('execute','on');
+  await agentReply(`<div class="chain">
+      <div class="chainrow"><span class="ck">AGENT INTENT</span><span class="cv">Subscribe ${a.toFixed(1)} BTC into BTCvp</span></div>
+      <div class="chainrow"><span class="ck">VETA AUTHORIZATION</span><span class="cv">APPROVED · ${vta}</span></div>
+      <div class="chainrow"><span class="ck">PREPARED TRANSACTION</span><span class="cv">${tokens.toFixed(4)} BTCvp @ 1 BTCvp = 1 BTC (live ratio) · approval-ready package → your rails</span></div>
+      <div class="chainrow"><span class="ck">RAIL EXECUTION</span><span class="cv">settlement ref ${ref} <span class="lab uat">UAT</span> · Pharos Pacific · confirmation ~60 min · custody unchanged</span></div>
     </div>
-    <span class="verdict ok">ALLOW — package prepared</span>
-    <div class="receipt">✓ prepare_subscription(treasury, ${a.toFixed(1)} BTC)
-  → ${tokens.toFixed(4)} BTCvp @ 1 BTCvp = 1 BTC   <span class="h">[LIVE RATIO]</span>
-  → approval-ready package handed to your rails  <span class="w">[UAT]</span>
-    settlement ref ${ref} · Pharos Pacific · confirmation ~60 min · custody unchanged
-✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
-  <span class="h">prepared, not executed — execution stays with your rails</span></div>`, 1400);
-  POS.idle -= a; POS.vp += tokens; S.dailyUsed += a; S.prepared = true;
-  setPhase('policy','done'); setPhase('prepare','done'); setPhase('receipt','on');
-  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription prepared (${tokens.toFixed(4)} BTCvp at the live 1:1 ratio). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
-    ['eligibility 3/3 ✓','evidence fresh ✓','caps ✓','rail allowlisted ✓']);
+    <div class="receipt">✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}
+  <span class="h">prepared and authorized, executed by your rails — never by the agent, never by Veta</span></div>`, 1200);
+  POS.idle -= a; POS.vp += tokens; S.dailyUsed += a; S.prepared = true; SESS.prep++; SESS.exec++;
+  setPhase('execute','done'); setPhase('learn','on');
+  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription authorized by Veta (${vta}) and prepared (${tokens.toFixed(4)} BTCvp at the live 1:1 ratio). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
+    ['eligibility 3/3 ✓','veta checks 10/10 ✓','rail allowlisted ✓']);
+  addMemory('verified outcome', `${a.toFixed(1)} BTC subscription completed end-to-end — approval path and evidence route cached; the next preparation for this mandate assembles faster.`);
   await agentReply(`Done — here's your treasury after settlement: <span class="lab illu">ILLUSTRATIVE</span>
     ${positionsCard(true)}
     Same BTC exposure, and the BTCvp position now accrues yield in BTC terms. ${S.deniedOnce?'':'Curious what happens when a request breaks the rules? Try <b>"subscribe 30 BTC"</b> — the cap is 10.'}`, 1200);
   document.getElementById('chip-deny').disabled = false;
-  setTimeout(()=>setPhase('receipt','done'), 1500);
+  document.getElementById('fs-tx').classList.add('won');
+  document.getElementById('fs-dist').classList.add('won');
+  setTimeout(()=>setPhase('learn','done'), 1500);
 }
 
 async function refreshEvidence(btn){
@@ -941,12 +1173,12 @@ function sendFree(){
   const lower = v.toLowerCase();
   if(lower.includes('btcvc')){
     addMsg('user', v);
-    return agentReply(`<b>BTCvc</b> is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context. It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — the custody reserve layer is structurally ring-fenced, and execution-layer losses do not transfer liability to custody-held reserves beyond the explicitly authorized scope. In this walkthrough it appears as a registry card; its MCP follows the same studio flow as BTCvp.`);
+    return agentReply(`<b>BTCvc</b> is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context. It does <b>not</b> represent legal ownership of, or redemption rights to, the underlying BTC — the custody reserve layer is structurally ring-fenced, and execution-layer losses do not transfer liability to custody-held reserves beyond the explicitly authorized scope. In this walkthrough it appears as a registry card; its agent-ready package follows the same studio flow as BTCvp.`);
   }
   if(lower.includes('stale')||(lower.includes('evidence')&&(lower.includes('old')||lower.includes('expire')||lower.includes('fresh')))){
     addMsg('user', v);
     S.evidenceStale = true;
-    return agentReply(`Good question — let's make it real. The reserve attestation is now <b>26h old</b> (flipped for this walkthrough). Try a subscription and watch the freshness gate hold: say <i>"subscribe 5 btc"</i>.`);
+    return agentReply(`Good question — let's make it real. The reserve attestation is now <b>26h old</b> (flipped for this walkthrough). Try a subscription and watch Veta hold the freshness gate: say <i>"subscribe 5 btc"</i>. There's also a full version of this scenario against the live program — see <b>03 LIVE PROGRAM</b>.`);
   }
   const m = lower.replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*btc/);
   if(m && (lower.includes('subscribe')||lower.includes('invest')||lower.includes('put')||lower.includes('buy')||lower.includes('allocate'))){
@@ -957,20 +1189,130 @@ function sendFree(){
   if(lower.includes('work')||lower.includes('yield')||lower.includes('idle')||lower.includes('discover')||lower.includes('product')||lower.includes('find')) return ask('discover', v);
   if(lower.includes('redeem')||lower.includes('redemption')){
     addMsg('user', v);
-    return agentReply(`Redemptions run through <code>request_redemption()</code> under the same gates — holder check, redemption window, notice period, fresh evidence — and produce the same allow/deny receipts. This walkthrough demonstrates the subscription path; the redemption path is identical in structure.`);
+    return agentReply(`Redemptions run through <code>request_redemption()</code> under the same structure — holder check, redemption window, notice period, fresh evidence — Veta authorizes, your rails execute, and the same allow/deny receipts are produced. This walkthrough demonstrates the subscription path; the redemption path is identical in structure.`);
   }
-  if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')||lower.includes('rule')){
+  if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')||lower.includes('rule')||lower.includes('veta')){
     addMsg('user', v);
-    return agentReply(`Your mandate: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I prepare inside it; the policy engine decides; every decision — allow or deny — is receipted below.`);
+    return agentReply(`Your mandate, enforced by Veta at every capital movement: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I decide and prepare inside it; <b>Veta authorizes or blocks</b>; your rails execute; every decision — allow or deny — is receipted in 04.`);
   }
   addMsg('user', v);
   agentReply(`Try: <i>"what's in my treasury?"</i> · <i>"put my idle BTC to work"</i> · <i>"subscribe 5 btc"</i> (any amount — the cap is 10, see what happens above it) · <i>"what is BTCvc?"</i> · <i>"what if the evidence goes stale?"</i>`);
 }
 
+/* ================= live program scenario ================= */
+function pgSet(id, cls, k, v){
+  const el = document.getElementById(id);
+  el.className = 'pgcell' + (cls?' '+cls:'');
+  el.innerHTML = `<div class="pgk">${k}</div><div class="pgv">${v}</div>`;
+}
+function tlAdd(cls, tag, html){
+  const tl = document.getElementById('progflow');
+  tl.insertAdjacentHTML('beforeend', `<div class="tlcard ${cls||''}"><span class="tltag">${tag}</span>${html}</div>`);
+  tl.lastElementChild.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function progEvent(){
+  if(S.progStage!==0) return;
+  S.progStage = 1; S.progStale = true;
+  document.getElementById('pbtn-event').disabled = true;
+  tlAdd('evt','PROGRAM EVENT · T+26h', `<b>Reserve attestation has crossed the 24h freshness threshold.</b><br>
+    Evidence status changed → new BTCvp capital actions requiring fresh reserve evidence are <b>temporarily unavailable</b>.<br>
+    <span style="color:var(--muted)">Existing positions remain unchanged — the $20M+ outstanding is not unwound; the next movement is what gets gated.</span>`);
+  pgSet('pg-evidence','bad','RESERVE EVIDENCE','STALE · 26h old');
+  pgSet('pg-policy','warn','POLICY STATUS','RESTRICTED — NEW ACTIONS BLOCKED');
+  pgSet('pg-exceptions','warn','OPEN EXCEPTIONS','1 · evidence_freshness');
+  document.getElementById('pbtn-sub').disabled = false;
+  document.getElementById('pbtn-sub').classList.add('accent');
+  addLedger('control', `Program state change — reserve attestation crossed the 24h freshness bound. New capital actions requiring fresh evidence blocked; existing positions unchanged.`, null,
+    ['evidence_freshness exception opened','existing positions unaffected','new actions gated']);
+  toast('Evidence stale — now try the next capital action');
+}
+
+function progSubscribe(){
+  if(S.progStage!==1) return;
+  S.progStage = 2;
+  document.getElementById('pbtn-sub').disabled = true;
+  tlAdd('','AGENT INTENT', `An allocation agent requests: <b>subscribe another 5 BTC into BTCvp.</b> Handed to Veta.`);
+  setTimeout(()=>{
+    tlAdd('blockedc','VETA · PRE-EXECUTION CHECK', `<b>BLOCKED — no capital moved.</b>
+      <div class="receipt" style="margin-top:8px"><span class="r">VETA DENIAL RECEIPT</span>
+policy      evidence_freshness
+attestation 26h old
+required    ≤ 24h at preparation
+override    none — hard policy does not self-modify
+receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>
+      <span style="color:var(--muted)">The rule didn't change and the intent was otherwise fine — the world changed, and the next capital movement stopped until the evidence catches up.</span>`);
+    SESS.block++;
+    addLedger('decide', `DENY — 5.0 BTC program subscription refused by Veta: EVIDENCE_STALE (attestation 26h > 24h). Post-distribution control: existing $20M+ outstanding unaffected, next capital movement blocked.`, 'deny',
+      ['mandate ✓','eligibility ✓','evidence_freshness ✕ EVIDENCE_STALE']);
+    addMemory('refusal · EVIDENCE_STALE', `Reserve freshness caused a preparation failure on the live program — future BTCvp requests check reserve evidence before assembling the approval package.`);
+    S.learnedEvidenceFirst = true;
+    document.getElementById('pbtn-refresh').disabled = false;
+    document.getElementById('pbtn-refresh').classList.add('accent');
+  }, 900);
+}
+
+function progRefresh(){
+  if(S.progStage!==2) return;
+  S.progStage = 3; S.progStale = false;
+  document.getElementById('pbtn-refresh').disabled = true;
+  tlAdd('','EVIDENCE SERVICE', `Fresh reserve attestation requested from custody… received and verified <b>✓</b> <span class="lab uat">UAT</span> — date-stamped ${nowHM()}, inside the 24h bound.`);
+  pgSet('pg-evidence','okc','RESERVE EVIDENCE',`FRESH · attested ${nowHM()}`);
+  pgSet('pg-policy','okc','POLICY STATUS','WITHIN BOUNDS');
+  pgSet('pg-exceptions','','OPEN EXCEPTIONS','0');
+  addLedger('evidence', `Fresh reserve attestation received and verified (UAT) — evidence_freshness exception closed, product restored to transaction-ready state.`, null,
+    ['attestation re-stamped','exception closed','product transaction-ready']);
+  setTimeout(()=>{
+    const vta = vtaId();
+    const ref = 'PHR-UAT-' + (UAT_REF++);
+    tlAdd('okc','AGENT RE-PLAN → VETA → RAIL', `Agent retries automatically — <b>this time it checks reserve evidence first</b> (learned from the refusal), then re-prepares the 5 BTC subscription.
+      <div class="chain" style="margin-top:8px">
+        <div class="chainrow"><span class="ck">AGENT INTENT</span><span class="cv">Subscribe 5.0 BTC into BTCvp (re-planned)</span></div>
+        <div class="chainrow"><span class="ck">VETA AUTHORIZATION</span><span class="cv">APPROVED · ${vta} — 10/10 checks passed</span></div>
+        <div class="chainrow"><span class="ck">PREPARED TRANSACTION</span><span class="cv">5.0000 BTCvp @ 1:1 · approval-ready package → program rails</span></div>
+        <div class="chainrow"><span class="ck">RAIL EXECUTION</span><span class="cv">settlement ref ${ref} <span class="lab uat">UAT</span> · Pharos Pacific · ~60 min</span></div>
+      </div>
+      <div class="receipt">✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}</div>`);
+    SESS.prep++; SESS.exec++;
+    addLedger('prepare', `ALLOW — re-planned 5.0 BTC program subscription authorized by Veta (${vta}) after evidence refresh; prepared and handed to program rails, settlement ref ${ref} (UAT).`, 'allow',
+      ['evidence checked first (learned)','veta checks 10/10 ✓','rail allowlisted ✓']);
+    addMemory('recovery path', `Evidence-refresh → re-plan loop completed on the live program — recovery path cached; future evidence exceptions resolve without manual intervention.`);
+    setTimeout(()=>{
+      tlAdd('','FULL LOOP', `<b>Evidence changed → product state changed → agent re-planned → Veta gated → rail executed → receipted &amp; learned.</b><br>
+        <span style="color:var(--muted)">That is the difference between $20M+ outstanding as a static number and $20M+ outstanding as governed state. See what accumulated in </span><button class="btn" style="padding:5px 10px;font-size:11px" onclick="switchView('memory')">04 · Execution Memory →</button>`);
+    }, 1100);
+  }, 1000);
+}
+
+/* ================= execution memory ================= */
+const BASE = { disc:23, valid:11, prep:7, block:2, exec:0, mand:3 };
+const SESS = { disc:0, valid:0, prep:0, block:0, exec:0 };
+const MEM = [
+  {src:'refusal pattern · seeded', txt:'Two early refusals traced to jurisdiction allowlist mismatch — discovery now pre-screens jurisdiction before validation instead of failing late.'},
+  {src:'evidence path · seeded', txt:'Reserve attestation cadence mapped (refreshed intra-day) — preparation windows aligned to it, cutting stale-evidence denials.'},
+  {src:'recurring mandate · seeded', txt:'Approval-path template cached for repeat treasury mandates — recurring subscriptions assemble in one pass.'},
+];
+function addMemory(src, txt){
+  MEM.push({src: src + ' · this session', txt, fresh:true});
+  addLedger('memory', `Execution memory updated — ${src}: ${txt}`, null, ['verified outcome recorded','hard policy unchanged']);
+  renderMemory();
+}
+function renderMemory(){
+  document.getElementById('memstats').innerHTML = `
+    <div class="stat"><b>${BASE.disc + SESS.disc}</b><span>AGENT DISCOVERIES</span></div>
+    <div class="stat"><b>${BASE.valid + SESS.valid}</b><span>ELIGIBILITY VALIDATIONS</span></div>
+    <div class="stat"><b>${BASE.prep + SESS.prep}</b><span>PREPARED SUBSCRIPTIONS</span></div>
+    <div class="stat"><b>${BASE.block + SESS.block}</b><span>BLOCKED BEFORE EXECUTION</span></div>
+    <div class="stat"><b>0</b><span>POLICY-VIOLATING EXECUTIONS</span></div>
+    <div class="stat"><b>${BASE.mand}</b><span>RECURRING MANDATES</span></div>`;
+  document.getElementById('memlist').innerHTML = [...MEM].reverse().map(m=>`
+    <div class="memrow"><span class="mico">◎</span><div>${m.txt}<div class="msrc">${m.src}${m.fresh?' · <b style="color:var(--accent)">NEW</b>':''}</div></div></div>`).join('');
+}
+
 /* ================= audit trail ================= */
 const LEDGER = [];
-const ACTORS = {publish:'registry.vishwa', discover:'agent.surface', evidence:'evidence.service', decide:'policy.engine.v1', prepare:'policy.engine.v1', control:'program:ops-admin'};
-function rcpId(){ return 'RCP-' + String(S.receipts + 1).padStart(4,'0'); }
+const ACTORS = {publish:'registry.vishwa', discover:'agent.treasury', evidence:'evidence.service', decide:'veta.execution-control', prepare:'veta.execution-control', control:'program:ops-admin', memory:'execution.memory'};
+function rcpId(){ return 'RCP-' + String(LEDGER.length + 1).padStart(4,'0'); }
 
 function addLedger(tag, text, status, checks){
   S.receipts++;
@@ -1030,8 +1372,9 @@ function exportEvidence(){
     ledger: 'btcvp.program.audit',
     product_version: PRODUCT_VERSION,
     exported_at: new Date().toISOString(),
-    labels: 'PROTOTYPE walkthrough · product data ILLUSTRATIVE · settlement references UAT',
+    labels: 'PROTOTYPE walkthrough · product data ILLUSTRATIVE · activity counters ILLUSTRATIVE DEMO ACTIVITY · settlement references UAT',
     receipts: LEDGER.map(e => ({receipt:e.id, ts:e.ts, actor:e.actor, action:e.tag, status:e.status, policy_checks:e.policy_checks, memo:e.text.replace(/<[^>]+>/g,'')})),
+    execution_memory: MEM.map(m => ({source:m.src, learning:m.txt})),
   };
   const blob = new Blob([JSON.stringify(pack, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
@@ -1044,18 +1387,20 @@ function exportEvidence(){
 
 /* ================= view switch + boot ================= */
 function switchView(v){
-  document.getElementById('view-studio').classList.toggle('active', v==='studio');
-  document.getElementById('view-surface').classList.toggle('active', v==='surface');
-  document.getElementById('tab-studio').classList.toggle('active', v==='studio');
-  document.getElementById('tab-surface').classList.toggle('active', v==='surface');
+  ['studio','dist','program','memory'].forEach(x=>{
+    document.getElementById('view-'+x).classList.toggle('active', v===x);
+    document.getElementById('tab-'+x).classList.toggle('active', v===x);
+  });
   window.scrollTo({top:0, behavior:'instant'});
-  if(v==='surface' && !S._chatInit){ S._chatInit = true; agentIntro(); }
+  if(v==='dist' && !S._chatInit){ S._chatInit = true; agentIntro(); }
+  if(v==='memory') renderMemory();
 }
 
 renderDocs();
+renderMemory();
 
 /* seed the trail */
-addLedger('control', `Program ops-admin recorded the distribution mandate — eligibility gates, caps, evidence freshness bound, allowlisted rail, kill switch armed. Agent scope: prepare only.`, null,
+addLedger('control', `Program ops-admin recorded the distribution mandate — eligibility gates, caps, evidence freshness bound, allowlisted rail, kill switch armed. Agent scope: prepare only; Veta authorizes every capital movement.`, null,
   ['mandate recorded','agent scope: prepare-only','kill switch armed']);
 </script>
 </body>
