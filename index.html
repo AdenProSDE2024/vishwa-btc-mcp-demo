@@ -459,7 +459,7 @@
   <span class="psnum">$20M+ OUTSTANDING</span><span class="lab live" style="margin-left:0">LIVE · PUBLIC</span>
   <span class="psarc">agent-ready → distributed → every capital action still policy-bound</span>
   <button class="pslink" onclick="switchView('program')">program state →</button>
-  <span class="psmantra">Agents decide. Vishwa verifies. Venues execute.</span>
+  <span class="psmantra">Agents decide. Veta enforces. Venues execute.</span>
 </div>
 
 <div class="phasebar">
@@ -594,13 +594,13 @@
 
 <!-- ============ VIEW 2 : DISTRIBUTION ============ -->
 <section class="view" id="view-dist">
-  <div class="hero-line">Put idle BTC to work. <span class="accent">Keep BTC exposure.</span> Stay in control.</div>
+  <div class="hero-line">From agent demand to <span class="accent">approval-ready transactions</span>.</div>
   <div class="hero-sub">You are an institutional treasury holding 120 BTC. The agent discovers and prepares; Vishwa verifies; your rails execute.</div>
 
   <div class="layerstrip">
     <div class="layer"><b>AGENT</b><span>decides what it wants to do</span></div>
     <div class="layerarrow">→</div>
-    <div class="layer veta"><b>VISHWA</b><span>verifies — Veta · pre-execution control</span></div>
+    <div class="layer veta"><b>VETA</b><span>enforces — Vishwa's pre-execution control</span></div>
     <div class="layerarrow">→</div>
     <div class="layer"><b>EXECUTION RAIL</b><span>executes the authorized transaction</span></div>
   </div>
@@ -648,16 +648,18 @@
         <div class="pgcell"><div class="pgk">APPROVED RAILS</div><div class="pgv">2 allowlisted <span class="lab illu">ILLUSTRATIVE</span></div></div>
         <div class="pgcell okc" id="pg-policy"><div class="pgk">POLICY STATUS</div><div class="pgv">WITHIN BOUNDS</div></div>
         <div class="pgcell" id="pg-exceptions"><div class="pgk">OPEN EXCEPTIONS</div><div class="pgv">0</div></div>
+        <div class="pgcell okc" id="pg-subs"><div class="pgk">NEW SUBSCRIPTIONS</div><div class="pgv">ENABLED</div></div>
+        <div class="pgcell okc"><div class="pgk">REDEMPTIONS</div><div class="pgv">ENABLED</div></div>
         <div class="pgcell"><div class="pgk">ALLOCATIONS</div><div class="pgv">4 institutional <span class="lab illu">ILLUSTRATIVE</span></div></div>
         <div class="pgcell okc"><div class="pgk">KILL SWITCH</div><div class="pgv">ARMED</div></div>
       </div>
-      <div class="prognote">Not price or P&amp;L monitoring — <b>any new capital action must re-enter Veta before execution.</b><br>Observe state → new intent → re-validate → authorize or block → execute → receipt.</div>
+      <div class="prognote"><b>Distribution does not end at allocation.</b> Every subsequent capital action remains subject to current policy and evidence.</div>
     </div>
 
     <!-- ongoing control scenario -->
     <div class="card">
       <h3><span class="stepnum">◍</span>AFTER DISTRIBUTION — WHO CONTROLS THE NEXT MOVE?<span class="lab illu">ILLUSTRATIVE</span></h3>
-      <div class="sub">The $20M+ is out. Break something, then try to move capital — three clicks, in order.</div>
+      <div class="sub"><b>A — the world changes</b> (①→③) · <b>B — the intent itself breaks policy</b> (Ⓑ). Existing positions never unwind; only the next capital action is gated.</div>
       <div class="tl" id="progflow">
         <div class="tlcard"><span class="tltag">NOW</span>Attestation fresh · all capital actions available.</div>
       </div>
@@ -665,8 +667,8 @@
         <button class="btn accent" id="pbtn-event" onclick="progEvent()">① Evidence goes stale</button>
         <button class="btn" id="pbtn-sub" onclick="progSubscribe()" disabled>② Try to subscribe 5 BTC</button>
         <button class="btn" id="pbtn-refresh" onclick="progRefresh()" disabled>③ Refresh the evidence</button>
+        <button class="btn" id="pbtn-static" onclick="progStatic()">Ⓑ 30 BTC vs 10 BTC cap</button>
       </div>
-      <div class="tiny-note">Existing positions never unwind — only the <b>next</b> capital action is gated.</div>
     </div>
   </div>
 </section>
@@ -682,8 +684,8 @@
       <div class="sub">Seeded demo counters — your session's actions increment them live. Not production figures.</div>
       <div class="memstats" id="memstats"></div>
       <div id="memlist"></div>
-      <div class="mem-guard"><b>What learns:</b> retrieval, routing, evidence collection, recovery.
-        <b>What never self-modifies:</b> hard policy, permissions, approval authority.</div>
+      <div class="mem-guard"><b>Policies don't self-modify. Workflows improve from verified outcomes.</b><br>
+        What learns: retrieval, routing, evidence collection, recovery. What never self-modifies: hard policy, permissions, approval authority.</div>
       <div class="fly">
         <div class="flycell"><b>EVERY PRODUCT</b>adds schema — machine-readable terms, eligibility, evidence, actions.</div>
         <div class="flycell"><b>EVERY INTEGRATION</b>adds distribution — another surface agents reach the product through.</div>
@@ -707,8 +709,8 @@
 </main>
 
 <footer>
-  DISCOVER · UNDERSTAND · VALIDATE · AUTHORIZE · EXECUTE · LEARN<br>
-  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Prototype. Public, vault-verifiable: 1 BTCvp = 1 BTC · Pharos Pacific · 410.0019 BTCVP ≈ $26.15M outstanding (15 Aug 2026). Amounts, caps, yields and counters illustrative, non-guaranteed; settlement references UAT. Agents discover and prepare; Vishwa verifies — Veta is its execution-control layer; existing rails execute.</span>
+  AGENTS DECIDE · VETA ENFORCES · VENUES EXECUTE<br>
+  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Vishwa makes financial products agent-ready, distributable, and transaction-ready — Veta is its execution-control layer. Prototype. Public, vault-verifiable: 1 BTCvp = 1 BTC · Pharos Pacific · 410.0019 BTCVP ≈ $26.15M outstanding (15 Aug 2026). Amounts, caps, yields and counters illustrative, non-guaranteed; settlement references UAT.</span>
 </footer>
 
 <div id="toast"></div>
@@ -734,7 +736,7 @@ const S = {
   compiled:false, pmApproved:false, riskApproved:false, pkgGenerated:false, published:false,
   discovered:false, prepared:false, evidenceStale:false, deniedOnce:false, receipts:0, _chatInit:false,
   dailyUsed:0, _retryAmt:0, learnedEvidenceFirst:false,
-  progStage:0, progStale:false,
+  progStage:0, progStale:false, progStaticDone:false,
 };
 const RATIO = 1.0;                  // Current ratio 1 BTCvp = 1 BTC — live product parameter, public
 const PRODUCT_VERSION = 'btcvp/1.2.0';
@@ -968,9 +970,7 @@ function publishPackage(){
   document.getElementById('fs-ready').classList.remove('hot');
   document.getElementById('fs-ready').classList.add('won');
   document.getElementById('mcp-out').insertAdjacentHTML('beforeend', `
-    <div class="publish-banner">AVAILABLE FOR AGENT DISTRIBUTION
-      <button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="switchView('dist')">Open Distribution →</button>
-    </div>
+    <div class="publish-banner">AVAILABLE FOR AGENT DISTRIBUTION</div>
     <div class="distpanel">
       <div class="dcol"><h5>DISTRIBUTION</h5>
         <div><span class="ok">✓</span>Treasury agents</div>
@@ -991,7 +991,16 @@ function publishPackage(){
         <div><span class="ok">✓</span>Receipts &amp; memory wired</div>
       </div>
     </div>
-    <div class="dist-claim">An API makes a product <b>callable</b>. Vishwa makes it <b>distributable and transaction-ready</b>.</div>`);
+    <div class="dist-claim">An API makes a product <b>callable</b>. Vishwa makes it <b>distributable and transaction-ready</b>.</div>
+    <div style="margin-top:12px;border:1px solid #B9CDF7;background:var(--accent-bg);border-radius:10px;padding:16px 18px;animation:pop .35s ease">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent)">BTCvp IS LIVE</div>
+      <div style="font-size:22px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px">$20M+ outstanding <span class="lab live">LIVE · PUBLIC</span></div>
+      <div style="font-size:12.5px;color:#1D3A8A;margin-bottom:12px">From an institutional BTC product with no scalable agent distribution path to a live, policy-bound program.</div>
+      <div class="btnrow" style="margin-top:0">
+        <button class="btn accent" onclick="switchView('program')">See how the program operates →</button>
+        <button class="btn" onclick="switchView('dist')">Act as a treasury →</button>
+      </div>
+    </div>`);
   document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
   document.getElementById('guide-studio').innerHTML = '<b>Published.</b> Now open <b>02 Distribution</b> and act as the treasury holder.';
   addLedger('publish', `BTCvp package published (${PRODUCT_VERSION}) — 5 prepare-only actions, gates armed, PM + RC signed.`, null,
@@ -1222,6 +1231,7 @@ receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>`, 1500);
 async function refreshEvidence(btn){
   btn.disabled = true;
   S.evidenceStale = false;
+  SESS.recov++;
   addLedger('evidence', `Fresh attestation received (UAT) — inside 24h.`, null,
     ['attestation re-stamped']);
   await agentReply(`Fresh attestation received <span class="lab uat">UAT</span> — re-planning the same request.`, 1000);
@@ -1281,6 +1291,7 @@ function progEvent(){
   tlAdd('evt','① EVENT', `Attestation now <b>26h old</b> (bound 24h) → new capital actions <b>blocked</b>. Existing positions untouched.`);
   pgSet('pg-evidence','bad','RESERVE EVIDENCE','STALE · 26h old');
   pgSet('pg-policy','warn','POLICY STATUS','NEW ACTIONS BLOCKED');
+  pgSet('pg-subs','bad','NEW SUBSCRIPTIONS','PAUSED');
   pgSet('pg-exceptions','warn','OPEN EXCEPTIONS','1 · evidence_freshness');
   document.getElementById('pbtn-sub').disabled = false;
   document.getElementById('pbtn-sub').classList.add('accent');
@@ -1318,6 +1329,7 @@ function progRefresh(){
   tlAdd('','③ EVIDENCE', `Fresh attestation <b>✓</b> <span class="lab uat">UAT</span> · ${nowHM()} — inside 24h. Transaction-ready again.`);
   pgSet('pg-evidence','okc','RESERVE EVIDENCE',`FRESH · attested ${nowHM()}`);
   pgSet('pg-policy','okc','POLICY STATUS','WITHIN BOUNDS');
+  pgSet('pg-subs','okc','NEW SUBSCRIPTIONS','ENABLED');
   pgSet('pg-exceptions','','OPEN EXCEPTIONS','0');
   addLedger('evidence', `Fresh attestation received (UAT) — inside 24h, exception closed.`, null,
     ['attestation re-stamped','exception closed']);
@@ -1330,7 +1342,7 @@ function progRefresh(){
         <div class="chainrow"><span class="ck">RAIL</span><span class="cv">${ref} <span class="lab uat">UAT</span> · ~60 min</span></div>
         <div class="chainrow"><span class="ck">RECEIPT</span><span class="cv">${rcpId()} · ALLOW</span></div>
       </div>`);
-    SESS.prep++; SESS.exec++;
+    SESS.prep++; SESS.exec++; SESS.recov++;
     addLedger('prepare', `ALLOW — re-planned 5.0 BTC authorized (${vta}), ref ${ref} (UAT).`, 'allow',
       ['evidence checked first (learned)','veta checks 10/10 ✓']);
     addMemory('recovery', `Refresh → re-plan loop cached as a recovery path.`);
@@ -1341,9 +1353,25 @@ function progRefresh(){
   }, 1000);
 }
 
+function progStatic(){
+  if(S.progStaticDone) return;
+  S.progStaticDone = true;
+  document.getElementById('pbtn-static').disabled = true;
+  tlAdd('','Ⓑ STATIC POLICY VIOLATION', `Agent intent: subscribe <b>30 BTC</b> → handed to Veta.`);
+  setTimeout(()=>{
+    tlAdd('blockedc','VETA', `<b>BLOCKED — no capital moved.</b><br>
+      requested 30 BTC · cap ≤ 10 BTC per subscription · re-plan suggested: <b>10 BTC now</b>, remainder under the 50 BTC daily cap.<br>
+      <span style="color:var(--muted)">A: the world changed. B: the intent itself broke policy. Veta holds both.</span>`);
+    SESS.block++;
+    addLedger('decide', `DENY — 30 BTC > 10 BTC cap. Re-plan proposed: 10 BTC.`, 'deny',
+      ['per_subscription_cap ✕ CAP_BREACH']);
+    addMemory('refusal', `Over-cap requests → auto split proposal at intent.`);
+  }, 800);
+}
+
 /* ================= execution memory ================= */
-const BASE = { disc:23, valid:11, prep:7, block:2, exec:0, mand:3 };
-const SESS = { disc:0, valid:0, prep:0, block:0, exec:0 };
+const BASE = { disc:23, valid:11, prep:7, block:2, exec:0, mand:3, recov:2 };
+const SESS = { disc:0, valid:0, prep:0, block:0, exec:0, recov:0 };
 const MEM = [
   {src:'refusal pattern · seeded', txt:'Jurisdiction mismatches → now pre-screened at discovery.'},
   {src:'evidence path · seeded', txt:'Attestation cadence mapped → preparations aligned to it.'},
@@ -1361,6 +1389,7 @@ function renderMemory(){
     <div class="stat"><b>${BASE.valid + SESS.valid}</b><span>ELIGIBILITY VALIDATIONS</span></div>
     <div class="stat"><b>${BASE.prep + SESS.prep}</b><span>PREPARED SUBSCRIPTIONS</span></div>
     <div class="stat"><b>${BASE.block + SESS.block}</b><span>BLOCKED BEFORE EXECUTION</span></div>
+    <div class="stat"><b>${BASE.recov + SESS.recov}</b><span>EVIDENCE RECOVERIES</span></div>
     <div class="stat"><b>0</b><span>POLICY-VIOLATING EXECUTIONS</span></div>
     <div class="stat"><b>${BASE.mand}</b><span>RECURRING MANDATES</span></div>`;
   document.getElementById('memlist').innerHTML = [...MEM].reverse().map(m=>`
