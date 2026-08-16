@@ -549,7 +549,7 @@
       <span class="pico" style="background:#344054">vc</span>
       <div style="flex:1"><div class="pname">BTCvc<span class="lab illu">ILLUSTRATIVE</span></div>
         <div class="pdesc">BTC-backed execution representation</div>
-        <div class="pbullets">BTC-backed · proof-of-reserve bound · execution-layer asset · agent-ready: registry card in this walkthrough</div>
+        <div class="pbullets">BTC-backed · proof-of-reserve bound · execution-layer asset · Pharos · agent-ready: registry card in this walkthrough</div>
         <div class="prodterms">
           <b>Legal boundary</b><br>
           BTCvc is an <b>execution-layer representation</b> associated with a valid proof-of-reserve state and execution context.
@@ -639,17 +639,17 @@
 
     <!-- ongoing control scenario -->
     <div class="card">
-      <h3><span class="stepnum">◍</span>ONGOING CONTROL — LIVE SCENARIO<span class="lab illu">ILLUSTRATIVE</span></h3>
-      <div class="sub">The world changes after distribution — watch the <i>next</i> capital movement.</div>
+      <h3><span class="stepnum">◍</span>AFTER DISTRIBUTION — WHO CONTROLS THE NEXT MOVE?<span class="lab illu">ILLUSTRATIVE</span></h3>
+      <div class="sub">The $20M+ is out. Break something, then try to move capital — three clicks, in order.</div>
       <div class="tl" id="progflow">
-        <div class="tlcard"><span class="tltag">STATE</span>Running normally — attestation fresh, all capital actions available.</div>
+        <div class="tlcard"><span class="tltag">NOW</span>Attestation fresh · all capital actions available.</div>
       </div>
       <div class="btnrow">
-        <button class="btn accent" id="pbtn-event" onclick="progEvent()">Advance to T+26h — attestation crosses the 24h bound →</button>
-        <button class="btn" id="pbtn-sub" onclick="progSubscribe()" disabled>Agent intent: subscribe another 5 BTC</button>
-        <button class="btn" id="pbtn-refresh" onclick="progRefresh()" disabled>Request fresh attestation</button>
+        <button class="btn accent" id="pbtn-event" onclick="progEvent()">① Evidence goes stale</button>
+        <button class="btn" id="pbtn-sub" onclick="progSubscribe()" disabled>② Try to subscribe 5 BTC</button>
+        <button class="btn" id="pbtn-refresh" onclick="progRefresh()" disabled>③ Refresh the evidence</button>
       </div>
-      <div class="tiny-note">Evidence events never unwind existing positions — only the <b>next</b> capital action is gated.</div>
+      <div class="tiny-note">Existing positions never unwind — only the <b>next</b> capital action is gated.</div>
     </div>
   </div>
 </section>
@@ -977,8 +977,8 @@ function publishPackage(){
     <div class="dist-claim">An API makes a product <b>callable</b>. Vishwa makes it <b>distributable and transaction-ready</b>.</div>`);
   document.getElementById('shelf-btcvp').innerHTML = btcvpShelfCard(true);
   document.getElementById('guide-studio').innerHTML = '<b>Published.</b> Now open <b>02 Distribution</b> and act as the treasury holder.';
-  addLedger('publish', `BTCvp agent-ready package published to the registry (${PRODUCT_VERSION}) — 5 prepare-only actions exposed through an MCP-compatible interface, gates armed, both role sign-offs recorded.`, null,
-    ['schema source-referenced','PM + RC sign-offs recorded','gates armed at publication']);
+  addLedger('publish', `BTCvp package published (${PRODUCT_VERSION}) — 5 prepare-only actions, gates armed, PM + RC signed.`, null,
+    ['schema source-referenced','PM + RC signed','gates armed']);
   toast('BTCvp available for agent distribution — open 02 Distribution');
 }
 
@@ -1101,8 +1101,8 @@ async function ask(intent, freeText, amt){
       Custody doesn't move. Start with <b>5 BTC</b>?`, 1100);
     document.getElementById('chip-sub').disabled = false;
     setPhase('understand','done');
-    addLedger('discover', `Agent discovered 3 BTC-denominated products on the registry; BTCvp (${PRODUCT_VERSION}) validated as the mandate match. Yield note filtered (jurisdiction, stale evidence); BTCvc out of scope.`, null,
-      ['3 products discovered','2 filtered with reasons','manifest version pinned','all actions prepare-only']);
+    addLedger('discover', `3 products discovered — BTCvp matched; 2 filtered with reasons.`, null,
+      ['3 discovered','2 filtered','version pinned']);
   }
 
   if(intent==='subscribe') return subscribeFlow(amt || 5);
@@ -1143,9 +1143,9 @@ receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}
       I can prepare <b>10 BTC now</b>, or split the ${a.toFixed(0)} BTC across days under the 50 BTC daily program cap — with your sign-off each time.`, 1500);
     S.deniedOnce = true; SESS.block++;
     setPhase('authorize','done'); setPhase('learn','on');
-    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused by Veta: CAP_BREACH (${a.toFixed(1)} > 10 BTC per-subscription cap). Nothing prepared; denial receipted.`, 'deny',
-      ['eligibility ✓','evidence ✓','per_subscription_cap ✕ CAP_BREACH','remaining checks not evaluated']);
-    addMemory('refusal · CAP_BREACH', `Requests above the per-subscription cap now trigger an automatic split proposal at intent time — 10 BTC now, remainder scheduled under the daily program cap.`);
+    addLedger('decide', `DENY — ${a.toFixed(1)} BTC > 10 BTC cap. Nothing prepared.`, 'deny',
+      ['per_subscription_cap ✕ CAP_BREACH']);
+    addMemory('refusal', `Over-cap requests → auto split proposal at intent.`);
     setTimeout(()=>setPhase('learn','done'), 1500);
     return;
   }
@@ -1163,9 +1163,9 @@ override    none — the evidence gets refreshed, not the rule relaxed
 receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>`, 1500);
     S.deniedOnce = true; SESS.block++;
     setPhase('authorize','done'); setPhase('learn','on');
-    addLedger('decide', `DENY — ${a.toFixed(1)} BTC subscription refused by Veta: EVIDENCE_STALE (reserve attestation 26h > 24h bound). Nothing prepared; denial receipted.`, 'deny',
-      ['eligibility ✓','caps ✓','evidence_freshness ✕ EVIDENCE_STALE']);
-    addMemory('refusal · EVIDENCE_STALE', `Reserve freshness caused a preparation failure — future BTCvp preparations check reserve evidence before assembling the approval package.`);
+    addLedger('decide', `DENY — attestation 26h > 24h. Nothing prepared.`, 'deny',
+      ['evidence_freshness ✕ EVIDENCE_STALE']);
+    addMemory('refusal', `Stale evidence blocked a preparation → evidence now checked first.`);
     S.learnedEvidenceFirst = true;
     S._retryAmt = a;
     await agentReply(`<button class="btn accent" onclick="refreshEvidence(this)">Request fresh attestation → re-plan</button>`, 700);
@@ -1190,9 +1190,9 @@ receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>`, 1500);
   <span class="h">prepared and authorized, executed by your rails — never by the agent, never by Veta</span></div>`, 1200);
   POS.idle -= a; POS.vp += tokens; S.dailyUsed += a; S.prepared = true; SESS.prep++; SESS.exec++;
   setPhase('execute','done'); setPhase('learn','on');
-  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC subscription authorized by Veta (${vta}) and prepared (${tokens.toFixed(4)} BTCvp at the live 1:1 ratio). Package handed to holder rails, settlement ref ${ref} (UAT). Product ${PRODUCT_VERSION}.`, 'allow',
-    ['eligibility 3/3 ✓','veta checks 10/10 ✓','rail allowlisted ✓']);
-  addMemory('verified outcome', `${a.toFixed(1)} BTC subscription completed end-to-end — approval path and evidence route cached; the next preparation for this mandate assembles faster.`);
+  addLedger('prepare', `ALLOW — ${a.toFixed(1)} BTC authorized (${vta}), ref ${ref} (UAT).`, 'allow',
+    ['veta checks 10/10 ✓','rail allowlisted ✓']);
+  addMemory('verified outcome', `${a.toFixed(1)} BTC completed end-to-end → approval path cached.`);
   await agentReply(`Done — your treasury after settlement: <span class="lab illu">ILLUSTRATIVE</span>
     ${positionsCard(true)}
     Same BTC exposure, now accruing BTC-terms yield. ${S.deniedOnce?'':'Try <b>"subscribe 30 BTC"</b> — the cap is 10.'}`, 1200);
@@ -1205,8 +1205,8 @@ receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>`, 1500);
 async function refreshEvidence(btn){
   btn.disabled = true;
   S.evidenceStale = false;
-  addLedger('evidence', `Fresh reserve attestation received (UAT) — freshness back inside the 24h bound.`, null,
-    ['attestation re-stamped','freshness bound satisfied']);
+  addLedger('evidence', `Fresh attestation received (UAT) — inside 24h.`, null,
+    ['attestation re-stamped']);
   await agentReply(`Fresh attestation received <span class="lab uat">UAT</span> — re-planning the same request.`, 1000);
   return subscribeFlow(S._retryAmt || 5);
 }
@@ -1261,36 +1261,33 @@ function progEvent(){
   if(S.progStage!==0) return;
   S.progStage = 1; S.progStale = true;
   document.getElementById('pbtn-event').disabled = true;
-  tlAdd('evt','PROGRAM EVENT · T+26h', `<b>Reserve attestation crossed the 24h freshness bound.</b><br>
-    New BTCvp capital actions <b>temporarily unavailable</b> — existing positions unchanged.`);
+  tlAdd('evt','① EVENT', `Attestation now <b>26h old</b> (bound 24h) → new capital actions <b>blocked</b>. Existing positions untouched.`);
   pgSet('pg-evidence','bad','RESERVE EVIDENCE','STALE · 26h old');
-  pgSet('pg-policy','warn','POLICY STATUS','RESTRICTED — NEW ACTIONS BLOCKED');
+  pgSet('pg-policy','warn','POLICY STATUS','NEW ACTIONS BLOCKED');
   pgSet('pg-exceptions','warn','OPEN EXCEPTIONS','1 · evidence_freshness');
   document.getElementById('pbtn-sub').disabled = false;
   document.getElementById('pbtn-sub').classList.add('accent');
-  addLedger('control', `Program state change — reserve attestation crossed the 24h freshness bound. New capital actions requiring fresh evidence blocked; existing positions unchanged.`, null,
-    ['evidence_freshness exception opened','existing positions unaffected','new actions gated']);
-  toast('Evidence stale — now try the next capital action');
+  addLedger('control', `Attestation crossed 24h — new actions blocked, positions unchanged.`, null,
+    ['evidence_freshness exception opened','new actions gated']);
+  toast('Evidence stale — now try to move capital');
 }
 
 function progSubscribe(){
   if(S.progStage!==1) return;
   S.progStage = 2;
   document.getElementById('pbtn-sub').disabled = true;
-  tlAdd('','AGENT INTENT', `An allocation agent requests: <b>subscribe another 5 BTC into BTCvp.</b> Handed to Veta.`);
+  tlAdd('','② AGENT INTENT', `Subscribe another <b>5 BTC</b> → handed to Veta.`);
   setTimeout(()=>{
-    tlAdd('blockedc','VETA · PRE-EXECUTION CHECK', `<b>BLOCKED — no capital moved.</b>
+    tlAdd('blockedc','VETA', `<b>BLOCKED — no capital moved.</b>
       <div class="receipt" style="margin-top:8px"><span class="r">VETA DENIAL RECEIPT</span>
-policy      evidence_freshness
-attestation 26h old
-required    ≤ 24h at preparation
-override    none — hard policy does not self-modify
-receipt ${rcpId()} · ${PRODUCT_VERSION} · DENY · ${nowTS()}</div>
-      <span style="color:var(--muted)">The rule didn't change — the world did, and the next movement stopped.</span>`);
+policy   evidence_freshness · 26h &gt; 24h
+override none
+receipt ${rcpId()} · DENY · ${nowTS()}</div>
+      <span style="color:var(--muted)">The rule didn't change — the world did.</span>`);
     SESS.block++;
-    addLedger('decide', `DENY — 5.0 BTC program subscription refused by Veta: EVIDENCE_STALE (attestation 26h > 24h). Post-distribution control: existing $20M+ outstanding unaffected, next capital movement blocked.`, 'deny',
-      ['mandate ✓','eligibility ✓','evidence_freshness ✕ EVIDENCE_STALE']);
-    addMemory('refusal · EVIDENCE_STALE', `Reserve freshness caused a preparation failure on the live program — future BTCvp requests check reserve evidence before assembling the approval package.`);
+    addLedger('decide', `DENY — program subscription blocked: attestation 26h > 24h.`, 'deny',
+      ['evidence_freshness ✕ EVIDENCE_STALE']);
+    addMemory('refusal', `Stale evidence blocked a preparation → evidence now checked first.`);
     S.learnedEvidenceFirst = true;
     document.getElementById('pbtn-refresh').disabled = false;
     document.getElementById('pbtn-refresh').classList.add('accent');
@@ -1301,29 +1298,27 @@ function progRefresh(){
   if(S.progStage!==2) return;
   S.progStage = 3; S.progStale = false;
   document.getElementById('pbtn-refresh').disabled = true;
-  tlAdd('','EVIDENCE SERVICE', `Fresh attestation received &amp; verified <b>✓</b> <span class="lab uat">UAT</span> — date-stamped ${nowHM()}, inside 24h.`);
+  tlAdd('','③ EVIDENCE', `Fresh attestation <b>✓</b> <span class="lab uat">UAT</span> · ${nowHM()} — inside 24h. Transaction-ready again.`);
   pgSet('pg-evidence','okc','RESERVE EVIDENCE',`FRESH · attested ${nowHM()}`);
   pgSet('pg-policy','okc','POLICY STATUS','WITHIN BOUNDS');
   pgSet('pg-exceptions','','OPEN EXCEPTIONS','0');
-  addLedger('evidence', `Fresh reserve attestation received and verified (UAT) — evidence_freshness exception closed, product restored to transaction-ready state.`, null,
-    ['attestation re-stamped','exception closed','product transaction-ready']);
+  addLedger('evidence', `Fresh attestation received (UAT) — inside 24h, exception closed.`, null,
+    ['attestation re-stamped','exception closed']);
   setTimeout(()=>{
     const vta = vtaId();
     const ref = 'PHR-UAT-' + (UAT_REF++);
-    tlAdd('okc','AGENT RE-PLAN → VETA → RAIL', `Agent retries — <b>checks reserve evidence first</b> (learned), re-prepares 5 BTC.
+    tlAdd('okc','AGENT RE-PLAN', `Retries on its own — <b>checks evidence first</b> (learned) → re-prepares 5 BTC.
       <div class="chain" style="margin-top:8px">
-        <div class="chainrow"><span class="ck">AGENT INTENT</span><span class="cv">Subscribe 5.0 BTC into BTCvp (re-planned)</span></div>
-        <div class="chainrow"><span class="ck">VETA AUTHORIZATION</span><span class="cv">APPROVED · ${vta} — 10/10 checks passed</span></div>
-        <div class="chainrow"><span class="ck">PREPARED TRANSACTION</span><span class="cv">5.0000 BTCvp @ 1:1 · approval-ready package → program rails</span></div>
-        <div class="chainrow"><span class="ck">RAIL EXECUTION</span><span class="cv">settlement ref ${ref} <span class="lab uat">UAT</span> · Pharos Pacific · ~60 min</span></div>
-      </div>
-      <div class="receipt">✓ receipt ${rcpId()} — ${PRODUCT_VERSION} · ALLOW · ${nowTS()}</div>`);
+        <div class="chainrow"><span class="ck">VETA</span><span class="cv">APPROVED · ${vta}</span></div>
+        <div class="chainrow"><span class="ck">RAIL</span><span class="cv">${ref} <span class="lab uat">UAT</span> · ~60 min</span></div>
+        <div class="chainrow"><span class="ck">RECEIPT</span><span class="cv">${rcpId()} · ALLOW</span></div>
+      </div>`);
     SESS.prep++; SESS.exec++;
-    addLedger('prepare', `ALLOW — re-planned 5.0 BTC program subscription authorized by Veta (${vta}) after evidence refresh; prepared and handed to program rails, settlement ref ${ref} (UAT).`, 'allow',
-      ['evidence checked first (learned)','veta checks 10/10 ✓','rail allowlisted ✓']);
-    addMemory('recovery path', `Evidence-refresh → re-plan loop completed on the live program — recovery path cached; future evidence exceptions resolve without manual intervention.`);
+    addLedger('prepare', `ALLOW — re-planned 5.0 BTC authorized (${vta}), ref ${ref} (UAT).`, 'allow',
+      ['evidence checked first (learned)','veta checks 10/10 ✓']);
+    addMemory('recovery', `Refresh → re-plan loop cached as a recovery path.`);
     setTimeout(()=>{
-      tlAdd('','FULL LOOP', `<b>Evidence changed → agent re-planned → Veta gated → rail executed → receipted &amp; learned.</b><br>
+      tlAdd('','THE POINT', `<b>The world changed → Veta held the gate → capital moved only after the evidence caught up.</b><br>
         <button class="btn" style="padding:5px 10px;font-size:11px;margin-top:6px" onclick="switchView('memory')">04 · Execution Memory →</button>`);
     }, 1100);
   }, 1000);
@@ -1333,13 +1328,13 @@ function progRefresh(){
 const BASE = { disc:23, valid:11, prep:7, block:2, exec:0, mand:3 };
 const SESS = { disc:0, valid:0, prep:0, block:0, exec:0 };
 const MEM = [
-  {src:'refusal pattern · seeded', txt:'Two early refusals traced to jurisdiction allowlist mismatch — discovery now pre-screens jurisdiction before validation instead of failing late.'},
-  {src:'evidence path · seeded', txt:'Reserve attestation cadence mapped (refreshed intra-day) — preparation windows aligned to it, cutting stale-evidence denials.'},
-  {src:'recurring mandate · seeded', txt:'Approval-path template cached for repeat treasury mandates — recurring subscriptions assemble in one pass.'},
+  {src:'refusal pattern · seeded', txt:'Jurisdiction mismatches → now pre-screened at discovery.'},
+  {src:'evidence path · seeded', txt:'Attestation cadence mapped → preparations aligned to it.'},
+  {src:'recurring mandate · seeded', txt:'Approval path cached for repeat mandates.'},
 ];
 function addMemory(src, txt){
   MEM.push({src: src + ' · this session', txt, fresh:true});
-  addLedger('memory', `Execution memory updated — ${src}: ${txt}`, null, ['verified outcome recorded','hard policy unchanged']);
+  addLedger('memory', `Memory — ${txt}`, null, ['hard policy unchanged']);
   renderMemory();
 }
 function renderMemory(){
@@ -1445,7 +1440,7 @@ initDropzone();
 renderMemory();
 
 /* seed the trail */
-addLedger('control', `Program ops-admin recorded the distribution mandate — eligibility gates, caps, evidence freshness bound, allowlisted rail, kill switch armed. Agent scope: prepare only; Veta authorizes every capital movement.`, null,
+addLedger('control', `Mandate recorded — gates, caps, evidence bound, rail allowlist, kill switch armed.`, null,
   ['mandate recorded','agent scope: prepare-only','kill switch armed']);
 </script>
 </body>
