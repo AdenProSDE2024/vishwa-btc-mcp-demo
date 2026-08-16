@@ -1,15 +1,18 @@
-# Vishwa — Product MCP Studio & Distribution Surface (BTC products)
+# Vishwa — Agent-Ready Financial Products (BTC demo)
 
-Self-serve investor walkthrough: experience a BTC financial product (BTCvp) being made **agent-ready** — compiled into a machine-readable schema, approved by the product's own roles, published as a Product MCP — then interact with it from the distribution partner's side under a governed mandate.
+Self-serve investor walkthrough: a BTC financial product (BTCvp) becomes **agent-ready software** — compiled into a machine-readable package, approved by the product's own roles, published for agent distribution — then transacted from the treasury side and governed after distribution, with Veta controlling every capital movement before execution.
 
 **Live:** https://adenprosde2024.github.io/vishwa-btc-mcp-demo/
 
-Flow (per internal story alignment doc, §3 Product Demo):
-`DISCOVER → VALIDATE → EVIDENCE → POLICY → PREPARE → RECEIPT`
+Platform loop:
+`DISCOVER → UNDERSTAND → VALIDATE → AUTHORIZE → EXECUTE → LEARN`
+(product schema · evidence · Veta policy · transaction preparation · rails · receipts)
 
-- **Tab 01 — Product MCP Studio:** BTCvp source package (view-only documents) → compiled schema with source references → PM + Risk sign-offs → MCP manifest (5 prepare-only tools incl. `get_evidence()`) → publish to registry. BTCvc appears as a registry card only, with its execution-layer boundary language.
-- **Tab 02 — Treasury Agent:** you are an institutional treasury holding 120 BTC (96 idle). One plain-language chat: ask for your positions, ask to put idle BTC to work (agent discovers BTCvp and explains why it fits), subscribe any amount (**ALLOW** — positions update in-chat), try above the 10 BTC cap (**DENY — CAP_BREACH**), or ask "what if the evidence goes stale?" for the **DENY — EVIDENCE_STALE → refresh → re-plan** arc. Every decision receipted and exportable.
+- **Tab 01 — Product Studio:** upload the issuer's documents (drag-drop / browse; a one-click **BTCvp sample package** drives the walkthrough, external files are received locally and never transmitted) → compiled schema with source references → PM + Risk sign-offs → **Agent-Ready Product Package** (schema, eligibility, evidence, policies, 5 prepare-only actions; published through MCP-compatible interfaces — the interface is a detail, not the story) → AVAILABLE FOR AGENT DISTRIBUTION. BTCvc and a fictional comparison note appear as registry cards.
+- **Tab 02 — Distribution:** you are an institutional treasury holding 120 BTC (96 idle). One plain-language chat: the agent discovers **3** products and filters two with reasons, reads BTCvp's terms, then every subscription runs the explicit **VETA PRE-EXECUTION CHECKS** (fail-fast, 10 checks) → AUTHORIZED / DENIED BY VETA → agent intent → authorization → prepared transaction → rail execution chain. Above the 10 BTC cap: **VETA DENIAL RECEIPT — CAP_BREACH**.
+- **Tab 03 — Live Program:** BTCvp is live — **$20M+ outstanding** (410.0019 BTCVP ≈ $26.15M, verifiable on the public vault page). Post-distribution control scenario: reserve attestation crosses the 24h bound → next capital action **BLOCKED** (existing positions untouched) → fresh attestation → agent re-plans (checks evidence first — learned) → Veta authorizes → rail executes.
+- **Tab 04 — Execution Memory:** approvals, refusals, exceptions, evidence and recovery paths accumulate as private execution memory (baseline counters labeled ILLUSTRATIVE DEMO ACTIVITY; session actions increment live). Hard policy never self-modifies. Full audit trail with export lives here.
 
-Language discipline: agents discover and prepare; Vishwa verifies; the distribution program and existing rails execute. No volume claims. Every component labeled PROTOTYPE / ILLUSTRATIVE / UAT.
+Language discipline: agents discover and prepare; Vishwa verifies — Veta is its execution-control layer; the distribution program and existing rails execute. Outstanding supply and the 1:1 ratio are live/public; amounts, caps, yields and activity counters are illustrative. Every component labeled LIVE·PUBLIC / ILLUSTRATIVE / UAT / PROTOTYPE.
 
 Standalone fork — does not replace any earlier demo. No backend; open `index.html`.
