@@ -52,6 +52,15 @@
   .tab .num{opacity:.5;margin-right:6px;font-family:var(--mono);font-size:10.5px}
   .reset-btn{border:none;background:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline}
 
+  .progstrip{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 28px;
+    background:#fff;border-bottom:1px solid var(--line);
+  }
+  .progstrip .psname{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+  .progstrip .psnum{font-weight:700;font-size:16px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .progstrip .psarc{font-size:11px;color:var(--muted);font-weight:600}
+  .progstrip .psmantra{margin-left:auto;font-size:11.5px;font-weight:650;letter-spacing:.02em}
+  .progstrip .pslink{border:none;background:none;color:var(--accent);font-size:11px;font-weight:650;cursor:pointer;text-decoration:underline;padding:0}
   .phasebar{
     display:flex;gap:8px;padding:10px 28px;background:var(--bg);
     border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;
@@ -445,6 +454,14 @@
   <button class="reset-btn" onclick="location.reload()">reset</button>
 </header>
 
+<div class="progstrip">
+  <span class="psname">BTCvp · LIVE PROGRAM</span>
+  <span class="psnum">$20M+ OUTSTANDING</span><span class="lab live" style="margin-left:0">LIVE · PUBLIC</span>
+  <span class="psarc">agent-ready → distributed → every capital action still policy-bound</span>
+  <button class="pslink" onclick="switchView('program')">program state →</button>
+  <span class="psmantra">Agents decide. Vishwa verifies. Venues execute.</span>
+</div>
+
 <div class="phasebar">
   <span class="phase" id="ph-discover">DISCOVER</span>
   <span class="phase" id="ph-understand">UNDERSTAND</span>
@@ -534,7 +551,7 @@
       </div>
 
       <div class="btnrow">
-        <button class="btn primary" id="btn-generate" onclick="generatePackage()" disabled>Assemble agent-ready package</button>
+        <button class="btn primary" id="btn-generate" onclick="generatePackage()" disabled>Prepare agent-ready product</button>
       </div>
       <div id="mcp-out"></div>
     </div>
@@ -578,12 +595,12 @@
 <!-- ============ VIEW 2 : DISTRIBUTION ============ -->
 <section class="view" id="view-dist">
   <div class="hero-line">Put idle BTC to work. <span class="accent">Keep BTC exposure.</span> Stay in control.</div>
-  <div class="hero-sub">You are an institutional treasury holding 120 BTC. The agent discovers and prepares; Veta authorizes; your rails execute.</div>
+  <div class="hero-sub">You are an institutional treasury holding 120 BTC. The agent discovers and prepares; Vishwa verifies; your rails execute.</div>
 
   <div class="layerstrip">
     <div class="layer"><b>AGENT</b><span>decides what it wants to do</span></div>
     <div class="layerarrow">→</div>
-    <div class="layer veta"><b>VETA</b><span>authorizes or blocks the capital movement</span></div>
+    <div class="layer veta"><b>VISHWA</b><span>verifies — Veta · pre-execution control</span></div>
     <div class="layerarrow">→</div>
     <div class="layer"><b>EXECUTION RAIL</b><span>executes the authorized transaction</span></div>
   </div>
@@ -592,7 +609,7 @@
   <div class="card chat-card chat-solo">
     <div class="chat-head">
       <span class="cdot"></span>
-      <div><b>Treasury Agent</b><br><span>Discovers products · prepares transactions · Veta authorizes every capital movement</span></div>
+      <div><b>Treasury Agent</b><br><span>Discovers products · prepares transactions · Vishwa verifies every capital movement</span></div>
       <div class="spacer2" style="flex:1"></div>
       <button class="btn" style="border-color:var(--line-strong);font-size:11px;padding:6px 12px" onclick="toast('Agent preparation paused — a preventive control, not clean-up')">Pause</button>
       <button class="btn" style="border-color:#F1B3AB;color:var(--red);font-size:11px;padding:6px 12px" onclick="toast('Kill switch armed — all agent authority revoked instantly')">Kill switch</button>
@@ -614,8 +631,8 @@
 
 <!-- ============ VIEW 3 : LIVE PROGRAM ============ -->
 <section class="view" id="view-program">
-  <div class="hero-line">BTCvp is live. <span class="accent">$20M+ outstanding</span> — and every next capital action still passes through Veta.</div>
-  <div class="hero-sub">Distribution is not the end of control — every new capital action re-enters Veta before any rail moves.</div>
+  <div class="hero-line">BTCvp is live. <span class="accent">$20M+ outstanding</span> — and every next capital action still passes through Vishwa.</div>
+  <div class="hero-sub">Distribution is not the end of control — every new capital action re-enters pre-execution control before any rail moves.</div>
 
   <div class="cols2">
     <!-- program status board -->
@@ -890,8 +907,8 @@ function approveRole(which){
     document.getElementById('risk-stat').hidden = false;
     card.querySelector('.rinfo').insertAdjacentHTML('beforeend', `<div class="sig">3/3 gates confirmed · ${sigId} · ${nowHM()}</div>`);
     document.getElementById('btn-generate').disabled = false;
-    document.getElementById('guide-studio').textContent = 'Both roles signed — assemble the agent-ready package, then publish for distribution.';
-    toast('All roles signed — assemble the agent-ready package');
+    document.getElementById('guide-studio').textContent = 'Both roles signed — prepare the agent-ready product, then publish.';
+    toast('All roles signed — prepare the agent-ready product');
   }
 }
 
@@ -916,7 +933,7 @@ function generatePackage(){
         <span class="tool">get_terms()</span><span class="tool">check_eligibility()</span><span class="tool">get_evidence()</span>
         <span class="tool">prepare_subscription()</span><span class="tool">request_redemption()</span>
       </div>
-      <div class="iface-note">Published through MCP-compatible interfaces — the interface is a detail; the agent-ready package is the product.</div>
+      <div class="iface-note">Machine-readable schema · eligibility · evidence · actions · MCP / API interfaces — the interface is a detail; the agent-ready product is the point.</div>
       <button class="mf-toggle" onclick="const m=document.getElementById('mf');m.style.display=m.style.display==='none'?'block':'none';this.textContent=m.style.display==='none'?'view interface manifest ▾':'hide interface manifest ▴'">view interface manifest ▾</button>
       <div class="manifest" id="mf" style="display:none">{
   <span class="k">"package"</span>: <span class="s">"btcvp.product.vishwa"</span>,
@@ -936,7 +953,7 @@ function generatePackage(){
   <span class="k">"boundary"</span>: <span class="s">"actions prepare approval-ready packages — Veta authorizes, the program's rails execute"</span>
 }</div>
       <div class="btnrow">
-        <button class="btn accent" id="btn-publish" onclick="publishPackage()">Publish for agent distribution</button>
+        <button class="btn accent" id="btn-publish" onclick="publishPackage()">Publish BTCvp as agent-ready product</button>
       </div>
     </div>`;
   S.pkgGenerated = true;
@@ -1034,7 +1051,7 @@ function vetaChecksHTML(a, failKey){
       return `<div class="vrow bad"><span class="vs">✕</span><span class="vk">${c[1]}</span><span class="vv">${c[2]}</span></div>`; }
     return `<div class="vrow ok"><span class="vs">✓</span><span class="vk">${c[1]}</span><span class="vv">${c[2]}</span></div>`;
   }).join('');
-  return `<div class="vchecks"><div class="vhead">VETA PRE-EXECUTION CHECKS · ${PRODUCT_VERSION}</div>${rows}</div>`;
+  return `<div class="vchecks"><div class="vhead">VETA · PRE-EXECUTION CONTROL · ${PRODUCT_VERSION}</div>${rows}</div>`;
 }
 
 /* ================= chat ================= */
@@ -1055,7 +1072,7 @@ function agentReply(html, delay=900){
 }
 function agentIntro(){
   agentReply(`Your treasury holds <b>120 BTC</b> — <b>96 BTC sitting idle</b> in custody, 24 BTC operational float. <span class="lab illu">ILLUSTRATIVE</span><br><br>
-    I can put idle BTC to work <b>without giving up BTC exposure or custody</b>. I never execute: <b>Veta authorizes every capital movement</b>, your rails move the funds.<br><br>
+    I can put idle BTC to work <b>without giving up BTC exposure or custody</b>. I never execute: <b>Vishwa verifies every capital movement</b>, your rails move the funds.<br><br>
     Try: <i>"What's in my treasury?"</i> or <i>"Put my idle BTC to work."</i>`, 700);
 }
 
@@ -1096,7 +1113,7 @@ async function ask(intent, freeText, amt){
         <tr><td>Network</td><td class="r">Pharos Pacific · ~60 min confirmation</td></tr>
         <tr><td>Subscription</td><td class="r">min 0.5 · cap 10 BTC (illustrative)</td></tr>
         <tr><td>Evidence required</td><td class="r">reserve attestation ≤ 24h, date-stamped</td></tr>
-        <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · Veta authorizes · your rails execute</td></tr>
+        <tr class="hl"><td>Execution boundary</td><td class="r">I prepare · Vishwa verifies · your rails execute</td></tr>
       </table>
       Custody doesn't move. Start with <b>5 BTC</b>?`, 1100);
     document.getElementById('chip-sub').disabled = false;
@@ -1239,7 +1256,7 @@ function sendFree(){
   }
   if(lower.includes('policy')||lower.includes('mandate')||lower.includes('cap')||lower.includes('rule')||lower.includes('veta')){
     addMsg('user', v);
-    return agentReply(`Your mandate, enforced by Veta at every capital movement: eligible-investor + KYC gate, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, daily cap 50 BTC, evidence freshness ≤ 24h, allowlisted settlement rail, kill switch armed. I decide and prepare inside it; <b>Veta authorizes or blocks</b>; your rails execute; every decision — allow or deny — is receipted in 04.`);
+    return agentReply(`Your mandate, enforced at the Veta pre-execution control: eligible-investor + KYC, jurisdiction allowlist, min 0.5 BTC, per-subscription cap 10 BTC, daily cap 50 BTC, evidence ≤ 24h, allowlisted rail, kill switch armed. I decide and prepare inside it; Vishwa verifies; your rails execute — every decision receipted in 04.`);
   }
   addMsg('user', v);
   agentReply(`Try: <i>"what's in my treasury?"</i> · <i>"put my idle BTC to work"</i> · <i>"subscribe 5 btc"</i> (any amount — the cap is 10, see what happens above it) · <i>"what is BTCvc?"</i> · <i>"what if the evidence goes stale?"</i>`);
@@ -1331,6 +1348,7 @@ const MEM = [
   {src:'refusal pattern · seeded', txt:'Jurisdiction mismatches → now pre-screened at discovery.'},
   {src:'evidence path · seeded', txt:'Attestation cadence mapped → preparations aligned to it.'},
   {src:'recurring mandate · seeded', txt:'Approval path cached for repeat mandates.'},
+  {src:'evidence path · seeded', txt:'Preferred custody evidence source identified.'},
 ];
 function addMemory(src, txt){
   MEM.push({src: src + ' · this session', txt, fresh:true});
