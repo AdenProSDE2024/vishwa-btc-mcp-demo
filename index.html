@@ -355,6 +355,31 @@
   .pgcell.warn .pgv{color:var(--amber)}
   .prognote{font-size:11.5px;color:#475467;margin-top:14px;border-left:3px solid var(--accent);padding:4px 0 4px 12px;line-height:1.65}
 
+  /* distribution board */
+  .dbsec{font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:16px 0 6px}
+  .dbgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:880px){.dbgrid{grid-template-columns:repeat(2,1fr)}}
+  .chan{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+  .chan .ck2{font-size:9px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .chan .cv2{font-size:14px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+  .chan .cs{font-size:9.5px;font-weight:700;letter-spacing:.05em;margin-top:2px}
+  .cs.on{color:var(--green)}
+  .cs.ob{color:var(--amber)}
+  .abar{display:flex;align-items:center;gap:10px;font-size:11px;margin-bottom:5px}
+  .abar .an{width:170px;color:#475467;font-weight:600;flex:none}
+  .abar .at{flex:1;height:8px;background:#F2F4F7;border-radius:4px;overflow:hidden}
+  .abar .at i{display:block;height:100%;background:var(--accent)}
+  .abar .av{font-family:var(--mono);font-size:10.5px;width:100px;text-align:right;flex:none}
+  .funnel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .fcell{border:1px solid var(--line);border-radius:7px;padding:6px 14px;background:#fff;text-align:center}
+  .fcell b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  .fcell span{font-size:8.5px;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .fcell.fblock{border-color:#F1B3AB;background:var(--red-bg);margin-left:10px}
+  .fcell.fblock b{color:var(--red)}
+  .actrow{display:flex;gap:9px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #F2F4F7;align-items:baseline}
+  .actrow:last-child{border-bottom:none}
+  .actrow .att2{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
   .tl{display:flex;flex-direction:column;gap:10px}
   .tlcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff;animation:pop .3s ease;font-size:12.5px;line-height:1.55}
   .tlcard .tltag{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
@@ -459,7 +484,7 @@
   <span class="psnum">$20M+ OUTSTANDING</span><span class="lab live" style="margin-left:0">LIVE · PUBLIC</span>
   <span class="psarc">agent-ready → distributed → every capital action still policy-bound</span>
   <button class="pslink" onclick="switchView('program')">program state →</button>
-  <span class="psmantra">Agents decide. Veta enforces. Venues execute.</span>
+  <span class="psmantra">Vishwa makes products and markets agent-ready. <span style="color:var(--muted);font-weight:600">Powered by Veta.</span></span>
 </div>
 
 <div class="phasebar">
@@ -634,13 +659,43 @@
   <div class="hero-line">BTCvp is live. <span class="accent">$20M+ outstanding</span> — and every next capital action still passes through Vishwa.</div>
   <div class="hero-sub">Distribution is not the end of control — every new capital action re-enters pre-execution control before any rail moves.</div>
 
+  <!-- distribution board -->
+  <div class="card" style="margin-bottom:18px">
+    <h3><span class="stepnum">◔</span>DISTRIBUTION BOARD<span class="lab illu">SPLIT &amp; ACTIVITY ILLUSTRATIVE</span></h3>
+    <div class="sub">Flagship BTCvp program on Pharos Pacific — where distribution stands, channel by channel.</div>
+    <div class="bigstat">$20M+ <span style="font-size:14px;font-weight:650;color:var(--muted)">BTCvp OUTSTANDING</span><span class="lab live">LIVE · PUBLIC</span></div>
+    <div class="bigsub">410.0019 BTCVP ≈ $26.15M (15 Aug 2026) · 1 BTCvp = 1 BTC · verifiable on the public vault page · live since 10 Jun 2026</div>
+    <div class="dbsec">DISTRIBUTION CHANNELS</div>
+    <div class="dbgrid">
+      <div class="chan"><div class="ck2">TREASURY AGENTS</div><div class="cv2">~52%</div><div class="cs on">ACTIVE</div></div>
+      <div class="chan"><div class="ck2">INSTITUTIONAL CHANNELS</div><div class="cv2">~31%</div><div class="cs on">ACTIVE</div></div>
+      <div class="chan"><div class="ck2">QUALIFIED INVESTOR PROGRAMS</div><div class="cv2">~12%</div><div class="cs on">ACTIVE</div></div>
+      <div class="chan"><div class="ck2">PARTNER MARKETPLACES</div><div class="cv2">~5%</div><div class="cs ob">ONBOARDING</div></div>
+    </div>
+    <div class="dbsec">INSTITUTIONAL ALLOCATIONS · 4</div>
+    <div>
+      <div class="abar"><span class="an">Allocation A · corporate treasury</span><span class="at"><i style="width:43%"></i></span><span class="av">~176 BTCVP</span></div>
+      <div class="abar"><span class="an">Allocation B · fund mandate</span><span class="at"><i style="width:29%"></i></span><span class="av">~119 BTCVP</span></div>
+      <div class="abar"><span class="an">Allocation C · qualified program</span><span class="at"><i style="width:17%"></i></span><span class="av">~70 BTCVP</span></div>
+      <div class="abar"><span class="an">Allocation D · partner channel</span><span class="at"><i style="width:11%"></i></span><span class="av">~45 BTCVP</span></div>
+    </div>
+    <div class="dbsec">CAPITAL ACTION PIPELINE · LAST 30 DAYS</div>
+    <div class="funnel" id="dist-funnel"></div>
+    <div class="dbsec">RECENT PROGRAM ACTIVITY</div>
+    <div>
+      <div class="actrow"><span class="lstatus allow">ALLOW</span><span>8.0 BTC subscription settled · PHR-UAT-88102</span><span class="att2">3h ago · UAT</span></div>
+      <div class="actrow"><span class="lstatus allow">ALLOW</span><span>3.5 BTC subscription settled · PHR-UAT-88097</span><span class="att2">yesterday · UAT</span></div>
+      <div class="actrow"><span class="lstatus deny">DENY</span><span>Subscription blocked — evidence stale → refreshed → re-planned &amp; settled</span><span class="att2">2d ago · UAT</span></div>
+      <div class="actrow"><span class="lstatus allow">ALLOW</span><span>2.0 BTC redemption settled · PHR-UAT-88090</span><span class="att2">4d ago · UAT</span></div>
+    </div>
+    <div class="tiny-note">Only the outstanding supply is live/public. Channel split, allocations, pipeline and activity are illustrative demo data — real distribution figures follow finance confirmation.</div>
+  </div>
+
   <div class="cols2">
     <!-- program status board -->
     <div class="card">
       <h3><span class="stepnum">▣</span>PROGRAM STATUS — ACTIVE<span class="lab uat">STATE FEED UAT</span></h3>
-      <div class="sub">Flagship BTCvp program on Pharos Pacific.</div>
-      <div class="bigstat">$20M+ <span style="font-size:14px;font-weight:650;color:var(--muted)">BTCvp OUTSTANDING</span><span class="lab live">LIVE · PUBLIC</span></div>
-      <div class="bigsub">410.0019 BTCVP ≈ $26.15M (15 Aug 2026) · 1 BTCvp = 1 BTC · verifiable on the public vault page</div>
+      <div class="sub">Control state — every cell is re-checked at the next capital action.</div>
       <div class="progrid">
         <div class="pgcell"><div class="pgk">PRODUCT VERSION</div><div class="pgv">btcvp/1.2.0 <span class="lab illu">ILLUSTRATIVE</span></div></div>
         <div class="pgcell okc"><div class="pgk">CURRENT MANDATE</div><div class="pgv">ACTIVE</div></div>
@@ -710,7 +765,7 @@
 
 <footer>
   AGENTS DECIDE · VETA ENFORCES · VENUES EXECUTE<br>
-  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Vishwa makes financial products agent-ready, distributable, and transaction-ready — Veta is its execution-control layer. Prototype. Public, vault-verifiable: 1 BTCvp = 1 BTC · Pharos Pacific · 410.0019 BTCVP ≈ $26.15M outstanding (15 Aug 2026). Amounts, caps, yields and counters illustrative, non-guaranteed; settlement references UAT.</span>
+  <span style="letter-spacing:.02em;text-transform:none;font-weight:500">Vishwa makes products and markets agent-ready — powered by Veta, its execution-control layer. Prototype. Public, vault-verifiable: 1 BTCvp = 1 BTC · Pharos Pacific · 410.0019 BTCVP ≈ $26.15M outstanding (15 Aug 2026). Amounts, caps, yields, channel splits and counters illustrative, non-guaranteed; settlement references UAT.</span>
 </footer>
 
 <div id="toast"></div>
@@ -1353,6 +1408,19 @@ function progRefresh(){
   }, 1000);
 }
 
+function renderDistBoard(){
+  const f = [
+    ['INTENTS',    31 + SESS.valid + SESS.block],
+    ['VALIDATED',  24 + SESS.valid],
+    ['AUTHORIZED', 19 + SESS.prep],
+    ['PREPARED',   16 + SESS.prep],
+    ['SETTLED',    14 + SESS.exec],
+  ];
+  document.getElementById('dist-funnel').innerHTML =
+    f.map((x,i)=>`${i?'<span class="farrow">→</span>':''}<div class="fcell"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('') +
+    `<div class="fcell fblock"><b>${5 + SESS.block}</b><span>BLOCKED</span></div>`;
+}
+
 function progStatic(){
   if(S.progStaticDone) return;
   S.progStaticDone = true;
@@ -1481,10 +1549,12 @@ function switchView(v){
   window.scrollTo({top:0, behavior:'instant'});
   if(v==='dist' && !S._chatInit){ S._chatInit = true; agentIntro(); }
   if(v==='memory') renderMemory();
+  if(v==='program') renderDistBoard();
 }
 
 initDropzone();
 renderMemory();
+renderDistBoard();
 
 /* seed the trail */
 addLedger('control', `Mandate recorded — gates, caps, evidence bound, rail allowlist, kill switch armed.`, null,
